@@ -6,6 +6,8 @@
 
 Prefer AnkiWeb's update mechanism when you publish there. Keep package identity stable, set compatibility for builds you have tested, and rehearse a previous-version install with real overrides. For a GitHub or private release, an off-thread, user-invoked check can show the latest version and open a release page. Have Anki install the complete `.ankiaddon` file. Avoid two update channels competing for the same installed package.
 
+For AnkiWeb, request the add-on at the Anki versions around each support boundary. Record the SHA-256 and the compatibility metadata returned by the channel alongside the archive manifest. A single listing and filename can serve different packages. Install and restart with the selected archive to verify feature behavior. [Review Heatmap case study](case-review-heatmap.md#check-the-archive-served-by-each-channel)
+
 If your updater stages executable code itself, authenticate the release against a trusted signing identity and verify the whole archive before staging. An unauthenticated checksum served by the same source cannot establish publisher identity. Make a failed check or an interrupted download leave the current release usable.
 
 [Anki sharing](https://docs.ankiweb.net/addons/sharing) · [Anki update implementation](https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py)

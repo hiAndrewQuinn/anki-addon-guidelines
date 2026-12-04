@@ -392,6 +392,10 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Refactor a legacy add-on in four commits](guides/refactoring-walkthrough.md)
 - [Anki upgrade impact report](guides/upgrade-impact.md)
 
+## Case studies
+
+- [Review Heatmap](guides/case-review-heatmap.md) — Collection lifetime, Browser search ownership, and AnkiWeb version selection.
+
 ## Release checklist
 
 - Install the actual archive on a clean profile. Upgrade from the previous release with customized settings and user files.
