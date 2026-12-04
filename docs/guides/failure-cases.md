@@ -20,6 +20,12 @@ Installing v2 over v1 preserves an override. The v2 schema moves the field. Rein
 
 [Upgrade worked example](upgrade-example.md)
 
+## A pending result renders into a deleted Browser
+
+The user closes the Browser while a child preview is preparing. Qt can destroy the child without following the explicit Close button path. Retire the workflow when its C++ widget has been deleted, before any render. The failure lab holds the worker, observes the destruction, then releases the original result.
+
+[Failure-injection lab](failure-lab.md#keep-the-failure-that-found-a-bug)
+
 ## Use shared synthetic fixtures
 
 Use the [edge-case collection](fixtures.md) to compare expected results across versions and add-ons. Attach an expected outcome to every fixture so a passing import alone is never the acceptance test.

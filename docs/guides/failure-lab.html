@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Force failures at known points and check what the user can still trust afterward.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/failure-lab.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Failure-injection lab · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="failure-lab.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Failure-injection lab</h1>
+        <p class="summary">Force failures at known points and check what the user can still trust afterward.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#run-named-scenarios"><span>Run named scenarios</span></a></li>
+<li><a href="#advance-a-card-with-audio-pending"><span>Advance a card with audio pending</span></a></li>
+<li><a href="#keep-the-failure-that-found-a-bug"><span>Keep the failure that found a bug</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Failure-injection lab">
+        <div class="introduction">
+<p>Use the <a href="../downloads/anki-compatibility-kit.zip">Compatibility Kit</a> on a disposable Linux desktop profile. The kit ships test-only probes beside the release archives. The production add-ons do not have debug switches, injected delays, or intentional errors.</p>
+        </div>
+        <section class="chapter" aria-labelledby="run-named-scenarios"><h2 id="run-named-scenarios">Run named scenarios<a class="permalink" href="#run-named-scenarios" aria-label="Link to Run named scenarios">#</a></h2>
+<p>From the extracted kit directory:</p>
+<pre><code class="language-sh">python3 run.py \
+  --anki 24.06.3=anki \
+  --artifact fixtures/tag_normalizer_v2.ankiaddon \
+  --fixture fixtures/guidelines_demo.apkg \
+  --check failure_probe.py &gt; failure-report.json
+</code></pre>
+<p>Omit <code>--case</code> to run all four Tag Normalizer cases. Repeat <code>--case NAME</code> to select a subset, for example <code>--case failed-write --case closed-profile</code>. Each scenario waits for a specific event or operation state before advancing. There is no guess about whether the worker finished before the test reached the interesting part.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>What the probe controls</th>
+<th>What the report verifies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>late-preview</code></td>
+<td>Pause a planner, close its dialog, open a replacement, then release the original result.</td>
+<td>The original result is delivered, the retired dialog stays closed, and the replacement remains idle.</td>
+</tr>
+<tr>
+<td><code>failed-write</code></td>
+<td>Raise at the call to save the batch, after the add-on validates the approved edits.</td>
+<td>One save attempt fails, the controller returns to a retryable state, and all fixture tags remain the same.</td>
+</tr>
+<tr>
+<td><code>closed-browser</code></td>
+<td>Dispose of the Browser that owns a preview while its planner is pending.</td>
+<td>The result arrives after the Qt widgets are gone, and the completion retires the workflow without touching them.</td>
+</tr>
+<tr>
+<td><code>closed-profile</code></td>
+<td>Unload the actual profile with a planner still pending, then release the result.</td>
+<td>The collection is closed when the original result arrives, its scope is invalid, and reopening preserves all fixture tags.</td>
+</tr>
+</tbody>
+</table>
+<p>The save fault happens before Anki's backend writes anything. Testing how Anki handles an interruption inside a real transaction would require a different injection point. A file write or remote request also needs its own recovery checks.</p>
+<p><a href="../downloads/failure-lab-report.json">Tag Normalizer test report</a></p>
+</section>
+<section class="chapter" aria-labelledby="advance-a-card-with-audio-pending"><h2 id="advance-a-card-with-audio-pending">Advance a card with audio pending<a class="permalink" href="#advance-a-card-with-audio-pending" aria-label="Link to Advance a card with audio pending">#</a></h2>
+<p>Use the separate audio probe with the pronunciation release and deck:</p>
+<pre><code class="language-sh">python3 run.py \
+  --anki 24.06.3=anki \
+  --artifact fixtures/guidelines_pronunciation.ankiaddon \
+  --fixture fixtures/guidelines_pronunciation.apkg \
+  --check audio_failure_probe.py --case late-audio &gt; audio-report.json
+</code></pre>
+<p>The test holds a valid answer's audio lookup, rates the disposable card through the reviewer, and waits for a different card. It then completes the original lookup and checks that no audio is queued. A test observer stands in for physical playback. The rating deliberately changes the disposable card's scheduling. The audio command itself does not rate cards.</p>
+<p><a href="../downloads/failure-audio-report.json">Audio test report</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-the-failure-that-found-a-bug"><h2 id="keep-the-failure-that-found-a-bug">Keep the failure that found a bug<a class="permalink" href="#keep-the-failure-that-found-a-bug" aria-label="Link to Keep the failure that found a bug">#</a></h2>
+<p>The Browser-destruction case initially failed. Closing a parent Browser can destroy a child dialog without the explicit dialog-finish path that normally retires its state. The Python completion still held a reference to the wrapper, and the next render tried to touch a deleted Qt control. The fix checks the wrapper at dispatch and retires the workflow before rendering. Keep the case even when a test for clicking Close already passes.</p>
+<p>For your own add-on, pick a boundary you own, block it with a controllable gate, then assert something a user can observe after the failure. Run the normal install and feature tests alongside fault cases. It is possible to handle every failure gracefully and still ship a feature that never succeeds.</p>
+<p><a href="compatibility-kit.html">Compatibility Kit</a> · <a href="failure-cases.html">Failure case studies</a> · <a href="functional-design.html">Functional design</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

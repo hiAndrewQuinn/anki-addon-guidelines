@@ -4,12 +4,12 @@
     "current": {
       "package": "guidelines_tag_normalizer",
       "archive": "tag_normalizer_v2.ankiaddon",
-      "sha256": "ee5baf295b2e66855b7acbca2626c59f48c43a53687bafae10e8ec499fff3960"
+      "sha256": "ca2d187b86a47a96af113675b74ab0bcae44bfed9157fd069dc50c2827f627a5"
     },
     "previous": {
       "package": "guidelines_tag_normalizer",
       "archive": "tag_normalizer_v1.ankiaddon",
-      "sha256": "4454e1d8002e7ef03919f0972bb3d6df690121570dd3bac55f75c7e7ce9b3847"
+      "sha256": "0490c72364d81473a1293aa5b87c3ebf24d42e622f80e37499bdb3ea8e53cf90"
     }
   },
   "fixture": {
@@ -18,8 +18,9 @@
   },
   "feature_probe": {
     "name": "example_probe.py",
-    "sha256": "a1eef2c1016ec8587ddb059aadf35481e526dc9696b1b097249eb3dab00dfa46"
+    "sha256": "4bba3fd30965559b13e2d4376a351fd94afc36c69f0312b95117a980921f1219"
   },
+  "cases": [],
   "runs": [
     {
       "requested_anki": "24.06.3",
@@ -81,6 +82,10 @@
             },
             {
               "name": "Undo restored three legacy tags",
+              "passed": true
+            },
+            {
+              "name": "Browser teardown completed",
               "passed": true
             },
             {
@@ -202,6 +207,10 @@
               "passed": true
             },
             {
+              "name": "Browser teardown completed",
+              "passed": true
+            },
+            {
               "name": "Feature probe completed",
               "passed": true
             }
@@ -210,6 +219,209 @@
             "anki": "24.06.3",
             "python": "3.9.18",
             "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    },
+    {
+      "requested_anki": "26.09.5",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Browser selected five fixture notes",
+              "passed": true
+            },
+            {
+              "name": "Browser action registered once",
+              "passed": true
+            },
+            {
+              "name": "Preview plans three edits",
+              "passed": true
+            },
+            {
+              "name": "Apply finished",
+              "passed": true
+            },
+            {
+              "name": "Collection received the approved tags",
+              "passed": true
+            },
+            {
+              "name": "Undo restored three legacy tags",
+              "passed": true
+            },
+            {
+              "name": "Browser teardown completed",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    },
+    {
+      "requested_anki": "26.09.5",
+      "scenario": "upgrade",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_previous",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "replace_previous",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Fixture filename is available",
+              "passed": true
+            },
+            {
+              "name": "Previous release exposes editable config",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_upgrade",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Upgrade preserved the user file",
+              "passed": true
+            },
+            {
+              "name": "Config matches expected values",
+              "passed": true
+            },
+            {
+              "name": "Browser selected five fixture notes",
+              "passed": true
+            },
+            {
+              "name": "Browser action registered once",
+              "passed": true
+            },
+            {
+              "name": "Preview plans three edits",
+              "passed": true
+            },
+            {
+              "name": "Apply finished",
+              "passed": true
+            },
+            {
+              "name": "Collection received the approved tags",
+              "passed": true
+            },
+            {
+              "name": "Undo restored three legacy tags",
+              "passed": true
+            },
+            {
+              "name": "Browser teardown completed",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
             "os": "Linux",
             "arch": "x86_64"
           }

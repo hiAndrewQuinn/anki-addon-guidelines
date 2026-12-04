@@ -24,6 +24,6 @@ The separate **Check for updates** command requests a release number from the pr
 
 The renamed tags remain with the collection after uninstall. The tested v1 → v2 upgrade kept customized settings and user files. Export those user files before uninstall if you want to keep them. To revert the release, reinstall v1 and restart. Undo an applied tag batch separately through Anki's Edit menu.
 
-The [compatibility report](../downloads/compatibility-example-report.json) identifies the archive by SHA-256 and records the fresh installation and upgrade on Linux x86-64 with Anki 24.06.3. The [upgrade exercise](upgrade-example.md) gives the rollback procedure.
+The [compatibility report](../downloads/compatibility-example-report.json) identifies the archive by SHA-256 and records the fresh installation and upgrade on Linux x86-64 with Anki 24.06.3 and 26.09.5. The [upgrade exercise](upgrade-example.md) gives the rollback procedure.
 
 [Compatibility Kit](compatibility-kit.md) · [Security in a shared process](security.md)

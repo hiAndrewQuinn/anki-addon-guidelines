@@ -7,13 +7,14 @@ import platform
 from types import SimpleNamespace
 import runpy
 import sys
+from time import monotonic
 import traceback
 
 import aqt
 from anki.buildinfo import version
 from anki.collection import ImportAnkiPackageOptions, ImportAnkiPackageRequest
 from aqt.addons import InstallOk
-from aqt.qt import QApplication, QTimer, qVersion
+from aqt.qt import QApplication, QEventLoop, QTimer, qVersion
 
 
 def contains(actual, expected):
@@ -22,6 +23,33 @@ def contains(actual, expected):
             key in actual and contains(actual[key], value) for key, value in expected.items()
         )
     return type(actual) is type(expected) and actual == expected
+
+
+def wait_until(predicate, timeout=6):
+    loop = QEventLoop()
+    deadline = monotonic() + timeout
+    timer = QTimer()
+    timer.setInterval(25)
+    errors = []
+
+    def poll():
+        try:
+            if predicate() or monotonic() >= deadline:
+                loop.quit()
+        except Exception as error:
+            errors.append(error)
+            loop.quit()
+
+    timer.timeout.connect(poll)
+    try:
+        if not predicate():
+            timer.start()
+            loop.exec()
+        if errors:
+            raise errors[0]
+        return bool(predicate())
+    finally:
+        timer.stop()
 
 
 def run(spec):
@@ -83,6 +111,7 @@ def run(spec):
                     feature = runpy.run_path(spec["check"])["check"]
                     feature(SimpleNamespace(
                         mw=mw, package=package, scenario=phase, assert_check=check,
+                        cases=tuple(spec["cases"]), wait_until=wait_until,
                     ))
                     check("Feature probe completed", True)
     except Exception as error:
@@ -96,7 +125,14 @@ def run(spec):
         QApplication.instance().exit(1)
 
 
+started = False
+
+
 def start():
+    global started
+    if started:
+        return
+    started = True
     spec = json.loads(Path(os.environ["ANKI_GUIDELINES_COMPAT_SPEC"]).read_text(encoding="utf-8"))
     QTimer.singleShot(300, lambda: run(spec))
 

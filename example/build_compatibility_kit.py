@@ -8,11 +8,12 @@ HERE = Path(__file__).resolve().parent
 DOWNLOADS = HERE.parent / "docs" / "downloads"
 SCRIPTS = (
     "README.md", "run.py", "kit_profile.py", "probe.py", "example_probe.py",
-    "example-config.json", "example-expected-config.json",
+    "example-config.json", "example-expected-config.json", "failure_probe.py", "audio_failure_probe.py",
 )
 FIXTURES = (
     "tag_normalizer_v1.ankiaddon", "tag_normalizer_v2.ankiaddon",
     "guidelines_demo.apkg", "guidelines_edge_cases.apkg", "guidelines_pronunciation.apkg",
+    "guidelines_pronunciation.ankiaddon",
 )
 
 

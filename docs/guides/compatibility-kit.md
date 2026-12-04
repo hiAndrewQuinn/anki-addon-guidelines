@@ -37,6 +37,6 @@ Repeat `--anki VERSION=/path/to/anki` for the installed desktop runtimes you wan
 
 The JSON records hashes for the input artifacts and the fixture and feature probe when supplied. Each stage reports the runtime Anki, Python, and Qt versions, OS and architecture, and its passing or failing assertions. In CI, keep the report with the package and use the exit code to fail the job when a matrix row fails. A green run without a feature probe supports installation and startup claims. Sound output, screen readers, other platforms, and feature behavior each need checks of their own.
 
-The example report contains a real Linux x86-64 desktop run on Anki 24.06.3. Add evidence for any other platform or Anki version you intend to list in a release.
+The example report contains real Linux x86-64 desktop runs on Anki 24.06.3 and 26.09.5. Add evidence for any other platform or Anki version you intend to list in a release.
 
 [Shared fixtures](fixtures.md) · [Release disclosure](release-disclosure.md) · [Kit source](https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/example/compatibility_kit)

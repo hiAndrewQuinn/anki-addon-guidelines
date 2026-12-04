@@ -1,27 +1,11 @@
 """Verify the shipped Tag Normalizer against its small synthetic deck."""
 
-from time import monotonic
+from threading import Event
 
 import aqt
-from aqt.qt import QEventLoop, QTimer
 
 from guidelines_tag_normalizer import ui
 from guidelines_tag_normalizer.workflow import Idle, Ready
-
-
-def wait_for(predicate):
-    loop = QEventLoop()
-    deadline = monotonic() + 6
-
-    def poll():
-        if predicate() or monotonic() >= deadline:
-            loop.quit()
-        else:
-            QTimer.singleShot(25, poll)
-
-    QTimer.singleShot(0, poll)
-    loop.exec()
-    return predicate()
 
 
 def check(context):
@@ -36,15 +20,17 @@ def check(context):
         dialog = next(iter(ui.dialogs))
         dialog.preview_button.click()
         context.assert_check(
-            "Preview plans three edits", wait_for(lambda: isinstance(dialog.state, Ready))
+            "Preview plans three edits", context.wait_until(lambda: isinstance(dialog.state, Ready))
             and len(dialog.state.edits) == 3,
         )
         dialog.apply_button.click()
-        context.assert_check("Apply finished", wait_for(lambda: isinstance(dialog.state, Idle)))
+        context.assert_check("Apply finished", context.wait_until(lambda: isinstance(dialog.state, Idle)))
         col = context.mw.col
         context.assert_check("Collection received the approved tags", not col.find_notes("tag:guidelines_demo::legacy"))
         col.undo()
         context.assert_check("Undo restored three legacy tags", len(col.find_notes("tag:guidelines_demo::legacy")) == 3)
         dialog.reject()
     finally:
-        browser.close()
+        closed = Event()
+        browser.closeWithCallback(closed.set)
+        context.assert_check("Browser teardown completed", context.wait_until(closed.is_set))

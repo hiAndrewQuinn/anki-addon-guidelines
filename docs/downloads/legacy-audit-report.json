@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "artifacts": {
+    "current": {
+      "package": "guidelines_legacy_audit",
+      "archive": "legacy-tag-audit.ankiaddon",
+      "sha256": "8efd55de1dab037e676a5f5cc888a72494a0d76d9985e328ff1aacf9a61a0628"
+    }
+  },
+  "fixture": {
+    "name": "guidelines_demo.apkg",
+    "sha256": "704ac924b175baf3d969528f056192f0904b46562336bd8a4e138d62db847bf5"
+  },
+  "feature_probe": {
+    "name": "probe.py",
+    "sha256": "cda2b7ed4b8db1c786a0eb0c1232a0fa40f7645454cdce80856d3eac93b71fcc"
+  },
+  "cases": [],
+  "runs": [
+    {
+      "requested_anki": "24.06.3",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Browser hook adds one command even after repeat registration",
+              "passed": true
+            },
+            {
+              "name": "Rules load inside a worker",
+              "passed": true
+            },
+            {
+              "name": "The result waits for the rules",
+              "passed": true
+            },
+            {
+              "name": "Audit emitted a result",
+              "passed": true
+            },
+            {
+              "name": "Three selected fixture notes match",
+              "passed": true
+            },
+            {
+              "name": "The pure count compares cases and counts each note once",
+              "passed": true
+            },
+            {
+              "name": "The first audit is pending",
+              "passed": true
+            },
+            {
+              "name": "The newest selection produced its own result",
+              "passed": true
+            },
+            {
+              "name": "The obsolete completion reached the controller",
+              "passed": true
+            },
+            {
+              "name": "The obsolete completion did not replace the displayed result",
+              "passed": true
+            },
+            {
+              "name": "The audit left the fixture notes untouched",
+              "passed": true
+            },
+            {
+              "name": "Browser teardown completed",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    },
+    {
+      "requested_anki": "26.09.5",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Browser hook adds one command even after repeat registration",
+              "passed": true
+            },
+            {
+              "name": "Rules load inside a worker",
+              "passed": true
+            },
+            {
+              "name": "The result waits for the rules",
+              "passed": true
+            },
+            {
+              "name": "Audit emitted a result",
+              "passed": true
+            },
+            {
+              "name": "Three selected fixture notes match",
+              "passed": true
+            },
+            {
+              "name": "The pure count compares cases and counts each note once",
+              "passed": true
+            },
+            {
+              "name": "The first audit is pending",
+              "passed": true
+            },
+            {
+              "name": "The newest selection produced its own result",
+              "passed": true
+            },
+            {
+              "name": "The obsolete completion reached the controller",
+              "passed": true
+            },
+            {
+              "name": "The obsolete completion did not replace the displayed result",
+              "passed": true
+            },
+            {
+              "name": "The audit left the fixture notes untouched",
+              "passed": true
+            },
+            {
+              "name": "Browser teardown completed",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    }
+  ]
+}

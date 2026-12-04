@@ -1,0 +1,209 @@
+{
+  "schema": 1,
+  "artifacts": {
+    "current": {
+      "package": "guidelines_pronunciation",
+      "archive": "guidelines_pronunciation.ankiaddon",
+      "sha256": "fc3d282191ee18d794cef2d85cb79e0851a2d3911930e2c664fda2844c5f5f13"
+    }
+  },
+  "fixture": {
+    "name": "guidelines_pronunciation.apkg",
+    "sha256": "11a873afc584b0359e4997af6c8376d3128496ab5d604c7626a1b8a2add93ad9"
+  },
+  "feature_probe": {
+    "name": "audio_failure_probe.py",
+    "sha256": "25003125227e580d45488cc2177ce897e169abfe76398932b6b291b5b3b4fa55"
+  },
+  "cases": [
+    "late-audio"
+  ],
+  "runs": [
+    {
+      "requested_anki": "24.06.3",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Recognized audio case: late-audio",
+              "passed": true
+            },
+            {
+              "name": "Pronunciation fixture deck exists",
+              "passed": true
+            },
+            {
+              "name": "The first fixture card is visible",
+              "passed": true
+            },
+            {
+              "name": "The current answer exposes the demo pronunciation",
+              "passed": true
+            },
+            {
+              "name": "The original audio request was accepted",
+              "passed": true
+            },
+            {
+              "name": "The audio worker is still pending",
+              "passed": true
+            },
+            {
+              "name": "Anki advanced to a different card",
+              "passed": true
+            },
+            {
+              "name": "The old audio lookup completed",
+              "passed": true
+            },
+            {
+              "name": "The stale lookup queued no audio",
+              "passed": true
+            },
+            {
+              "name": "The report recorded the discard",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    },
+    {
+      "requested_anki": "26.09.5",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Recognized audio case: late-audio",
+              "passed": true
+            },
+            {
+              "name": "Pronunciation fixture deck exists",
+              "passed": true
+            },
+            {
+              "name": "The first fixture card is visible",
+              "passed": true
+            },
+            {
+              "name": "The current answer exposes the demo pronunciation",
+              "passed": true
+            },
+            {
+              "name": "The original audio request was accepted",
+              "passed": true
+            },
+            {
+              "name": "The audio worker is still pending",
+              "passed": true
+            },
+            {
+              "name": "Anki advanced to a different card",
+              "passed": true
+            },
+            {
+              "name": "The old audio lookup completed",
+              "passed": true
+            },
+            {
+              "name": "The stale lookup queued no audio",
+              "passed": true
+            },
+            {
+              "name": "The report recorded the discard",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    }
+  ]
+}

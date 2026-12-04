@@ -165,6 +165,7 @@ def main():
     parser.add_argument("--previous", type=Path, help="Older archive with the same package identity")
     parser.add_argument("--fixture", type=Path, help="Synthetic .apkg imported before the add-on is loaded")
     parser.add_argument("--check", type=Path, help="Trusted Python file exporting check(context)")
+    parser.add_argument("--case", action="append", default=[], help="Select a named case in the feature probe")
     parser.add_argument("--config", type=Path, help="JSON overrides to seed under --previous")
     parser.add_argument("--expect-config", type=Path, help="JSON subset to check after the upgrade, defaults to --config")
     parser.add_argument("--logs", type=Path, help="Optionally retain Anki console logs in this directory")
@@ -174,6 +175,8 @@ def main():
         parser.error("this launcher uses headless Linux Qt")
     if args.timeout < 1:
         parser.error("--timeout must be positive")
+    if args.case and not args.check:
+        parser.error("--case requires --check")
     if not args.previous and (args.config or args.expect_config):
         parser.error("--config and --expect-config require --previous")
 
@@ -200,6 +203,7 @@ def main():
                 "check": str(feature_probe) if feature_probe else None,
                 "overrides": overrides,
                 "expected": expected,
+                "cases": args.case,
             }
             if args.logs:
                 args.logs.mkdir(parents=True, exist_ok=True)
@@ -218,7 +222,7 @@ def main():
                 evidence[label] = {"name": file.name, "sha256": digest_file(file)}
 
     print(json.dumps({
-        "schema": 1, "artifacts": artifacts, **evidence, "runs": runs,
+        "schema": 1, "artifacts": artifacts, **evidence, "cases": args.case, "runs": runs,
     }, ensure_ascii=False, indent=2))
     return 0 if all(row["status"] == "passed" for row in runs) else 1
 

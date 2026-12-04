@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Audited on 4 December 2026 for desktop add-ons moving from 24.06.3 to 26.09.5.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/upgrade-impact.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Anki upgrade impact report · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="upgrade-impact.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Anki upgrade impact report</h1>
+        <p class="summary">Audited on 4 December 2026 for desktop add-ons moving from 24.06.3 to 26.09.5.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#changes-to-audit"><span>Changes to audit</span></a></li>
+<li><a href="#what-was-actually-exercised"><span>What was actually exercised</span></a></li>
+<li><a href="#repeat-the-audit-for-a-new-target"><span>Repeat the audit for a new target</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Anki upgrade impact report">
+        <div class="introduction">
+<p>This is a dated audit of selected changes with direct downstream consequences. At the audit date, 26.09.5 was the stable release. The Browser examples were checked on Linux x86-64 on both endpoints. Editor, native binary, and AnkiWeb install rows below describe checks for authors of those features.</p>
+        </div>
+        <section class="chapter" aria-labelledby="changes-to-audit"><h2 id="changes-to-audit">Changes to audit<a class="permalink" href="#changes-to-audit" aria-label="Link to Changes to audit">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What changed</th>
+<th>What to exercise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desktop runtime and packaging</td>
+<td>Anki 25.07 introduced the separate launcher. The 26.05 release moved off that launcher. The verified Linux builds use Python 3.9.18 and Qt 6.6.2 in 24.06.3, and Python 3.13.18 and Qt 6.11.2 in 26.09.5.</td>
+<td>Install the exact archive against both executables. For native dependencies, import the shipped binary on each supported OS and architecture and exercise its fallback. For launcher-based installs, target the installed runtime rather than triggering a download in a test.</td>
+</tr>
+<tr>
+<td>Editor hooks and webviews</td>
+<td>The 26.09.5 hook definitions allow both legacy and new editor objects at several hooks, including <code>editor_did_init_buttons</code> and <code>editor_will_process_mime</code>. The 26.08 release notes also list fixes around add-on editor buttons and deleted webviews.</td>
+<td>Try the legacy editor and experimental editor where supported. Use an edge-case note with a renamed field. Check button clicks, paste handling, and a pending callback after the editor closes. Keep transformations composable on either path.</td>
+</tr>
+<tr>
+<td>Collection import and export</td>
+<td>The 26.09 release cycle removed much of the legacy Python importer/exporter machinery. Compatibility wrappers were added for the Anki package importer/exporter. Code importing the old module still deserves an audit.</td>
+<td>Inventory <code>anki.importing</code> and <code>anki.exporting</code> imports. Exercise the actual shipped import/export path using the fixture deck and an operation-backed collection workflow. Verify media references and restore the output in a fresh collection.</td>
+</tr>
+<tr>
+<td>Reviewer and event timing</td>
+<td>The target definitions add typed-answer comparison hooks and a day-change event relative to the baseline. A handler that relies on private render code or caches data across a review day has new extension points to consider.</td>
+<td>Test typed-answer cards, repeat renders of the same card, and a day rollover if the feature caches due state. Use the audio lab for a result arriving after the learner advances.</td>
+</tr>
+<tr>
+<td>Shared-deck security</td>
+<td>26.09.4 and 26.09.5 contain fixes around shared-deck content, editor rendering, and external links.</td>
+<td>Keep test markup synthetic and benign. Verify that your own webview bridge checks the expected view, current request, and explicit user action before triggering an effect. Exercise compatibility on the patched stable release.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/ankitects/anki/releases/tag/25.07">25.07 release</a> · <a href="https://github.com/ankitects/anki/releases/tag/26.05">26.05 release</a> · <a href="https://github.com/ankitects/anki/releases/tag/26.08">26.08 release</a> · <a href="https://github.com/ankitects/anki/releases/tag/26.09">26.09 release</a> · <a href="https://github.com/ankitects/anki/releases/tag/26.09.5">26.09.5 release</a></p>
+<p><a href="https://github.com/ankitects/anki/blob/24.06.3/qt/tools/genhooks_gui.py">Baseline GUI hook definitions</a> · <a href="https://github.com/ankitects/anki/blob/26.09.5/qt/tools/genhooks_gui.py">Target GUI hook definitions</a> · <a href="https://github.com/ankitects/anki/pull/5547">Importer compatibility change</a></p>
+</section>
+<section class="chapter" aria-labelledby="what-was-actually-exercised"><h2 id="what-was-actually-exercised">What was actually exercised<a class="permalink" href="#what-was-actually-exercised" aria-label="Link to What was actually exercised">#</a></h2>
+<p>The <a href="../downloads/compatibility-example-report.json">published Compatibility Kit report</a> records fresh installation and v1 → v2 upgrade on both Linux desktop releases, including snapshots, batch apply, Undo, and preservation of settings and the synthetic user file. The <a href="../downloads/failure-lab-report.json">failure report</a> records delayed completion, pre-save failure, Browser destruction, and actual profile unload on both releases. A <a href="../downloads/failure-audio-report.json">separate reviewer probe</a> verifies that an old audio response queues no sound after the learner advances. Claims about other add-ons or operating systems need separate evidence.</p>
+<p>The upgrade run on 26.09.5 initially exposed an error in the probe. It started closing the Browser asynchronously, then immediately asked Anki to close the app. Waiting for the Browser's close callback made the test deterministic. The separate Browser-destruction case found a genuine flaw in the example add-on and drove a change to its completion handler.</p>
+</section>
+<section class="chapter" aria-labelledby="repeat-the-audit-for-a-new-target"><h2 id="repeat-the-audit-for-a-new-target">Repeat the audit for a new target<a class="permalink" href="#repeat-the-audit-for-a-new-target" aria-label="Link to Repeat the audit for a new target">#</a></h2>
+<ol>
+<li>Pin the source and artifact versions. Read the releases between your current support floor and the new target.</li>
+<li>Compare hook definitions and trace the call sites you use. Inventory unsupported imports, private methods, native dependencies, webview bridges, and installer metadata.</li>
+<li>Match each change to a fixture and an observable result. Use an actual desktop run for Qt behavior and a separate headless run for collection behavior if helpful.</li>
+<li>Save the exact archive, tested platform, runtime versions, and results with the release disclosure. Keep untested combinations visible.</li>
+</ol>
+<p><a href="compatibility-kit.html">Compatibility Kit</a> · <a href="fixtures.html">Shared fixtures</a> · <a href="release-disclosure.html">Release disclosure</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

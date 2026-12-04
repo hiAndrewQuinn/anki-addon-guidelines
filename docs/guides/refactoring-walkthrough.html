@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep one observable behavior stable while replacing a wrapper, blocking callbacks, and shared mutable state.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/refactoring-walkthrough.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Refactor a legacy add-on in four commits · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="refactoring-walkthrough.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Refactor a legacy add-on in four commits</h1>
+        <p class="summary">Keep one observable behavior stable while replacing a wrapper, blocking callbacks, and shared mutable state.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#start-with-a-characterization-test"><span>Start with a characterization test</span></a></li>
+<li><a href="#replace-the-private-wrapper"><span>Replace the private wrapper</span></a></li>
+<li><a href="#move-slow-work-off-the-ui-thread"><span>Move slow work off the UI thread</span></a></li>
+<li><a href="#give-the-workflow-one-owner"><span>Give the workflow one owner</span></a></li>
+<li><a href="#reproduce-a-checkpoint"><span>Reproduce a checkpoint</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Refactor a legacy add-on in four commits">
+        <div class="introduction">
+<p>The teaching add-on adds <strong>Legacy Tag Audit: Inspect selection</strong> to the Browser's Edit menu. Selecting all five notes from the <a href="../downloads/guidelines_demo.apkg">Tag Normalizer fixture</a> should report three notes with the legacy tag. It should leave the notes untouched. Every checkpoint runs that regression through the real Browser entry point.</p>
+<p>The initial add-on works and includes deliberate design flaws. Build or test it only in a disposable profile. Use the finished archive for the complete exercise.</p>
+<p><a href="../downloads/legacy-tag-audit.ankiaddon">Download the finished audit add-on</a> · <a href="../downloads/legacy-audit-report.json">Finished audit test report</a> · <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/example/refactoring_lab">Browse its source</a></p>
+        </div>
+        <section class="chapter" aria-labelledby="start-with-a-characterization-test"><h2 id="start-with-a-characterization-test">Start with a characterization test<a class="permalink" href="#start-with-a-characterization-test" aria-label="Link to Start with a characterization test">#</a></h2>
+<p>The <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/commit/9a9c80c">baseline commit</a> wraps <code>Browser.setupMenus</code>, reads rules from disk inside the action callback, and writes the result to a module global. The test opens the Browser, triggers the command, and checks its count and the unchanged collection. Establish this baseline before editing the design.</p>
+</section>
+<section class="chapter" aria-labelledby="replace-the-private-wrapper"><h2 id="replace-the-private-wrapper">Replace the private wrapper<a class="permalink" href="#replace-the-private-wrapper" aria-label="Link to Replace the private wrapper">#</a></h2>
+<p>The <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/commit/57b2b99">hook commit</a> registers the action through <code>browser_menus_did_init</code> and gives it a namespaced object name. Repeating registration leaves exactly one command. This is a safe small step with a new assertion and the original audit still working.</p>
+</section>
+<section class="chapter" aria-labelledby="move-slow-work-off-the-ui-thread"><h2 id="move-slow-work-off-the-ui-thread">Move slow work off the UI thread<a class="permalink" href="#move-slow-work-off-the-ui-thread" aria-label="Link to Move slow work off the UI thread">#</a></h2>
+<p>The <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/commit/3f380ed">worker commit</a> captures the Browser selection on the main thread. A collection-bound query reads the tags, then a separate worker reads the local rule and calls a pure counting function. The test holds the rule read open and verifies that the action has returned and the result waits for the worker. A direct test checks that case differences and repeat tags still count a note once.</p>
+</section>
+<section class="chapter" aria-labelledby="give-the-workflow-one-owner"><h2 id="give-the-workflow-one-owner">Give the workflow one owner<a class="permalink" href="#give-the-workflow-one-owner" aria-label="Link to Give the workflow one owner">#</a></h2>
+<p>The <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/commit/674fff9">request ownership commit</a> gives each Browser a controller. It owns a request counter and explicit idle, pending, and closed states. The reducer accepts the current request once. The effect layer checks the collection and current selection before showing the count. The regression starts a second audit and delivers its result before the first. Only the result for the newer selection is presented. A superseded worker can still finish. For expensive work, limit or coalesce requests as well as guarding which result you show.</p>
+</section>
+<section class="chapter" aria-labelledby="reproduce-a-checkpoint"><h2 id="reproduce-a-checkpoint">Reproduce a checkpoint<a class="permalink" href="#reproduce-a-checkpoint" aria-label="Link to Reproduce a checkpoint">#</a></h2>
+<p>Clone the <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">repository</a>, then run from the checkout. Use the same commit for the archive and probe. This keeps the test at each step honest about what the code then supported.</p>
+<pre><code class="language-sh">checkpoint=674fff9
+python3 example/refactoring_lab/build.py audit.ankiaddon --ref &quot;$checkpoint&quot;
+git show &quot;$checkpoint:example/refactoring_lab/probe.py&quot; &gt; audit-probe.py
+python3 example/compatibility_kit/run.py \
+  --anki 24.06.3=anki --artifact audit.ankiaddon \
+  --fixture docs/downloads/guidelines_demo.apkg --check audit-probe.py
+</code></pre>
+<p>Use a new kit run for each checkpoint. The archive identity is kept stable so manual installation replaces the earlier sample. Changing a real add-on's extension point or worker model can have different costs. Preserve the user-visible contract first, and add an assertion for the failure the next step is meant to prevent.</p>
+<p><a href="compatibility-kit.html">Compatibility Kit</a> · <a href="upstream-hooks.html">When to propose a hook upstream</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

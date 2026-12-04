@@ -34,7 +34,7 @@ def build(source_path: Path = HOME) -> str:
         anchor = slugify(heading, "-")
         heading = escape(heading)
         body = renderer.reset().convert(body)
-        body = re.sub(r'href="((?:guides/)?[\w-]+)\.md"', r'href="\1.html"', body)
+        body = re.sub(r'href="((?:guides/)?[\w-]+)\.md(?=[#"])', r'href="\1.html', body)
         for label in ("Avoid", "Prefer"):
             body = body.replace(
                 f"<p><strong>{label}</strong> — ",

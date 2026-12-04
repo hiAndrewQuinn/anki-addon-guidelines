@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "artifacts": {
+    "current": {
+      "package": "guidelines_tag_normalizer",
+      "archive": "tag_normalizer_v2.ankiaddon",
+      "sha256": "ca2d187b86a47a96af113675b74ab0bcae44bfed9157fd069dc50c2827f627a5"
+    }
+  },
+  "fixture": {
+    "name": "guidelines_demo.apkg",
+    "sha256": "704ac924b175baf3d969528f056192f0904b46562336bd8a4e138d62db847bf5"
+  },
+  "feature_probe": {
+    "name": "failure_probe.py",
+    "sha256": "79b6a4491e1080de41775d032600719b595882da380e798fd69e48b08ac6f6b2"
+  },
+  "cases": [],
+  "runs": [
+    {
+      "requested_anki": "24.06.3",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: late-preview",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The original result was delivered",
+              "passed": true
+            },
+            {
+              "name": "The retired dialog stayed closed",
+              "passed": true
+            },
+            {
+              "name": "The replacement stayed idle",
+              "passed": true
+            },
+            {
+              "name": "Browser closed before the next case",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: failed-write",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "Preview prepared an edit",
+              "passed": true
+            },
+            {
+              "name": "The failure reached the controller",
+              "passed": true
+            },
+            {
+              "name": "Exactly one batch save was attempted",
+              "passed": true
+            },
+            {
+              "name": "All fixture notes kept their original tags",
+              "passed": true
+            },
+            {
+              "name": "Browser closed before the next case",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: closed-browser",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The Browser window was disposed",
+              "passed": true
+            },
+            {
+              "name": "The original result was delivered",
+              "passed": true
+            },
+            {
+              "name": "The Browser's preview stayed closed",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: closed-profile",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The collection actually closed",
+              "passed": true
+            },
+            {
+              "name": "The result arrived after profile closure",
+              "passed": true
+            },
+            {
+              "name": "The closed workflow rejected its old result",
+              "passed": true
+            },
+            {
+              "name": "The reloaded profile has its original tags",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "24.06.3",
+            "python": "3.9.18",
+            "qt": "6.6.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    },
+    {
+      "requested_anki": "26.09.5",
+      "scenario": "fresh",
+      "status": "passed",
+      "stages": [
+        {
+          "phase": "install_current",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "Synthetic fixture imported",
+              "passed": true
+            },
+            {
+              "name": "Anki accepted the release archive",
+              "passed": true
+            },
+            {
+              "name": "Anki marked the installed release compatible",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        },
+        {
+          "phase": "verify_fresh",
+          "status": "passed",
+          "checks": [
+            {
+              "name": "The installed add-on was imported at launch",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: late-preview",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The original result was delivered",
+              "passed": true
+            },
+            {
+              "name": "The retired dialog stayed closed",
+              "passed": true
+            },
+            {
+              "name": "The replacement stayed idle",
+              "passed": true
+            },
+            {
+              "name": "Browser closed before the next case",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: failed-write",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "Preview prepared an edit",
+              "passed": true
+            },
+            {
+              "name": "The failure reached the controller",
+              "passed": true
+            },
+            {
+              "name": "Exactly one batch save was attempted",
+              "passed": true
+            },
+            {
+              "name": "All fixture notes kept their original tags",
+              "passed": true
+            },
+            {
+              "name": "Browser closed before the next case",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: closed-browser",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The Browser window was disposed",
+              "passed": true
+            },
+            {
+              "name": "The original result was delivered",
+              "passed": true
+            },
+            {
+              "name": "The Browser's preview stayed closed",
+              "passed": true
+            },
+            {
+              "name": "Recognized failure case: closed-profile",
+              "passed": true
+            },
+            {
+              "name": "Five synthetic notes selected",
+              "passed": true
+            },
+            {
+              "name": "The planner started and is still pending",
+              "passed": true
+            },
+            {
+              "name": "The collection actually closed",
+              "passed": true
+            },
+            {
+              "name": "The result arrived after profile closure",
+              "passed": true
+            },
+            {
+              "name": "The closed workflow rejected its old result",
+              "passed": true
+            },
+            {
+              "name": "The reloaded profile has its original tags",
+              "passed": true
+            },
+            {
+              "name": "Feature probe completed",
+              "passed": true
+            }
+          ],
+          "runtime": {
+            "anki": "26.09.5",
+            "python": "3.13.18",
+            "qt": "6.11.2",
+            "os": "Linux",
+            "arch": "x86_64"
+          }
+        }
+      ]
+    }
+  ]
+}

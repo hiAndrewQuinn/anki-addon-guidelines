@@ -5,7 +5,7 @@ from weakref import WeakSet
 import aqt
 from aqt.operations import CollectionOp, QueryOp
 from aqt.qt import (
-    QAction, QDialog, QLabel, QPlainTextEdit, QPushButton, Qt, QVBoxLayout, qconnect,
+    QAction, QDialog, QLabel, QPlainTextEdit, QPushButton, Qt, QVBoxLayout, qconnect, sip,
 )
 from aqt.utils import tooltip
 
@@ -82,6 +82,8 @@ class TagDialog(QDialog):
             self.dispatch(ApplyRequested(self.state.request, tuple(self.browser.selected_notes())))
 
     def dispatch(self, message):
+        if sip.isdeleted(self):
+            message = CloseRequested()
         next_state, command = transition(self.state, message)
         if next_state is self.state:
             return
@@ -161,7 +163,7 @@ class TagDialog(QDialog):
 
 def show_dialog(browser):
     for dialog in dialogs:
-        if dialog.browser is browser and not isinstance(dialog.state, Closed):
+        if dialog.browser is browser and not sip.isdeleted(dialog) and not isinstance(dialog.state, Closed):
             dialog.raise_()
             dialog.activateWindow()
             return
@@ -191,7 +193,9 @@ def review_badge(html, card, kind):
 def invalidate_collection(*_args):
     for dialog in tuple(dialogs):
         dialog.scope.invalidate()
-        if not isinstance(dialog.state, Closed):
+        if sip.isdeleted(dialog):
+            dialog.dispatch(CloseRequested())
+        elif not isinstance(dialog.state, Closed):
             dialog.reject()
 
 
