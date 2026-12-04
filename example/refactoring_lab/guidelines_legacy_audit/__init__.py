@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 from aqt import gui_hooks
+from aqt.operations import QueryOp
 from aqt.qt import QAction, qconnect
 from aqt.utils import tooltip
 
@@ -17,12 +18,30 @@ def show_result(count, browser):
     tooltip(f"{count} selected notes have the legacy tag.", parent=browser)
 
 
+def count_matching(note_tags, legacy_tag):
+    target = legacy_tag.lower()
+    return sum(any(tag.lower() == target for tag in tags) for tags in note_tags)
+
+
 def inspect_selection(browser):
-    global last_result
-    legacy_tag = json.loads(RULES.read_text(encoding="utf-8"))["legacy_tag"]
-    notes = [browser.col.get_note(note_id) for note_id in browser.selected_notes()]
-    last_result = sum(note.has_tag(legacy_tag) for note in notes)
-    show_result(last_result, browser)
+    note_ids = tuple(browser.selected_notes())
+
+    def read_notes(col):
+        return tuple(tuple(col.get_note(note_id).tags) for note_id in note_ids)
+
+    def plan(tags):
+        def calculate(_col):
+            legacy_tag = json.loads(RULES.read_text(encoding="utf-8"))["legacy_tag"]
+            return count_matching(tags, legacy_tag)
+
+        def display(count):
+            global last_result
+            last_result = count
+            show_result(count, browser)
+
+        QueryOp(parent=browser, op=calculate, success=display).without_collection().run_in_background()
+
+    QueryOp(parent=browser, op=read_notes, success=plan).run_in_background()
 
 
 def add_menu(browser):
