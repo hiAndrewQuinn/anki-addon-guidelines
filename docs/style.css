@@ -95,6 +95,7 @@ a:hover { text-decoration-thickness: .14em; }
 }
 
 .hero {
+  overflow: clip;
   background: var(--hero);
   border-block-end: 1px solid var(--line);
 }
@@ -116,8 +117,9 @@ h1 {
   line-height: .96;
   letter-spacing: -.062em;
   font-weight: 600;
-  text-wrap: balance;
 }
+
+h1 span { display: block; }
 
 .summary {
   max-width: 41ch;
@@ -305,6 +307,7 @@ pre {
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--line);
   border-radius: .35rem;
+  overflow-x: auto;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.47;

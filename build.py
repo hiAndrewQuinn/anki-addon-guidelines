@@ -46,8 +46,11 @@ def build() -> str:
         )
 
     template = Template((ROOT / "page.html").read_text(encoding="utf-8"))
+    title_first, title_last = title.rsplit(" ", 1)
     return template.substitute(
         title=escape(title),
+        title_first=escape(title_first),
+        title_last=escape(title_last),
         summary=escape(summary.removeprefix("> ")),
         introduction=renderer.reset().convert(introduction),
         contents="\n".join(contents),
