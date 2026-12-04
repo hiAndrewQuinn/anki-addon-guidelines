@@ -1,0 +1,38 @@
+# Sync, migrations, and recovery
+
+> Preserve the user's collection through upgrades, profile switches, interrupted jobs, and uninstall.
+
+Write down what your feature stores and what Anki owns. Users should be able to tell what follows their collection, what survives an add-on update, and what they should export before removing the add-on.
+
+## Map each kind of data
+
+| Data | Durable location and recovery |
+| --- | --- |
+| Notes, tags, decks, and scheduling | Use Anki's collection APIs. Exercise Undo and sync on disposable data. Keep the data usable after uninstall. |
+| Media | Use Anki's media APIs. Test names and references on a second disposable profile. Use a media-inclusive export when verifying recovery. |
+| Add-on settings | Document defaults in `config.json` and `config.md`. Preserve existing overrides and migrate older shapes explicitly. |
+| Add-on-owned persistent files | Put upgrade-persistent files in `user_files`. Provide export for important data and document the effect of uninstall. |
+| Derived cache | Define when to invalidate and how to rebuild it. Keep irreplaceable user work elsewhere. |
+
+Automatic collection backups omit media. A recovery exercise should include opening the backup or export in a spare profile and checking the data you promised to restore.
+
+[Anki backups](https://docs.ankiweb.net/manual/backups) · [Add-on configuration](https://docs.ankiweb.net/addons/addon-config) · [Anki sync](https://docs.ankiweb.net/manual/syncing)
+
+## Migrate in explicit steps
+
+1. Read the stored version and inspect the affected items. Validate the planned change before writing. Offer a preview and backup instructions for a destructive or irreversible migration.
+2. Perform each collection change through Anki. For a small user-approved change, prefer one undoable batch. For jobs split into independently committed batches, track completed work and report what can be undone.
+3. Record completion after the relevant write succeeds. Make reconciliation safe if the process stops between a commit and the completion record. For example, determine whether each item already has the desired value before retrying.
+4. Verify the upgraded profile, then test a clean install, a second run with the same input, a restore, and a sync round trip if the migration touches synced data.
+
+A custom undo entry can combine supported collection operations into one menu action. It does not roll back external API calls, files, or earlier commits after a later step fails. A migration with those effects needs its own recovery policy. For example, if a job migrates and commits records in batches, keep a list of completed IDs and recheck each record on restart. After an interruption between a commit and bookkeeping, a record already at the target state can be recorded as complete without repeating the write. Keep an export of the original data for a full rollback.
+
+[Anki undo guidance](https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4) · [Anki collection APIs](https://docs.ankiweb.net/addons/the-anki-module)
+
+## Rehearse interrupted work
+
+Run an operation while closing the dialog, closing the profile, or initiating a collection reload. Separate a pending computation from an approved write already committed. Show a stale preview as stale and let the user prepare a fresh one. Check what happens when an operation is requested twice.
+
+For the worked example, tag normalization is an on-demand, idempotent migration of selected notes. It keeps existing data outside the explicit rename rule, applies one undoable batch, and rejects an outdated plan before writing. Repeat the operation after a successful apply and expect an empty preview. Disable the add-on and confirm that the resulting tags are still ordinary Anki tags.
+
+[Worked example](worked-example.md)

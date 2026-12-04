@@ -1,0 +1,35 @@
+# Composability and conflict testing
+
+> Share Anki's hooks, screens, and collection with other add-ons.
+
+Build around the possibility that another add-on is using the same hook, browser window, shortcut, or note. Keep the scope of each contribution visible in the code and exercise the combinations in a disposable profile.
+
+## Preserve other contributions
+
+Extend hook inputs in place only when that is the hook's contract. Filters should return the incoming value when they have nothing to add. For bridge filters, respect a result already marked as handled. Request an upstream hook for missing extension points. If a compatibility wrapper is needed, forward arguments and results and test both wrapper orders.
+
+Use a namespaced action object name and check the target menu before registering it again. Keep shortcuts configurable and scoped to the window where they make sense. Scope web assets and bridge commands to the view they belong to. Keep registration idempotent and avoid mutating the hook list during dispatch.
+
+[Anki hooks and filters](https://docs.ankiweb.net/addons/hooks-and-filters) · [Anki hook reference](https://docs.ankiweb.net/addons/hooks-reference)
+
+## Treat edits as proposals
+
+Capture the values the feature depends on during preview. At commit time, fetch fresh notes in a serialized collection operation and verify the relevant values again. If a note in the plan disappeared or its relevant tags changed, abort the batch before writing and give the user a way to refresh the preview. If the promise is to include every eligible note at commit time, also recheck the notes that yielded no proposed edit. The demo applies an explicit list of edits, so a newly eligible note stays untouched until the next preview. An unrelated field edit can survive a tag edit if you read the fresh note and change only the tags.
+
+This is optimistic conflict detection at the operation boundary. It works with other add-ons that use Anki's collection operation queue. Code that bypasses the queue or writes directly to the database can violate those assumptions. Avoid making a cross-add-on atomicity promise the collection API cannot enforce.
+
+[Anki's collection APIs](https://docs.ankiweb.net/addons/the-anki-module) · [Anki background operations](https://docs.ankiweb.net/addons/background-ops)
+
+## Run tests with another add-on installed
+
+| Test | Expected result |
+| --- | --- |
+| Register both filters in either order. | Each contribution survives and unrelated inputs pass through. |
+| Open and reopen the Browser. | The two distinct commands appear once per window. |
+| Preview a tag change, then change the tags of a note in the plan through the fixture add-on. | Applying the old plan is rejected before any of the selected notes are written. |
+| Change an unrelated field after preview. | The field change survives application of the tag plan. |
+| Close the owning dialog or profile with a result pending. | The late result cannot affect a new window or profile. |
+
+Check these behaviors with the same packages users install. A local test that composes callback functions is useful and can cover permutations cheaply. A Browser smoke test can also catch wrong hook signatures, menu placement, and teardown behavior.
+
+[Worked example and conflict fixture](worked-example.md)

@@ -1,0 +1,6 @@
+{
+  "package": "guidelines_tag_normalizer",
+  "name": "Tag Normalizer (Anki Guidelines example)",
+  "human_version": "1.0.0",
+  "min_point_version": 240603
+}

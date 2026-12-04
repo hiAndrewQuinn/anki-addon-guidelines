@@ -337,3 +337,36 @@ footer { border-block-start: 1px solid var(--line); color: var(--muted); }
   h1 { font-size: clamp(2.4rem, 13vw, 3.35rem); }
   .contents ul { grid-template-columns: minmax(0, 1fr); }
 }
+
+.guide-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+
+.guide-hero h1 {
+  max-width: 24ch;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+
+.guide-hero .summary { max-width: 65ch; margin-bottom: 0; }
+
+.guide table {
+  width: 100%;
+  margin: 0 0 1.15rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .9rem;
+}
+
+.guide th, .guide td {
+  padding: .65rem;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.guide th { background: var(--hero); }
+
+@media (max-width: 32rem) {
+  .guide th, .guide td { padding: .38rem; font-size: .83rem; }
+}

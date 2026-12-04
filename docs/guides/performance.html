@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep reviews responsive and move CPU-heavy work into Rust behind a thin Python interface.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/performance.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Performance and the Rust boundary · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="performance.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Performance and the Rust boundary</h1>
+        <p class="summary">Keep reviews responsive and move CPU-heavy work into Rust behind a thin Python interface.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#measure-the-feature-the-user-feels"><span>Measure the feature the user feels</span></a></li>
+<li><a href="#keep-python-thin"><span>Keep Python thin</span></a></li>
+<li><a href="#measure-the-boundary-before-shipping-it"><span>Measure the boundary before shipping it</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Performance and the Rust boundary">
+        <div class="introduction">
+<p>Make the fast path predictable. Keep imports, hook callbacks, and card flips cheap, and benchmark a separate bulk path for expensive work. Anki's Python collection APIs already call a Rust backend. Batch through those APIs before writing another native layer.</p>
+        </div>
+        <section class="chapter" aria-labelledby="measure-the-feature-the-user-feels"><h2 id="measure-the-feature-the-user-feels">Measure the feature the user feels<a class="permalink" href="#measure-the-feature-the-user-feels" aria-label="Link to Measure the feature the user feels">#</a></h2>
+<p>Measure startup with and without the add-on, the time from an action to visible feedback, and review latency while the add-on has work pending. For bulk jobs, record the collection read, computation, collection write, and UI update separately. Use the same synthetic collection, Anki version, platform, and workload for both runs. Report a median and a tail measurement or range, and say whether startup and first-use costs are included.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reviewer pauses during a job</td>
+<td>Event-loop delay or card-flip latency while the job runs.</td>
+</tr>
+<tr>
+<td>Bulk preview is slow</td>
+<td>Snapshot read time and the time to produce the plan.</td>
+</tr>
+<tr>
+<td>Rust version feels the same</td>
+<td>Time spent converting values, waiting for the collection queue, and writing changes.</td>
+</tr>
+<tr>
+<td>Anki starts slowly</td>
+<td>Import and native module load time before the reviewer is usable.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/ankitects/anki/blob/main/pylib/README.md">Anki Python layer and Rust backend</a> · <a href="https://docs.ankiweb.net/addons/background-ops">Anki background operations</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-python-thin"><h2 id="keep-python-thin">Keep Python thin<a class="permalink" href="#keep-python-thin" aria-label="Link to Keep Python thin">#</a></h2>
+<p>Keep hooks, Qt, and collection operations in Python. Move an entire batch of CPU-heavy transformations into Rust, pass plain values once, and return a plan. Reuse the same fixtures for the Python and Rust implementations and compare their outputs. Reserve collection serialization for work that needs the collection. A pure planning phase can run outside that queue after the snapshot is captured.</p>
+<p>With PyO3, copy or extract Python-owned inputs before detaching from the Python interpreter, compute over owned Rust values, then convert the result back. Detaching can let other Python threads run. The caller still needs to run expensive work off the UI thread, and the job needs bounded inputs and concurrency. Keep cancellation cooperative where the work supports it. Otherwise distinguish discarding the result from interrupting the work. The demo limits notes and total tag text per preview. For larger tasks that can survive a view closing, consider a per-profile job budget so repeatedly reopening the view cannot fill the queue. <a href="https://pyo3.rs/main/parallelism">PyO3 parallelism</a></p>
+</section>
+<section class="chapter" aria-labelledby="measure-the-boundary-before-shipping-it"><h2 id="measure-the-boundary-before-shipping-it">Measure the boundary before shipping it<a class="permalink" href="#measure-the-boundary-before-shipping-it" aria-label="Link to Measure the boundary before shipping it">#</a></h2>
+<p>Include marshalling and result conversion in the Python-versus-Rust benchmark. Also run a collection-backed comparison with real reads and writes. A native planner can be faster while the overall operation stays dominated by collection calls. Keep the two numbers separate.</p>
+<p>For an in-process extension, target the Anki runtime's Python ABI, OS, and architecture. An <code>abi3</code> build can reduce the Python-version matrix when your binding supports it. Platform artifacts still need testing against actual Anki builds. Load the extension on demand and give unsupported users a clear fallback or a clear installation error. A native extension shares Anki's process and can crash it.</p>
+<p>The worked add-on ships a portable Python implementation and provides a buildable native alternative. Its benchmark exists to show where the boundary pays off, including cases where Anki's collection operations dominate.</p>
+<p><a href="https://www.maturin.rs/distribution.html">Maturin distribution</a> · <a href="worked-example.html">Worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

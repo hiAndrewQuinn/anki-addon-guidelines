@@ -15,6 +15,7 @@
     <div class="frame bar">
       <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
       <nav aria-label="Site">
+        <a href="#technical-guides">Technical guides</a>
         <a href="llms.txt">Plain Markdown</a>
         <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
@@ -57,6 +58,7 @@
 <li><a href="#keep-dependencies-inside-the-package"><span class="principle-number" aria-hidden="true">10</span><span>Keep dependencies inside the package</span></a></li>
 <li><a href="#ship-what-you-tested"><span class="principle-number" aria-hidden="true">11</span><span>Ship what you tested</span></a></li>
 <li><a href="#design-for-failure-and-recovery"><span class="principle-number" aria-hidden="true">12</span><span>Design for failure and recovery</span></a></li>
+<li><a href="#technical-guides"><span>Technical guides</span></a></li>
 <li><a href="#release-checklist"><span>Release checklist</span></a></li>
 <li><a href="#further-reading"><span>Further reading</span></a></li>
           </ul>
@@ -301,6 +303,17 @@ QueryOp(
 <p>Use a profile or view lifetime check on failures as well as successes. If you offer diagnostics, redact sensitive context before displaying or storing it.</p>
 <p><a href="https://docs.ankiweb.net/addons/debugging">Debugging add-ons</a> · <a href="https://docs.ankiweb.net/manual/backups">Anki backups</a></p>
 </section>
+<section class="chapter" aria-labelledby="technical-guides"><h2 id="technical-guides">Technical guides<a class="permalink" href="#technical-guides" aria-label="Link to Technical guides">#</a></h2>
+<ul>
+<li><a href="guides/security.html">Security in a shared process</a> — Validate inputs, bound effects, and review packages.</li>
+<li><a href="guides/performance.html">Performance and the Rust boundary</a> — Keep reviews responsive and measure native code end to end.</li>
+<li><a href="guides/composability.html">Composability and conflict testing</a> — Share hooks, screens, and the collection.</li>
+<li><a href="guides/functional-design.html">Functional design and explicit state</a> — Isolate decisions, model transitions, and replay events.</li>
+<li><a href="guides/recovery.html">Sync, migrations, and recovery</a> — Preserve user data through upgrades and interruption.</li>
+<li><a href="guides/troubleshooting.html">Troubleshooting and API selection</a> — Choose an extension point and reproduce a failure.</li>
+<li><a href="guides/worked-example.html">Worked example</a> — Install a tag normalizer, try a conflict, and compare the Python and Rust planners.</li>
+</ul>
+</section>
 <section class="chapter" aria-labelledby="release-checklist"><h2 id="release-checklist">Release checklist<a class="permalink" href="#release-checklist" aria-label="Link to Release checklist">#</a></h2>
 <ul>
 <li>Install the actual archive on a clean profile. Upgrade from the previous release with customized settings and user files.</li>
@@ -309,6 +322,7 @@ QueryOp(
 <li>Test one-way sync and a round trip on disposable data when your feature affects sync, media, or note types.</li>
 <li>Review with a second add-on on the same screen. Try keyboard-only navigation, dark mode, and a narrow window.</li>
 <li>Test offline mode and timeouts. Check that logs exclude content and credentials and that remote features ask before sending user data.</li>
+<li>Replay out-of-order results, duplicate confirmation, and stale edits. If you ship a native module, verify the artifact and fallback on the platforms you claim.</li>
 <li>Disable and remove the add-on on a test profile. Confirm the collection is still usable and the documented export and recovery steps work.</li>
 </ul>
 </section>

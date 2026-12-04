@@ -1,2 +1,6 @@
 __pycache__/
 .venv/
+/example/native/target/
+/example/native/dist/
+*.abi3.so
+*.pyd

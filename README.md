@@ -3,9 +3,10 @@
 An independent guide to building safe, composable, responsive Anki desktop add-ons.
 
 - [Read the guide](https://hiandrewquinn.github.io/anki-addon-guidelines/)
-- [Read the full guide as Markdown](https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt)
+- [Technical guides and worked example](https://hiandrewquinn.github.io/anki-addon-guidelines/#technical-guides)
+- [Read the principles and guide index as Markdown](https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt)
 
-Edit [the Markdown source](docs/llms.txt) to change the guide. The HTML is generated from that file. GitHub Pages serves the `docs/` directory on `main`.
+Edit [the principles](docs/llms.txt) and the [technical guide sources](docs/guides/) to change the site. The HTML is generated from those Markdown files. GitHub Pages serves the `docs/` directory on `main`.
 
 ```sh
 python3 -m venv .venv
@@ -15,3 +16,5 @@ python3 -m venv .venv
 ```
 
 Open [localhost:8000](http://localhost:8000/) to preview. Commit both the source and regenerated HTML when editing the guide. For a correction or a new example, include the Anki versions and operating systems you checked and link to the relevant docs or source.
+
+The [example README](example/README.md) covers the sample add-ons, fixture deck, Rust extension, and verification commands.

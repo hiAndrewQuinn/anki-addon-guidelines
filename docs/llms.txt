@@ -357,6 +357,16 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 [Debugging add-ons](https://docs.ankiweb.net/addons/debugging) · [Anki backups](https://docs.ankiweb.net/manual/backups)
 
+## Technical guides
+
+- [Security in a shared process](guides/security.md) — Validate inputs, bound effects, and review packages.
+- [Performance and the Rust boundary](guides/performance.md) — Keep reviews responsive and measure native code end to end.
+- [Composability and conflict testing](guides/composability.md) — Share hooks, screens, and the collection.
+- [Functional design and explicit state](guides/functional-design.md) — Isolate decisions, model transitions, and replay events.
+- [Sync, migrations, and recovery](guides/recovery.md) — Preserve user data through upgrades and interruption.
+- [Troubleshooting and API selection](guides/troubleshooting.md) — Choose an extension point and reproduce a failure.
+- [Worked example](guides/worked-example.md) — Install a tag normalizer, try a conflict, and compare the Python and Rust planners.
+
 ## Release checklist
 
 - Install the actual archive on a clean profile. Upgrade from the previous release with customized settings and user files.
@@ -365,6 +375,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - Test one-way sync and a round trip on disposable data when your feature affects sync, media, or note types.
 - Review with a second add-on on the same screen. Try keyboard-only navigation, dark mode, and a narrow window.
 - Test offline mode and timeouts. Check that logs exclude content and credentials and that remote features ask before sending user data.
+- Replay out-of-order results, duplicate confirmation, and stale edits. If you ship a native module, verify the artifact and fallback on the platforms you claim.
 - Disable and remove the add-on on a test profile. Confirm the collection is still usable and the documented export and recovery steps work.
 
 ## Further reading

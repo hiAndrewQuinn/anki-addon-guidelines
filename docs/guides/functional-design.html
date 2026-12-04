@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Put decisions in pure functions, give state an owner, and make workflows replayable.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/functional-design.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Functional design and explicit state · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="functional-design.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Functional design and explicit state</h1>
+        <p class="summary">Put decisions in pure functions, give state an owner, and make workflows replayable.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#find-the-state-machines-hiding-in-callbacks"><span>Find the state machines hiding in callbacks</span></a></li>
+<li><a href="#process-messages-under-one-owner"><span>Process messages under one owner</span></a></li>
+<li><a href="#replay-difficult-sequences"><span>Replay difficult sequences</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Functional design and explicit state">
+        <div class="introduction">
+<p>Treat domain logic as a function of its inputs. Pass the current data and rules as values. Return a result, a proposed change, or a request for an effect. Keep clocks, random identifiers, widgets, the collection, files, and network calls at the boundary. An add-on author or coding agent can inspect the input and result of a pure function without reproducing the current Qt session.</p>
+<p>The worked example's planner takes a snapshot of note IDs and tags and returns edits with before-and-after values. It cannot change a note. The collection layer interprets the returned edits after the user confirms and the preconditions still hold.</p>
+<p><a href="https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell">Functional Core, Imperative Shell</a> · <a href="https://guide.elm-lang.org/effects/">Elm commands and subscriptions</a></p>
+        </div>
+        <section class="chapter" aria-labelledby="find-the-state-machines-hiding-in-callbacks"><h2 id="find-the-state-machines-hiding-in-callbacks">Find the state machines hiding in callbacks<a class="permalink" href="#find-the-state-machines-hiding-in-callbacks" aria-label="Link to Find the state machines hiding in callbacks">#</a></h2>
+<p>Inventory every workflow that spans more than one event. Look for an enabled button used as a permission check, a future stored on a global, and flags whose combinations encode phases. Write down who owns each state, which events can reach it, what it may request, and what clears it. Model independent workflows independently, and model a window's lifetime separately when it can end during any phase.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Accepted event</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Idle or ready</td>
+<td>Preview requested</td>
+<td>Enter preparing with a fresh request ID.</td>
+</tr>
+<tr>
+<td>Preparing</td>
+<td>Matching preview result</td>
+<td>Enter ready with a plan, or report failure.</td>
+</tr>
+<tr>
+<td>Preparing</td>
+<td>New preview requested</td>
+<td>Begin a new request and discard completions from the earlier request.</td>
+</tr>
+<tr>
+<td>Ready</td>
+<td>User confirms</td>
+<td>Enter applying and request one collection operation.</td>
+</tr>
+<tr>
+<td>Applying</td>
+<td>Write completes or fails</td>
+<td>Report the committed count or the reason to preview again.</td>
+</tr>
+<tr>
+<td>Any open state</td>
+<td>Dialog closes or collection becomes unavailable</td>
+<td>Invalidate UI work and discard late messages.</td>
+</tr>
+</tbody>
+</table>
+<p>Use Rust enum variants with their own payloads, and keep matches exhaustive. In Python, use frozen dataclasses with immutable fields or a typed union. A frozen dataclass can still contain a mutable list, so make nesting explicit. A data type should make impossible combinations hard to represent. Combine states that accept the same events and differ only in feedback. The demo returns to idle with an error message after a failed operation, since the next action is another preview in either case.</p>
+<p>Here is the acceptance rule as a pure Rust transition. This example uses a generic plan so the state machine can be tested independently of Anki note data.</p>
+<pre><code class="language-rust">enum Preview&lt;Plan&gt; {
+    Idle,
+    Preparing { request: u64 },
+    Ready(Plan),
+    Closed,
+}
+
+fn receive&lt;Plan&gt;(state: Preview&lt;Plan&gt;, request: u64, plan: Plan) -&gt; Preview&lt;Plan&gt; {
+    match state {
+        Preview::Preparing { request: active } if request == active =&gt; Preview::Ready(plan),
+        unchanged @ (Preview::Idle | Preview::Preparing { .. }
+                     | Preview::Ready(_) | Preview::Closed) =&gt; unchanged,
+    }
+}
+</code></pre>
+<p><a href="https://weizmann.esploro.exlibrisgroup.com/esploro/outputs/journalArticle/STATECHARTS---A-VISUAL-FORMALISM-FOR/993262112803596">Harel's statecharts paper</a> · <a href="https://doc.rust-lang.org/book/ch06-00-enums.html">Rust enums</a> · <a href="https://typing.python.org/en/latest/guides/unreachable.html">Python exhaustiveness checking</a></p>
+</section>
+<section class="chapter" aria-labelledby="process-messages-under-one-owner"><h2 id="process-messages-under-one-owner">Process messages under one owner<a class="permalink" href="#process-messages-under-one-owner" aria-label="Link to Process messages under one owner">#</a></h2>
+<p>An actor-style controller owns its workflow state and processes messages serially. A hook, button, or worker completion sends a message. The controller runs a pure transition, commits the next state, then executes any returned command. Results come back as messages with their request ID. For dialog state, Anki's UI event loop can provide that serialization. An add-on needs no separate runtime just to own a queue.</p>
+<p>Keep the collection lifetime in the scope of the operation. Closing a dialog can retire its UI state while an explicitly approved write is already running. A transition to closed is never evidence that the write was rolled back. Check collection identity at execution, and report committed work through the normal Anki update and undo path.</p>
+<p><a href="https://www.erlang.org/doc/system/ref_man_processes.html">Erlang processes and messages</a> · <a href="https://doc.qt.io/qt-6/threads-qobject.html">Qt thread affinity</a></p>
+</section>
+<section class="chapter" aria-labelledby="replay-difficult-sequences"><h2 id="replay-difficult-sequences">Replay difficult sequences<a class="permalink" href="#replay-difficult-sequences" aria-label="Link to Replay difficult sequences">#</a></h2>
+<p>Write a test that starts preview A, starts B, receives B, then receives A. Confirm that only B's plan can be applied. Add duplicate confirmation, failed preview, and closure during a pending job. Exercise the reducer without Qt and verify the effect layer separately with real collection operations. If the event space grows, generate sequences and check invariants such as at most one apply per approval.</p>
+<p><a href="https://hypothesis.readthedocs.io/en/latest/stateful.html">Hypothesis stateful testing</a> · <a href="worked-example.html">Worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

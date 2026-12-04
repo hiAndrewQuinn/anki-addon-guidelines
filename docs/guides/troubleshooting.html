@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pick the right Anki extension point and turn a symptom into a reproducible report.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/troubleshooting.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Troubleshooting and API selection · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="troubleshooting.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Troubleshooting and API selection</h1>
+        <p class="summary">Pick the right Anki extension point and turn a symptom into a reproducible report.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#choose-a-place-for-the-work"><span>Choose a place for the work</span></a></li>
+<li><a href="#start-with-the-symptom"><span>Start with the symptom</span></a></li>
+<li><a href="#collect-a-useful-report"><span>Collect a useful report</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Troubleshooting and API selection">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="choose-a-place-for-the-work"><h2 id="choose-a-place-for-the-work">Choose a place for the work<a class="permalink" href="#choose-a-place-for-the-work" aria-label="Link to Choose a place for the work">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>I need to…</th>
+<th>Use</th>
+<th>Keep in mind</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add an action or respond to an Anki event.</td>
+<td>A documented <code>gui_hooks</code> or <code>anki.hooks</code> callback.</td>
+<td>Preserve the hook's return contract and keep synchronous callbacks short.</td>
+</tr>
+<tr>
+<td>Read selected notes from the collection.</td>
+<td>A collection-bound <code>QueryOp</code>.</td>
+<td>Capture widget selection on the main thread first. Return plain data.</td>
+</tr>
+<tr>
+<td>Fetch data or compute over an already captured snapshot.</td>
+<td><code>QueryOp.without_collection()</code> or a bounded worker.</td>
+<td>Avoid accessing the collection, and deliver completions to the owning UI controller.</td>
+</tr>
+<tr>
+<td>Write an undoable batch of note changes.</td>
+<td>A built-in collection helper or <code>CollectionOp</code>.</td>
+<td>Return Anki's change result and revalidate the preview before the write.</td>
+</tr>
+<tr>
+<td>Change a widget or show feedback.</td>
+<td>A UI callback on Qt's main thread.</td>
+<td>Verify that the window and request are still current.</td>
+</tr>
+<tr>
+<td>Publish assets for one Anki webview.</td>
+<td>Web exports and the matching content hook.</td>
+<td>Limit exports and scope the view, asset names, and bridge messages.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://docs.ankiweb.net/addons/background-ops">Anki background operations</a> · <a href="https://docs.ankiweb.net/addons/hooks-and-filters">Anki hooks and filters</a> · <a href="https://doc.qt.io/qt-6/threads-qobject.html">Qt threads and QObjects</a></p>
+</section>
+<section class="chapter" aria-labelledby="start-with-the-symptom"><h2 id="start-with-the-symptom">Start with the symptom<a class="permalink" href="#start-with-the-symptom" aria-label="Link to Start with the symptom">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+<th>How to confirm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Anki freezes while flipping a card.</td>
+<td>Look for a synchronous fetch, heavy renderer, or expensive filter.</td>
+<td>Time the callback and check reviewer input during a background job.</td>
+</tr>
+<tr>
+<td>A Browser row still shows an old value after a write.</td>
+<td>Check whether the operation returned the correct change result through <code>CollectionOp</code>.</td>
+<td>Reproduce on a spare profile and watch whether the Browser refreshes when the operation completes.</td>
+</tr>
+<tr>
+<td>A request finishes after a profile switch.</td>
+<td>Check the request identity and collection lifetime at completion.</td>
+<td>Start work, close the profile or view, and deliver a delayed result.</td>
+</tr>
+<tr>
+<td>Two add-ons work alone but fail together.</td>
+<td>Inspect shared hooks, shortcut scope, CSS, imports, and collection writes.</td>
+<td>Install only those two add-ons, vary activation order, and record the smallest conflicting action.</td>
+</tr>
+<tr>
+<td>An add-on works on one OS but fails on another.</td>
+<td>Compare the actual Anki runtime, native binary ABI and architecture, and release artifact.</td>
+<td>Install the same archive on a clean profile on each claimed target.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="chapter" aria-labelledby="collect-a-useful-report"><h2 id="collect-a-useful-report">Collect a useful report<a class="permalink" href="#collect-a-useful-report" aria-label="Link to Collect a useful report">#</a></h2>
+<p>Start Anki in safe mode to establish the behavior with add-ons disabled. On a disposable profile, re-enable the feature under investigation and add back related add-ons until the issue returns. Record the Anki and add-on versions, OS and architecture, sequence of actions, and the stage at which the error appeared. If the failure depends on particular note data, create the smallest synthetic note that reproduces it.</p>
+<p>Keep identifiers and content out of default logs. Capture timing, counts, outcome categories, and sanitized exceptions. Ask for review history or deck content only when essential and after explaining why it is needed.</p>
+<p><a href="https://docs.ankiweb.net/files.html#startup-options">Anki safe mode</a> · <a href="https://docs.ankiweb.net/addons/debugging">Debugging Anki add-ons</a> · <a href="worked-example.html">Worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -10,14 +10,17 @@ from markdown.extensions.toc import slugify
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
+HOME = SITE / "llms.txt"
+BASE_URL = "https://hiandrewquinn.github.io/anki-addon-guidelines/"
 
 
-def build() -> str:
-    source = (SITE / "llms.txt").read_text(encoding="utf-8")
+def build(source_path: Path = HOME) -> str:
+    source = source_path.read_text(encoding="utf-8")
+    is_home = source_path == HOME
     opening, *chapters = re.split(r"^## ", source, flags=re.MULTILINE)
     title, opening = opening.removeprefix("# ").split("\n\n", 1)
     summary, introduction = opening.split("\n\n", 1)
-    renderer = Markdown(extensions=["fenced_code", "sane_lists"])
+    renderer = Markdown(extensions=["fenced_code", "sane_lists", "tables"])
     contents = []
     sections = []
     number = 0
@@ -27,6 +30,7 @@ def build() -> str:
         anchor = slugify(heading, "-")
         heading = escape(heading)
         body = renderer.reset().convert(body)
+        body = re.sub(r'href="((?:guides/)?[\w-]+)\.md"', r'href="\1.html"', body)
         for label in ("Avoid", "Prefer"):
             body = body.replace(
                 f"<p><strong>{label}</strong> — ",
@@ -34,7 +38,7 @@ def build() -> str:
             )
 
         marker = ""
-        if '<p class="example-caption avoid">' in body:
+        if is_home and '<p class="example-caption avoid">' in body:
             number += 1
             marker = f'<span class="principle-number" aria-hidden="true">{number:02}</span>'
         contents.append(f'<li><a href="#{anchor}">{marker}<span>{heading}</span></a></li>')
@@ -45,10 +49,13 @@ def build() -> str:
             f'</h2>\n{body}\n</section>'
         )
 
-    template = Template((ROOT / "page.html").read_text(encoding="utf-8"))
+    template_name = "page.html" if is_home else "guide.html"
+    template = Template((ROOT / template_name).read_text(encoding="utf-8"))
     title_first, title_last = title.rsplit(" ", 1)
     return template.substitute(
         title=escape(title),
+        canonical=BASE_URL + output_path(source_path).relative_to(SITE).as_posix(),
+        markdown_file=escape(source_path.name),
         title_first=escape(title_first),
         title_last=escape(title_last),
         summary=escape(summary.removeprefix("> ")),
@@ -58,5 +65,10 @@ def build() -> str:
     )
 
 
+def output_path(source_path: Path) -> Path:
+    return SITE / "index.html" if source_path == HOME else source_path.with_suffix(".html")
+
+
 if __name__ == "__main__":
-    (SITE / "index.html").write_text(build(), encoding="utf-8")
+    for source_path in [HOME, *sorted((SITE / "guides").glob("*.md"))]:
+        output_path(source_path).write_text(build(source_path), encoding="utf-8")

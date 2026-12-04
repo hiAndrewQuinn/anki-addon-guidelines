@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protect collection data, credentials, and the desktop process at every boundary your add-on introduces.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/security.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Security in a shared process · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="security.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Security in a shared process</h1>
+        <p class="summary">Protect collection data, credentials, and the desktop process at every boundary your add-on introduces.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#trace-the-data"><span>Trace the data</span></a></li>
+<li><a href="#keep-the-network-optional-where-it-can-be"><span>Keep the network optional where it can be</span></a></li>
+<li><a href="#review-what-you-publish"><span>Review what you publish</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Security in a shared process">
+        <div class="introduction">
+<p>Anki loads add-ons into its own desktop process. Treat the add-on package and its dependencies as executable code that can access what Anki can access. Separately, treat card HTML, note fields, imported files, webview messages, and remote replies as data. Give each boundary a narrow interface and test what happens when inputs are missing, malformed, or unexpectedly large.</p>
+        </div>
+        <section class="chapter" aria-labelledby="trace-the-data"><h2 id="trace-the-data">Trace the data<a class="permalink" href="#trace-the-data" aria-label="Link to Trace the data">#</a></h2>
+<p>Review each path from input to effect. Write down who controls the input, what data crosses the boundary, and what the receiver is allowed to do.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Validate at the boundary</th>
+<th>Allowed effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Note fields and media names</td>
+<td>Check size and format. Treat card text as text unless you intentionally support markup.</td>
+<td>Show a preview or request a specific media item.</td>
+</tr>
+<tr>
+<td>Webview message</td>
+<td>Verify the view context, command, argument types, size, and current workflow state. Preserve the previous handler's result for other messages.</td>
+<td>Request a narrowly scoped action on the active view.</td>
+</tr>
+<tr>
+<td>Import or remote reply</td>
+<td>Check format, size, and semantic limits before planning changes. Resolve file destinations inside the intended directory.</td>
+<td>Produce a reviewable proposal.</td>
+</tr>
+<tr>
+<td>User confirmation</td>
+<td>Check the profile, current request, selected notes, and relevant note values again before commit.</td>
+<td>Apply precisely the approved changes.</td>
+</tr>
+</tbody>
+</table>
+<p>Render plain text with Qt's plain-text mode or DOM <code>textContent</code>. If a preview really needs rich text, define the markup you support and use an appropriate sanitizer. Checking the webview context identifies the receiving view. It does not establish that the user approved a write. Route write commands through Python-side state and confirmation.</p>
+<p><a href="https://addon-docs.ankiweb.net/hooks-and-filters.html">Anki webview hooks and assets</a> · <a href="https://doc.qt.io/qt-6/qlabel.html#textFormat-prop">Qt label text formats</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-the-network-optional-where-it-can-be"><h2 id="keep-the-network-optional-where-it-can-be">Keep the network optional where it can be<a class="permalink" href="#keep-the-network-optional-where-it-can-be" aria-label="Link to Keep the network optional where it can be">#</a></h2>
+<p>For a network feature, disclose the recipient and show which fields or files will be sent before sending them. Require an explicit action to initiate the transfer. Give requests timeouts and bounded retries, and validate replies before they reach the collection. Keep useful local features available offline.</p>
+<p>Store long-lived credentials in an OS credential store where practical. Exclude note bodies, access tokens, and raw service responses from diagnostics. Provide the operation name, add-on and Anki versions, stage, error category, and counts when those are sufficient to investigate a problem.</p>
+</section>
+<section class="chapter" aria-labelledby="review-what-you-publish"><h2 id="review-what-you-publish">Review what you publish<a class="permalink" href="#review-what-you-publish" aria-label="Link to Review what you publish">#</a></h2>
+<p>Build the archive from a defined set of shipping files. Keep lockfiles and source available for bundled dependencies, document who built native artifacts, and test the exact archive users will receive. Check the archive for local settings, private test data, hidden files, and credentials. Prefer an explicit update channel and keep executable downloads out of startup and review hooks.</p>
+<p>The worked add-on uses native Qt controls and needs no network. That removes two boundaries from the example. It still treats tag values as untrusted display text and rechecks the approved changes at the point of mutation.</p>
+<p><a href="https://docs.ankiweb.net/addons/sharing">Anki add-on packaging</a> · <a href="worked-example.html">Worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

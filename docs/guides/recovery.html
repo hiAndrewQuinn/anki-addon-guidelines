@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Preserve the user&#x27;s collection through upgrades, profile switches, interrupted jobs, and uninstall.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/recovery.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Sync, migrations, and recovery · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="recovery.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Sync, migrations, and recovery</h1>
+        <p class="summary">Preserve the user&#x27;s collection through upgrades, profile switches, interrupted jobs, and uninstall.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#map-each-kind-of-data"><span>Map each kind of data</span></a></li>
+<li><a href="#migrate-in-explicit-steps"><span>Migrate in explicit steps</span></a></li>
+<li><a href="#rehearse-interrupted-work"><span>Rehearse interrupted work</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Sync, migrations, and recovery">
+        <div class="introduction">
+<p>Write down what your feature stores and what Anki owns. Users should be able to tell what follows their collection, what survives an add-on update, and what they should export before removing the add-on.</p>
+        </div>
+        <section class="chapter" aria-labelledby="map-each-kind-of-data"><h2 id="map-each-kind-of-data">Map each kind of data<a class="permalink" href="#map-each-kind-of-data" aria-label="Link to Map each kind of data">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Durable location and recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notes, tags, decks, and scheduling</td>
+<td>Use Anki's collection APIs. Exercise Undo and sync on disposable data. Keep the data usable after uninstall.</td>
+</tr>
+<tr>
+<td>Media</td>
+<td>Use Anki's media APIs. Test names and references on a second disposable profile. Use a media-inclusive export when verifying recovery.</td>
+</tr>
+<tr>
+<td>Add-on settings</td>
+<td>Document defaults in <code>config.json</code> and <code>config.md</code>. Preserve existing overrides and migrate older shapes explicitly.</td>
+</tr>
+<tr>
+<td>Add-on-owned persistent files</td>
+<td>Put upgrade-persistent files in <code>user_files</code>. Provide export for important data and document the effect of uninstall.</td>
+</tr>
+<tr>
+<td>Derived cache</td>
+<td>Define when to invalidate and how to rebuild it. Keep irreplaceable user work elsewhere.</td>
+</tr>
+</tbody>
+</table>
+<p>Automatic collection backups omit media. A recovery exercise should include opening the backup or export in a spare profile and checking the data you promised to restore.</p>
+<p><a href="https://docs.ankiweb.net/manual/backups">Anki backups</a> · <a href="https://docs.ankiweb.net/addons/addon-config">Add-on configuration</a> · <a href="https://docs.ankiweb.net/manual/syncing">Anki sync</a></p>
+</section>
+<section class="chapter" aria-labelledby="migrate-in-explicit-steps"><h2 id="migrate-in-explicit-steps">Migrate in explicit steps<a class="permalink" href="#migrate-in-explicit-steps" aria-label="Link to Migrate in explicit steps">#</a></h2>
+<ol>
+<li>Read the stored version and inspect the affected items. Validate the planned change before writing. Offer a preview and backup instructions for a destructive or irreversible migration.</li>
+<li>Perform each collection change through Anki. For a small user-approved change, prefer one undoable batch. For jobs split into independently committed batches, track completed work and report what can be undone.</li>
+<li>Record completion after the relevant write succeeds. Make reconciliation safe if the process stops between a commit and the completion record. For example, determine whether each item already has the desired value before retrying.</li>
+<li>Verify the upgraded profile, then test a clean install, a second run with the same input, a restore, and a sync round trip if the migration touches synced data.</li>
+</ol>
+<p>A custom undo entry can combine supported collection operations into one menu action. It does not roll back external API calls, files, or earlier commits after a later step fails. A migration with those effects needs its own recovery policy. For example, if a job migrates and commits records in batches, keep a list of completed IDs and recheck each record on restart. After an interruption between a commit and bookkeeping, a record already at the target state can be recorded as complete without repeating the write. Keep an export of the original data for a full rollback.</p>
+<p><a href="https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4">Anki undo guidance</a> · <a href="https://docs.ankiweb.net/addons/the-anki-module">Anki collection APIs</a></p>
+</section>
+<section class="chapter" aria-labelledby="rehearse-interrupted-work"><h2 id="rehearse-interrupted-work">Rehearse interrupted work<a class="permalink" href="#rehearse-interrupted-work" aria-label="Link to Rehearse interrupted work">#</a></h2>
+<p>Run an operation while closing the dialog, closing the profile, or initiating a collection reload. Separate a pending computation from an approved write already committed. Show a stale preview as stale and let the user prepare a fresh one. Check what happens when an operation is requested twice.</p>
+<p>For the worked example, tag normalization is an on-demand, idempotent migration of selected notes. It keeps existing data outside the explicit rename rule, applies one undoable batch, and rejects an outdated plan before writing. Repeat the operation after a successful apply and expect an empty preview. Disable the add-on and confirm that the resulting tags are still ordinary Anki tags.</p>
+<p><a href="worked-example.html">Worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
