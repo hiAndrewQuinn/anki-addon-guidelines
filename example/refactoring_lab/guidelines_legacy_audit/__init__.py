@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from aqt.browser import Browser
+from aqt import gui_hooks
 from aqt.qt import QAction, qconnect
 from aqt.utils import tooltip
 
@@ -11,7 +11,6 @@ from aqt.utils import tooltip
 ACTION = "anki_guidelines.legacy_audit.inspect"
 RULES = Path(__file__).with_name("rules.json")
 last_result = None
-original_setup_menus = Browser.setupMenus
 
 
 def show_result(count, browser):
@@ -26,13 +25,14 @@ def inspect_selection(browser):
     show_result(last_result, browser)
 
 
-def setup_menus(browser):
-    original_setup_menus(browser)
+def add_menu(browser):
     menu = browser.form.menuEdit
+    if any(item.objectName() == ACTION for item in menu.actions()):
+        return
     action = QAction("Legacy Tag Audit: Inspect selection", menu)
     action.setObjectName(ACTION)
     qconnect(action.triggered, lambda: inspect_selection(browser))
     menu.addAction(action)
 
 
-Browser.setupMenus = setup_menus
+gui_hooks.browser_menus_did_init.append(add_menu)

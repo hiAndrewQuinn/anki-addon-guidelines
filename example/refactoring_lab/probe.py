@@ -13,8 +13,9 @@ def check(context):
         browser.search_for("tag:guidelines_demo::fixture")
         browser.table.select_all()
         menu = browser.form.menuEdit
+        audit.add_menu(browser)
         actions = [item for item in menu.actions() if item.objectName() == audit.ACTION]
-        context.assert_check("Audit is available through the Browser", len(actions) == 1)
+        context.assert_check("Browser hook adds one command even after repeat registration", len(actions) == 1)
         with patch.object(audit, "show_result") as show:
             actions[0].trigger()
             context.assert_check("Audit emitted a result", context.wait_until(lambda: bool(show.call_count)))
