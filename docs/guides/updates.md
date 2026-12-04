@@ -8,6 +8,8 @@ Prefer AnkiWeb's update mechanism when you publish there. Keep package identity 
 
 For AnkiWeb, request the add-on at the Anki versions around each support boundary. Record the SHA-256 and the compatibility metadata returned by the channel alongside the archive manifest. A single listing and filename can serve different packages. Install and restart with the selected archive to verify feature behavior. [Review Heatmap case study](../case-studies/case-review-heatmap.md#check-the-archive-served-by-each-channel)
 
+Replay the download request each supported client actually sends, including its user agent and any version selector. Compare the returned archive’s own startup requirements with the channel’s declared range before testing installation. [AnkiConnect case study](../case-studies/case-anki-connect.md#check-the-download-path-older-clients-actually-use)
+
 If your updater stages executable code itself, authenticate the release against a trusted signing identity and verify the whole archive before staging. An unauthenticated checksum served by the same source cannot establish publisher identity. Make a failed check or an interrupted download leave the current release usable.
 
 [Anki sharing](https://docs.ankiweb.net/addons/sharing) · [Anki update implementation](https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py)
