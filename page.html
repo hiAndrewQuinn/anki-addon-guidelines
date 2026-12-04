@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="$summary">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/">
+  <link rel="stylesheet" href="style.css">
+  <title>$title</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span><span>$title</span></a>
+      <nav aria-label="Site">
+        <a href="llms.txt">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="frame hero-inner">
+        <div>
+          <h1>$title</h1>
+          <p class="summary">$summary</p>
+          <a class="start" href="#contents">Explore the principles <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="card-stack" aria-hidden="true">
+          <div class="sample-card">
+            <div class="sample-command">Preview change</div>
+            <div class="sample-note">Tag selected notes</div>
+            <div class="sample-tag">studytools::followup</div>
+            <div class="sample-result"><span>24 notes</span><span>↶ Undo available</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            $contents
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="The guidelines">
+        <div class="introduction">
+          $introduction
+        </div>
+        $chapters
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <span>$title</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

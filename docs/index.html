@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Twelve principles for building safe, composable, responsive Anki desktop add-ons that people enjoy using.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/">
+  <link rel="stylesheet" href="style.css">
+  <title>Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="#top"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="llms.txt">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="frame hero-inner">
+        <div>
+          <h1>Anki Add-on Guidelines</h1>
+          <p class="summary">Twelve principles for building safe, composable, responsive Anki desktop add-ons that people enjoy using.</p>
+          <a class="start" href="#contents">Explore the principles <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="card-stack" aria-hidden="true">
+          <div class="sample-card">
+            <div class="sample-command">Preview change</div>
+            <div class="sample-note">Tag selected notes</div>
+            <div class="sample-tag">studytools::followup</div>
+            <div class="sample-result"><span>24 notes</span><span>↶ Undo available</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#join-the-hook-chain"><span class="principle-number" aria-hidden="true">01</span><span>Join the hook chain</span></a></li>
+<li><a href="#keep-the-reviewer-responsive"><span class="principle-number" aria-hidden="true">02</span><span>Keep the reviewer responsive</span></a></li>
+<li><a href="#tie-work-to-its-lifetime"><span class="principle-number" aria-hidden="true">03</span><span>Tie work to its lifetime</span></a></li>
+<li><a href="#write-through-anki"><span class="principle-number" aria-hidden="true">04</span><span>Write through Anki</span></a></li>
+<li><a href="#make-bulk-edits-reversible"><span class="principle-number" aria-hidden="true">05</span><span>Make bulk edits reversible</span></a></li>
+<li><a href="#share-the-interface"><span class="principle-number" aria-hidden="true">06</span><span>Share the interface</span></a></li>
+<li><a href="#scope-webview-changes"><span class="principle-number" aria-hidden="true">07</span><span>Scope webview changes</span></a></li>
+<li><a href="#ask-before-data-leaves-the-device"><span class="principle-number" aria-hidden="true">08</span><span>Ask before data leaves the device</span></a></li>
+<li><a href="#give-settings-a-home"><span class="principle-number" aria-hidden="true">09</span><span>Give settings a home</span></a></li>
+<li><a href="#keep-dependencies-inside-the-package"><span class="principle-number" aria-hidden="true">10</span><span>Keep dependencies inside the package</span></a></li>
+<li><a href="#ship-what-you-tested"><span class="principle-number" aria-hidden="true">11</span><span>Ship what you tested</span></a></li>
+<li><a href="#design-for-failure-and-recovery"><span class="principle-number" aria-hidden="true">12</span><span>Design for failure and recovery</span></a></li>
+<li><a href="#release-checklist"><span>Release checklist</span></a></li>
+<li><a href="#further-reading"><span>Further reading</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="The guidelines">
+        <div class="introduction">
+          <p>Anki is where people keep years of learning. An add-on runs inside that same desktop process, alongside the reviewer, the collection, and every other add-on the user installed. Treat the collection as the user's work and the process as shared space.</p>
+<p>This independent guide is for authors and reviewers of desktop add-ons. Examples use modern Anki APIs and illustrate individual patterns. Names such as <code>refresh_panel</code> represent add-on code. Check each API against the oldest Anki release you support.</p>
+        </div>
+        <section class="chapter" aria-labelledby="join-the-hook-chain"><h2 id="join-the-hook-chain"><span class="principle-number" aria-hidden="true">01</span>Join the hook chain<a class="permalink" href="#join-the-hook-chain" aria-label="Link to Join the hook chain">#</a></h2>
+<p>Prefer <code>aqt.gui_hooks</code> for desktop events and <code>anki.hooks</code> for collection and backend-facing events. Hooks let multiple add-ons subscribe. Filters also pass a result from one callback into the next. Return the incoming value on paths you do not handle, and build on that value when you do handle it. Keep callbacks fast and register each callback once.</p>
+<p>If a hook is missing, propose one upstream. If an existing release requires a wrapper, keep it in one compatibility module, forward arguments and results, and test with another wrapper installed. Add or remove callbacks outside dispatch so you do not disturb iteration.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> replace the renderer and discard the caller's content.</p>
+<pre><code class="language-python">Reviewer._showAnswer = my_show_answer
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> extend the card HTML you received, in the intended context.</p>
+<pre><code class="language-python">from aqt import gui_hooks
+
+def add_review_hint(html, card, kind):
+    if kind == &quot;reviewAnswer&quot;:
+        return html + '&lt;aside class=&quot;studytools-hint&quot;&gt;Say it aloud.&lt;/aside&gt;'
+    return html
+
+gui_hooks.card_will_show.append(add_review_hint)
+</code></pre>
+<p><a href="https://docs.ankiweb.net/addons/hooks-and-filters">Hooks and filters</a> · <a href="https://docs.ankiweb.net/addons/hooks-reference">Hook signatures</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-the-reviewer-responsive"><h2 id="keep-the-reviewer-responsive"><span class="principle-number" aria-hidden="true">02</span>Keep the reviewer responsive<a class="permalink" href="#keep-the-reviewer-responsive" aria-label="Link to Keep the reviewer responsive">#</a></h2>
+<p>Keep widget reads and writes on Qt's main thread. Capture plain input values there, do slow work in an operation, then render the result in its success callback. Use <code>QueryOp</code> for collection reads and <code>CollectionOp</code> for undoable collection changes. Work that never accesses the collection, such as a plain network fetch, can use <code>QueryOp.without_collection()</code> so it does not hold up collection operations.</p>
+<p>Give network calls finite timeouts and bounded retries. Bound concurrency and batch size. A background task can still interrupt reviews if it floods the operation queue, emits progress too often, or ties up CPU. Measure startup, card flips, and the time to show feedback on a realistic test collection. A long-running feature should show progress and offer cancellation wherever it can stop safely.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> fetch a remote catalog in a Qt action callback.</p>
+<pre><code class="language-python">def refresh_catalog():
+    render_catalog(fetch_catalog(timeout=10))
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> fetch off-thread and render on completion.</p>
+<pre><code class="language-python">from aqt.operations import QueryOp
+
+def refresh_catalog():
+    QueryOp(
+        parent=mw,
+        op=lambda _col: fetch_catalog(timeout=10),
+        success=render_catalog,
+    ).without_collection().run_in_background()
+</code></pre>
+<p>For a profile-specific catalog or a closeable panel, apply the lifetime check in the next section before rendering.</p>
+<p><a href="https://docs.ankiweb.net/addons/background-ops">Background operations</a> · <a href="https://dev-docs.ankiweb.net/en/latest/autoapi/aqt/operations/index.html">Operation API</a></p>
+</section>
+<section class="chapter" aria-labelledby="tie-work-to-its-lifetime"><h2 id="tie-work-to-its-lifetime"><span class="principle-number" aria-hidden="true">03</span>Tie work to its lifetime<a class="permalink" href="#tie-work-to-its-lifetime" aria-label="Link to Tie work to its lifetime">#</a></h2>
+<p>Importing an add-on happens before a collection is available. Register actions and hooks at startup, then start profile-scoped work when the collection is ready. Close dialogs, stop timers, disconnect owned signals, and invalidate pending results on <code>profile_will_close</code>. Also account for temporary collection closure around operations such as one-way sync and collection package import or export. Use the temporary-close hooks supported by your target releases.</p>
+<p>A response should apply only to the collection, view, request, and note state that initiated it. A generation counter can reject outdated UI results. For a write after a remote job, also reread the target notes inside the serialized operation and compare the affected fields with the preview. Teardown can invalidate a result even when a worker has already started and cannot be stopped.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> let a late response update whichever profile is open.</p>
+<pre><code class="language-python">def catalog_ready(result):
+    refresh_profile_panel(result)
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> capture a collection generation and check it in the completion callback.</p>
+<pre><code class="language-python">from aqt import gui_hooks
+
+generation = 0
+
+def invalidate(*_args):
+    global generation
+    generation += 1
+
+gui_hooks.profile_will_close.append(invalidate)
+gui_hooks.collection_will_temporarily_close.append(invalidate)
+
+def catalog_success():
+    started = generation
+
+    def complete(result):
+        if started == generation:
+            refresh_profile_panel(result)
+
+    return complete
+</code></pre>
+<p>Call <code>catalog_success()</code> on the UI thread when starting the request. A dialog that may close independently needs its own lifetime check.</p>
+<p><a href="https://docs.ankiweb.net/addons/the-anki-module">Startup and collections</a> · <a href="https://docs.ankiweb.net/addons/hooks-reference">Lifecycle hook signatures</a></p>
+</section>
+<section class="chapter" aria-labelledby="write-through-anki"><h2 id="write-through-anki"><span class="principle-number" aria-hidden="true">04</span>Write through Anki<a class="permalink" href="#write-through-anki" aria-label="Link to Write through Anki">#</a></h2>
+<p>Use collection APIs and the existing helpers under <code>aqt.operations</code> for changes to notes, tags, decks, cards, and scheduling. These APIs carry application behavior that a SQL statement cannot reproduce, including sync bookkeeping and undo where supported. Pass the operation's collection into your write function and return the change result so Anki can refresh affected screens.</p>
+<p>Batch closely related edits through a supported API. Keep application-specific data out of Anki's database schema. For portable user content, prefer ordinary fields, tags, or media with stable names. Changing a note type can affect other decks and trigger a full sync. Show the scope and consequences before asking a user to approve a schema-level change.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> update scheduling directly with SQL.</p>
+<pre><code class="language-python">mw.col.db.execute(&quot;UPDATE cards SET due = ? WHERE id = ?&quot;, due, card_id)
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> pass the confirmed date expression and card IDs to Anki’s scheduler.</p>
+<pre><code class="language-python">from aqt.operations import CollectionOp
+
+def set_confirmed_due_date(card_ids, days):
+    ids = tuple(card_ids)
+    if not ids:
+        return
+    CollectionOp(
+        parent=mw, op=lambda col: col.sched.set_due_date(ids, days, None)
+    ).run_in_background()
+</code></pre>
+<p>Show the affected cards and the meaning of the date expression before scheduling the change.</p>
+<p><a href="https://docs.ankiweb.net/addons/the-anki-module">Collection API and sync caveats</a> · <a href="https://github.com/ankitects/anki/blob/main/qt/aqt/operations/scheduling.py">Built-in scheduling operations</a></p>
+</section>
+<section class="chapter" aria-labelledby="make-bulk-edits-reversible"><h2 id="make-bulk-edits-reversible"><span class="principle-number" aria-hidden="true">05</span>Make bulk edits reversible<a class="permalink" href="#make-bulk-edits-reversible" aria-label="Link to Make bulk edits reversible">#</a></h2>
+<p>Tell the user what will change before touching multiple notes. Show the target scope, affected count, a representative before-and-after sample, and how to undo it. Preserve fields you do not own. If the selection or source fields changed after confirmation, recalculate the preview or skip the stale items with an explanation.</p>
+<p>Prefer one undoable batch. For several backend changes that must appear as one custom action, create a custom undo entry, do the work inside the same <code>CollectionOp</code>, then merge the entries and return the merged changes. Undo grouping does not provide a transaction across multiple calls or cover remote calls and external files. Plan how to report partial completion and how to retry safely.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> save each note independently and leave a trail of undo entries.</p>
+<pre><code class="language-python">for note in prepared_notes:
+    col.update_note(note)
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> use the supported batch API for a single logical edit.</p>
+<pre><code class="language-python">from aqt.operations import CollectionOp
+
+def apply_confirmed(plan):
+    def apply(col):
+        notes = revalidate_and_prepare(col, plan)
+        return col.update_notes(notes)
+
+    CollectionOp(parent=mw, op=apply).run_in_background()
+</code></pre>
+<p>Here, <code>revalidate_and_prepare</code> loads fresh notes, resolves any conflicts, and updates only the approved fields. Skip scheduling an operation when there is nothing to apply.</p>
+<p><a href="https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4">Undo and redo guidance</a> · <a href="https://github.com/ankitects/anki/blob/main/pylib/anki/collection.py">Collection API source</a></p>
+</section>
+<section class="chapter" aria-labelledby="share-the-interface"><h2 id="share-the-interface"><span class="principle-number" aria-hidden="true">06</span>Share the interface<a class="permalink" href="#share-the-interface" aria-label="Link to Share the interface">#</a></h2>
+<p>Put actions where the user needs them. A selection-dependent action belongs in the Browser, and a card action belongs near the reviewer. Use clear menu labels, stable namespaced object names, appropriate window shortcut scope, and native controls and feedback. Keep a menu route available when a shortcut is disabled. Offer configurable shortcuts and leave default review keys free.</p>
+<p>Test keyboard-only use, focus after dismissing a dialog, light and dark themes, and high DPI. Use Qt's palette for native widgets and scoped styles for web content. Report what completed and what needs attention. A failed operation should let the user find their way back to reviewing.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> install a review key as an application-wide shortcut.</p>
+<pre><code class="language-python">shortcut = QShortcut(QKeySequence(&quot;Space&quot;), mw)
+shortcut.setContext(Qt.ShortcutContext.ApplicationShortcut)
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> make the command discoverable and give a configured key local scope.</p>
+<pre><code class="language-python">from aqt.qt import QAction, QKeySequence, Qt
+
+action = QAction(&quot;Study Tools: Preview tag changes…&quot;, browser)
+action.setObjectName(&quot;studytools.previewTagChanges&quot;)
+action.triggered.connect(show_tag_preview)
+action.setShortcutContext(Qt.ShortcutContext.WindowShortcut)
+action.setShortcut(QKeySequence(config.get(&quot;preview_shortcut&quot;, &quot;&quot;)))
+browser.form.menuEdit.addAction(action)
+</code></pre>
+<p>Register the action once per Browser window. Check the target window's existing shortcuts before assigning a default.</p>
+<p><a href="https://docs.ankiweb.net/addons/qt">Qt and PyQt</a> · <a href="https://docs.ankiweb.net/addons/hooks-reference">Browser hooks</a></p>
+</section>
+<section class="chapter" aria-labelledby="scope-webview-changes"><h2 id="scope-webview-changes"><span class="principle-number" aria-hidden="true">07</span>Scope webview changes<a class="permalink" href="#scope-webview-changes" aria-label="Link to Scope webview changes">#</a></h2>
+<p>Treat Anki's webview as a shared document. Namespace CSS classes, script state, and bridge messages. Export only the assets you use, add them only to the intended screen, and append to the existing lists. Render note text and remote text with <code>textContent</code> when you need plain text. Recheck Python-side context and permissions for any bridge action that can change data.</p>
+<p>A bridge filter gets both the message and the previous handler's result. Pass that result through for messages outside your namespace or messages already handled. Allowlist commands and validate structured payloads before dispatch.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> claim messages from the whole webview.</p>
+<pre><code class="language-python">def receive(handled, message, context):
+    return (True, dispatch(message))
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> handle one explicit command in the expected add-on view.</p>
+<pre><code class="language-python">def receive(handled, message, context):
+    if handled[0] or context is not preview_dialog:
+        return handled
+    if message == &quot;studytools:close-preview&quot;:
+        preview_dialog.close()
+        return (True, None)
+    return handled
+
+gui_hooks.webview_did_receive_js_message.append(receive)
+</code></pre>
+<p>In this example <code>preview_dialog</code> is the context supplied for the add-on's own webview. Remove dialog-scoped callbacks when the dialog is disposed.</p>
+<p><a href="https://docs.ankiweb.net/addons/hooks-and-filters#webview">Webview hooks and asset exports</a> · <a href="https://docs.ankiweb.net/addons/hooks-reference">Bridge filter signature</a></p>
+</section>
+<section class="chapter" aria-labelledby="ask-before-data-leaves-the-device"><h2 id="ask-before-data-leaves-the-device"><span class="principle-number" aria-hidden="true">08</span>Ask before data leaves the device<a class="permalink" href="#ask-before-data-leaves-the-device" aria-label="Link to Ask before data leaves the device">#</a></h2>
+<p>Keep local features usable without an account or a network connection. Before a network feature sends note fields, deck names, media, or review history, let the user see the destination and the data involved. Default optional telemetry to off. Send the smallest useful payload and make the setting easy to reverse. Show a preview for features that send substantial user content.</p>
+<p>Use HTTPS and avoid logging note bodies, payloads, and credentials. Use the OS credential store where available, or ask for a token per session. Plain Anki add-on configuration is a poor place for secrets. Disclose how the receiving service handles data and what the user can do to remove it.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> send every field as soon as the answer appears.</p>
+<pre><code class="language-python">def on_answer(card):
+    send_to_service(dict(card.note().items()))
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> queue only the approved text from a user-initiated preview.</p>
+<pre><code class="language-python">def submit_lookup(preview):
+    if confirm_lookup(destination=SERVICE_HOST, text=preview.term):
+        queue_lookup({&quot;term&quot;: preview.term})
+</code></pre>
+<p>Keep confirmation on the UI thread and perform the request off-thread with the lifetime checks above.</p>
+<p><a href="https://www.inkandswitch.com/local-first/">Local-first software</a></p>
+</section>
+<section class="chapter" aria-labelledby="give-settings-a-home"><h2 id="give-settings-a-home"><span class="principle-number" aria-hidden="true">09</span>Give settings a home<a class="permalink" href="#give-settings-a-home" aria-label="Link to Give settings a home">#</a></h2>
+<p>Use <code>config.json</code> for defaults and <code>config.md</code> for the settings users can edit from Anki. Explain scope, units, defaults, and any restart requirement. Validate user settings and migrate old formats without discarding unrelated options. Anki's edited values take precedence over defaults. A stored nested object needs its own handling when new nested keys are introduced.</p>
+<p>Use <code>user_files</code> for add-on files that should survive upgrades. Give meaningful data an explicit export path and explain what happens on uninstall. Label machine-wide settings as such and scope profile-specific behavior explicitly. Disabling an add-on should leave the collection usable, including cards and media created while it was enabled.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> replace all user settings to introduce a new option.</p>
+<pre><code class="language-python">mw.addonManager.writeConfig(__name__, {&quot;batch_size&quot;: 30})
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> ship defaults and use a validated fallback at the point of use.</p>
+<pre><code class="language-python">def get_batch_size():
+    config = mw.addonManager.getConfig(__name__) or {}
+    size = config.get(&quot;batch_size&quot;, 30)
+    if type(size) is int and 1 &lt;= size &lt;= 100:
+        return size
+    return 30
+</code></pre>
+<p>This example assumes it lives in the add-on's top-level module. For migration, build the new settings from a copy of the old values and save only after validation.</p>
+<p><a href="https://docs.ankiweb.net/addons/addon-config">Add-on configuration and upgrade behavior</a> · <a href="https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py">Add-on install and delete implementation</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-dependencies-inside-the-package"><h2 id="keep-dependencies-inside-the-package"><span class="principle-number" aria-hidden="true">10</span>Keep dependencies inside the package<a class="permalink" href="#keep-dependencies-inside-the-package" aria-label="Link to Keep dependencies inside the package">#</a></h2>
+<p>Prefer the standard library and Anki's supported APIs when they fit. Pin and audit the dependencies you ship. For vendored pure-Python code, use package-relative imports under your own namespace, and check its transitive imports as well. If a library depends on absolute imports, use a properly namespaced build or choose a library that can be isolated.</p>
+<p>Use <code>aqt.qt</code> for Qt imports. If you claim support for both Qt families, check differences in enums and generated forms on the actual builds. A native dependency adds a Python ABI, OS, and architecture support matrix. Test the shipped artifact on each claimed target and handle unsupported environments with an actionable message.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> make all add-ons resolve your dependency tree first.</p>
+<pre><code class="language-python">sys.path.insert(0, str(Path(__file__).parent / &quot;vendor&quot;))
+from package import parse
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> import a namespaced vendored dependency.</p>
+<pre><code class="language-python">from aqt.qt import QDialog
+from ._vendor.package import parse
+</code></pre>
+<p><a href="https://docs.ankiweb.net/addons/python-modules">Python modules in add-ons</a> · <a href="https://docs.ankiweb.net/addons/qt">Qt imports and forms</a></p>
+</section>
+<section class="chapter" aria-labelledby="ship-what-you-tested"><h2 id="ship-what-you-tested"><span class="principle-number" aria-hidden="true">11</span>Ship what you tested<a class="permalink" href="#ship-what-you-tested" aria-label="Link to Ship what you tested">#</a></h2>
+<p>State the supported Anki versions and operating systems. Verify the oldest supported build and a recent stable build, plus each platform you explicitly promise. Test both a fresh install and an upgrade from the previous release. Run the tests on spare profiles and synthetic collections. Add a coexistence smoke test with another add-on that uses the same hook or screen.</p>
+<p>Build a <code>.ankiaddon</code> with <code>__init__.py</code> at the archive root. Include <code>manifest.json</code> for installations outside AnkiWeb, with a stable <code>package</code> and a user-facing <code>name</code>. Set AnkiWeb release compatibility to the tested range. Check the target release's loader before setting manifest version bounds. In current Anki, a positive <code>max_point_version</code> records a tested version and a negative one enforces an upper bound.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> package the working tree from above the add-on directory.</p>
+<pre><code class="language-sh">zip -r study_tools.ankiaddon study_tools/
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> build from a clean staging directory and inspect the archive.</p>
+<pre><code class="language-sh">cd release/study_tools
+zip -r ../study_tools.ankiaddon .
+unzip -l ../study_tools.ankiaddon
+</code></pre>
+<p>Stage only shipping files, including licenses for bundled libraries. Keep caches, local configuration, and test collections out. Install the exact archive from the release, then publish its compatibility, changes, and recovery information.</p>
+<p><a href="https://docs.ankiweb.net/addons/sharing">Sharing add-ons</a> · <a href="https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py">Manifest and compatibility implementation</a></p>
+</section>
+<section class="chapter" aria-labelledby="design-for-failure-and-recovery"><h2 id="design-for-failure-and-recovery"><span class="principle-number" aria-hidden="true">12</span>Design for failure and recovery<a class="permalink" href="#design-for-failure-and-recovery" aria-label="Link to Design for failure and recovery">#</a></h2>
+<p>A network error, missing note, closed profile, or incompatible update should end predictably. Preserve existing content, clear running state, and give the user a concrete next step. If a multi-stage job changes some items and then fails, report what changed, what remains, and whether Undo is available. Retries should detect already-completed work.</p>
+<p>For a migration that cannot be undone, explain how to make a collection backup before proceeding and what it covers. Automatic collection backups omit media. Rehearse restore with a test profile. Give users a support route and explain which diagnostic details they can share without sharing their deck.</p>
+<p class="example-caption avoid"><strong>Avoid</strong> turn an error into a fake success.</p>
+<pre><code class="language-python">try:
+    result = refresh_index()
+except Exception:
+    result = []
+</code></pre>
+<p class="example-caption prefer"><strong>Prefer</strong> keep the last valid result and show an actionable error.</p>
+<pre><code class="language-python">from aqt.operations import QueryOp
+from aqt.utils import showWarning
+
+def refresh_failed(_error):
+    set_refresh_busy(False)
+    showWarning(&quot;Refresh failed. Your previous results are still available.&quot;)
+
+QueryOp(
+    parent=mw, op=read_index, success=render_and_clear_busy
+).failure(refresh_failed).run_in_background()
+</code></pre>
+<p>Use a profile or view lifetime check on failures as well as successes. If you offer diagnostics, redact sensitive context before displaying or storing it.</p>
+<p><a href="https://docs.ankiweb.net/addons/debugging">Debugging add-ons</a> · <a href="https://docs.ankiweb.net/manual/backups">Anki backups</a></p>
+</section>
+<section class="chapter" aria-labelledby="release-checklist"><h2 id="release-checklist">Release checklist<a class="permalink" href="#release-checklist" aria-label="Link to Release checklist">#</a></h2>
+<ul>
+<li>Install the actual archive on a clean profile. Upgrade from the previous release with customized settings and user files.</li>
+<li>Open, close, and switch profiles with work pending. Exercise a temporary collection close on a disposable collection.</li>
+<li>Run a bulk operation twice, verify Undo, and check how stale selections and partial failure are reported.</li>
+<li>Test one-way sync and a round trip on disposable data when your feature affects sync, media, or note types.</li>
+<li>Review with a second add-on on the same screen. Try keyboard-only navigation, dark mode, and a narrow window.</li>
+<li>Test offline mode and timeouts. Check that logs exclude content and credentials and that remote features ask before sending user data.</li>
+<li>Disable and remove the add-on on a test profile. Confirm the collection is still usable and the documented export and recovery steps work.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="further-reading"><h2 id="further-reading">Further reading<a class="permalink" href="#further-reading" aria-label="Link to Further reading">#</a></h2>
+<ul>
+<li><a href="https://docs.ankiweb.net/addons/intro">Official Anki add-on development documentation</a></li>
+<li><a href="https://dev-docs.ankiweb.net/en/latest/">Anki API reference</a></li>
+<li><a href="https://github.com/ankitects/anki-addons/tree/master/demos">Anki's add-on examples</a></li>
+<li><a href="https://forums.ankiweb.net/c/anki/development/12">Anki development forum</a></li>
+<li><a href="https://12factor.net/">The Twelve-Factor App</a> and <a href="https://clig.dev/">Command Line Interface Guidelines</a>, which inspired the format</li>
+</ul>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <span>Anki Add-on Guidelines</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
