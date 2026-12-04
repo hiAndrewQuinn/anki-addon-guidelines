@@ -41,7 +41,11 @@ The package defaults group fields by note type, hide internal columns, disable t
 
 ## Preserve native Browser menu hooks
 
-**Observed in source.** When a user opens the Browser column header menu, stock Anki invokes `browser_header_will_show_context_menu` with the Browser and assembled menu before displaying it. Advanced Browser replaces the table method, rebuilds the column menu, and invokes its own `advBrowserBuildContext` hook. The replacement path leaves out the stock notification. The visible built-in column entries can therefore be present while a companion that participates through the stock hook receives no call on this path.
+**Compatibility defect** · **Observed in source**
+
+**Why it matters.** A menu can look normal while a button from another add-on is missing. Both add-ons can work on their own and still get in each other’s way.
+
+When a user opens the Browser column header menu, stock Anki invokes `browser_header_will_show_context_menu` with the Browser and assembled menu before displaying it. Advanced Browser replaces the table method, rebuilds the column menu, and invokes its own `advBrowserBuildContext` hook. The replacement menu keeps the built-in column entries but omits Anki’s documented notification. A companion registered through the native hook has no opportunity to add its action on this path.
 
 The add-on documents a separate extension contract for custom columns. Its registration uses the column type as the dictionary key, and a later registration with the same key replaces the earlier definition. For custom columns, use stable provider-qualified keys and check collisions. When a replacement changes menu structure, preserve the native hook’s arguments and phase. Where the supported host exposes additive column or menu hooks that meet the feature’s needs, use those as the integration point.
 
@@ -62,7 +66,11 @@ The add-on documents a separate extension contract for custom columns. Its regis
 
 ## Keep the built-in row path cheap
 
-**Observed in source.** Anki calls the row hook as it fetches a missing or stale display row. Advanced Browser gets both the card and the note before checking the active column keys. Those reads happen even with only built-in columns visible. In Anki 23.10 Cards mode, the note lookup goes through another card lookup. In Notes mode, it loads the note’s cards before choosing the first, then reads the note again. The First Review and Last Review columns add separate review-log queries when enabled.
+**Performance risk** · **Observed in source**
+
+**Why it matters.** Opening or scrolling the Browser can do extra work for columns you never turned on. A large collection is where that extra work is most likely to become noticeable.
+
+Anki calls the row hook as it fetches a missing or stale display row. Advanced Browser gets both the card and the note before checking the active column keys. Those reads happen even with only built-in columns visible. In Anki 23.10 Cards mode, the note lookup goes through another card lookup. In Notes mode, it loads the note’s cards before choosing the first, then reads the note again. The First Review and Last Review columns add separate review-log queries when enabled.
 
 Check whether any active owned column needs row data before loading it. If several columns need the same data, share a mode-correct snapshot during that row fetch. Measure the built-ins-only path as well as an enabled-column workload. A per-row check can catch added reads that warm scrolling hides.
 
@@ -83,7 +91,11 @@ Check whether any active owned column needs row data before loading it. If sever
 
 ## Confirm inline edits at the collection boundary
 
-**Observed in source.** In opt-in Editable mode, the named-field callback loads the editor, updates the Python note object, and returns success without calling a collection update. The table then emits `dataChanged`. Anki’s note item assignment changes the object’s field list. The persistent write occurs through a separate collection update. The Tags cell follows a different path and calls `Note.flush()`, which updates the note with `skip_undo_entry=True` in both Anki versions examined.
+**Persistence defect** · **Observed in source**
+
+**Why it matters.** An edit can look accepted and still be gone the next time you open the note. A tag change can stick without giving you an Undo entry to get the old tags back.
+
+In opt-in Editable mode, the named-field callback loads the editor, updates the Python note object, and returns success without calling a collection update. The table then emits `dataChanged`. Anki’s note item assignment changes the object’s field list. The persistent write occurs through a separate collection update. The Tags cell follows a different path and calls `Note.flush()`, which updates the note with `skip_undo_entry=True` in both Anki versions examined.
 
 An inline edit should report success and refresh the table and any open editor after the supported write succeeds. Verify the result by rereading the note from the collection and checking the expected Undo behavior. The table’s acceptance signal serves as UI feedback.
 

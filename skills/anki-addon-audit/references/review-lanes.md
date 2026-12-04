@@ -15,4 +15,4 @@ Use the [twelve principles and guide index](https://hiandrewquinn.github.io/anki
 
 ## Reviewer brief
 
-Pass the target path and scope, shared package map, Anki version claims, and one lane. Ask for the source path and line, triggering sequence, consequence, strongest available evidence, smallest compatible improvement, and test invariant. Ask reviewers to mark any unanswered version or lifecycle question. Their output is evidence for lead review and should not be presented as a verified result by itself.
+Pass the target path and scope, shared package map, Anki version claims, and one lane. Ask for the finding type, a plain-language explanation of why it matters, the source path and line, triggering sequence, strongest available evidence, and any appropriate improvement and test invariant. Ask reviewers to mark any unanswered version or lifecycle question. Their output is evidence for lead review and should not be presented as a verified result by itself.

@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "docs"
 HOME = SITE / "llms.txt"
 CASE_STUDIES = SITE / "case-studies"
+CASE_FINDING_KIND = r"(?:[A-Za-z][A-Za-z -]* )?([Dd]efect|[Rr]isk)|Good example|Compatibility note"
+CASE_FINDING_EVIDENCE = r"Observed in source|Observed at runtime|Hypothesis"
 CASE_REDIRECTS = {
     "guides/case-review-heatmap.html": "../case-studies/case-review-heatmap.html",
     "guides/failure-cases.html": "../case-studies/failure-cases.html",
@@ -56,6 +58,19 @@ def render_case_content(html: str) -> str:
         return "\n".join(notes)
 
     reading = re.sub(r"<blockquote>(.*?)</blockquote>", render_note, html, flags=re.DOTALL).strip()
+    reading = re.sub(
+        rf"<p><strong>({CASE_FINDING_KIND})</strong> · <strong>({CASE_FINDING_EVIDENCE})</strong></p>",
+        lambda match: (
+            '<p class="case-finding">'
+            f'<strong class="case-finding-kind {slugify(match.group(2) or match.group(1), "-")}">'
+            f'{match.group(1)}</strong> <span class="case-finding-evidence">{match.group(3)}</span></p>'
+        ),
+        reading,
+    )
+    reading = reading.replace(
+        "<p><strong>Why it matters.</strong>",
+        '<p class="case-significance"><strong>Why it matters.</strong>',
+    )
     if not reading and not sources:
         return ""
     rail = ""

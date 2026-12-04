@@ -439,3 +439,34 @@ footer { border-block-start: 1px solid var(--line); color: var(--muted); }
 
   .case-sources ul { display: block; }
 }
+
+.guide .case-finding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .35rem .7rem;
+  margin-block-end: .75rem;
+  font-size: .88rem;
+  line-height: 1.4;
+}
+
+.case-finding-kind {
+  padding: .18rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: var(--hero);
+  font-weight: 720;
+}
+
+.case-finding-kind.defect { color: var(--avoid); }
+.case-finding-kind.risk { color: var(--hypothesis-accent); }
+.case-finding-kind.good-example { color: var(--prefer); }
+.case-finding-evidence { color: var(--muted); }
+
+.guide .case-significance {
+  margin-block-end: 1.15rem;
+  padding-inline-start: .7rem;
+  border-inline-start: 2px solid var(--line);
+}
+
+.case-significance strong { color: var(--accent); }

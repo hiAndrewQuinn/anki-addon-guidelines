@@ -47,7 +47,11 @@ The config manager stores the theme, mode, and report filters in collection conf
 
 ## Bind the report to the open collection
 
-**Observed in source.** The Deck Browser and overview append HTML through Anki’s render hooks. The controller creates its renderer on the first render, and the reporter retains that collection and its database proxy. Anki 2.1.50 closes the old collection and creates a new one on the same main window when switching profiles. The renderer keeps the original reporter.
+**Lifecycle risk** · **Observed in source**
+
+**Why it matters.** If you switch profiles, the heatmap needs to show the reviews from the profile you just opened. If you leave Anki open overnight, Today needs to advance even when you haven’t changed a card.
+
+The Deck Browser and overview append HTML through Anki’s render hooks. The controller creates its renderer on the first render, and the reporter retains that collection and its database proxy. Anki 2.1.50 closes the old collection and creates a new one on the same main window when switching profiles. The renderer keeps the original reporter.
 
 Its cache compares the live collection’s modification timestamp and render arguments, plus the selected deck for deck-scoped renders. Collection identity and scheduler day are absent from this check. Equal timestamps can therefore let the same view reuse old HTML after a switch, and a cache miss retains the reporter from the previous collection. The report itself computes today and forecast from time and scheduler inputs.
 
@@ -75,7 +79,11 @@ Group large histories before passing them to a webview, as the daily review-log 
 
 ## Preserve Browser search ownership
 
-**Observed in source.** Clicking a review-history day in a deck overview sends a deck-scoped Browser search containing both `deck:current` and the add-on’s `rid` term. The finder only matches a string consisting entirely of that term, so it leaves the combined query to Anki. The Anki 2.1.50 parser treats the unrecognized key as a field name.
+**Compatibility defect** · **Observed in source**
+
+**Why it matters.** Clicking a square should show the cards behind that day’s count. A search that loses the deck or date constraint can give you a Browser list that doesn’t explain what you clicked.
+
+Clicking a review-history day in a deck overview sends a deck-scoped Browser search containing both `deck:current` and the add-on’s `rid` term. The finder only matches a string consisting entirely of that term, so it leaves the combined query to Anki. The Anki 2.1.50 parser treats the unrecognized key as a field name.
 
 For a standalone `rid` query, the finder writes card IDs to the shared search context, including when a previous callback has supplied IDs. Anki 2.1.49 and 2.1.50 run their native search only while `context.ids` is `None`. Supplying IDs bypasses native search, including its mode and sort handling.
 
@@ -105,7 +113,11 @@ Use a native search expression if it can represent the intended review-history s
 
 ## Check the archive served by each channel
 
-**Observed in source.** The legacy desktop downloader requests a package with the running Anki point version and reads compatibility metadata from the redirected URL. It passes those values to the installer, where they override matching archive manifest fields.
+**Compatibility note** · **Observed in source**
+
+**Why it matters.** Two people can use the same AnkiWeb code and receive different versions. Knowing which file each person got makes a compatibility report much easier to reproduce.
+
+The legacy desktop downloader requests a package with the running Anki point version and reads compatibility metadata from the redirected URL. It passes those values to the installer, where they override matching archive manifest fields.
 
 The 2.1.49 and 2.1.50 selectors returned identical bytes. The 2.1.48 selector returned the same filename with manifest version v1.0.0-beta.1 and SHA-256 `b4834318dc9de020fae642782dd599d1145b24d1b1414d4e2559124a0b0d570e`. Its redirect gives branch 0 and `maxpt=-48`. In this Anki implementation, the negative maximum enforces a ceiling. The positive maximum on branch 1 is informational.
 
@@ -124,13 +136,30 @@ Record the Anki version used to request the archive, the channel’s compatibili
 
 ## Other source observations
 
-**Observed in source.** The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection.
+**Good example** · **Observed in source**
 
-The dashboard’s arrow, Today, and Options controls use clickable `div` elements. A keyboard-only desktop check would verify access to those controls and the return of focus after the options dialog.
+**Why it matters.** You keep Anki’s original graph and get the extra heatmap alongside it. Once you dismiss the dialog, the add-on stops sending refreshes to that window.
+
+The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection.
 
 > **Sources**
 >
 > - [Legacy Stats wrapper](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L124-L170)
-> - [Web controls](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88)
 > - [Hook and wrapper guidance](../guides/upstream-hooks.md)
+
+## Check keyboard access to heatmap controls
+
+**Accessibility risk** · **Observed in source**
+
+**Why it matters.** If you navigate with a keyboard, you may be able to read the heatmap but still be unable to move between dates or open its settings.
+
+The dashboard’s arrow, Today, and Options controls use clickable `div` elements. These controls need a keyboard-only check.
+
+> **Hypothesis**
+>
+> Keyboard users may be unable to reach or activate these controls. Check Tab order, activation, and where focus returns after the options dialog.
+
+> **Sources**
+>
+> - [Web controls](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88)
 > - [Accessibility guide](../guides/accessibility.md)

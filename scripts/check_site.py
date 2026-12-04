@@ -16,7 +16,15 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from build import BASE_URL, CASE_REDIRECTS, CASE_STUDIES, SITE, rendered_pages  # noqa: E402
+from build import (  # noqa: E402
+    BASE_URL,
+    CASE_FINDING_EVIDENCE,
+    CASE_FINDING_KIND,
+    CASE_REDIRECTS,
+    CASE_STUDIES,
+    SITE,
+    rendered_pages,
+)
 
 DOWNLOADS = "downloads/"
 BASE = urlsplit(BASE_URL)
@@ -24,6 +32,9 @@ CASE_SECTION = CASE_STUDIES.relative_to(ROOT)
 CASE_NAME = re.compile(r"case-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:md|html)")
 CASE_TITLE = re.compile(r"\bcase (?:stud(?:y|ies)|reviews?)\b", re.IGNORECASE)
 SYNTHETIC_CASES = {"failure-cases.md", "failure-cases.html"}
+FINDING_LABEL = re.compile(rf"\*\*(?:{CASE_FINDING_KIND})\*\* · \*\*(?:{CASE_FINDING_EVIDENCE})\*\*")
+FINDING_MARKER = re.compile(rf"^\*\*(?:{CASE_FINDING_KIND}|{CASE_FINDING_EVIDENCE})\b", re.MULTILINE)
+WHY_IT_MATTERS = re.compile(r"\*\*Why it matters\.\*\*[ \t]+\S")
 
 
 class Page(HTMLParser):
@@ -124,6 +135,39 @@ def check_case_studies(tracked, errors):
         errors.append(f"{study}: missing case-studies/<ankiweb-id>.json metadata")
     for study in sorted(records.keys() - studies):
         errors.append(f"{records[study]}: {study} does not name a tracked case-study source")
+
+    for study in sorted(studies):
+        path = ROOT / study
+        if not path.is_symlink() and path.is_file():
+            errors.extend(check_case_findings(study, path.read_text(encoding="utf-8")))
+
+
+def check_case_findings(name, text):
+    errors = []
+    introduction, *sections = re.split(r"^## ([^\n]+)$", text, flags=re.MULTILINE)
+    if FINDING_MARKER.search(introduction):
+        errors.append(f"{name}: place findings in their own level-two sections")
+    finding_count = 0
+    for index, (heading, content) in enumerate(zip(sections[::2], sections[1::2], strict=True)):
+        location = f"{name} [{heading}]"
+        if index == 0 and heading == "Source and release evidence":
+            if FINDING_MARKER.search(content):
+                errors.append(f"{location}: place findings in their own level-two sections")
+            continue
+        finding_count += 1
+        paragraphs = re.split(r"\n[ \t]*\n", content.strip(), maxsplit=2)
+        label = paragraphs[0]
+        why = paragraphs[1] if len(paragraphs) > 1 else ""
+        details = paragraphs[2] if len(paragraphs) > 2 else ""
+        if not FINDING_LABEL.fullmatch(label):
+            errors.append(f"{location}: start with a finding tag and evidence label")
+        if not WHY_IT_MATTERS.match(why):
+            errors.append(f"{location}: follow the labels with a nonempty **Why it matters.** paragraph")
+        if FINDING_MARKER.search(details):
+            errors.append(f"{location}: place each finding in its own level-two section")
+    if finding_count == 0:
+        errors.append(f"{name}: add at least one labeled finding")
+    return errors
 
 
 def check_misplaced_case_content(path, errors):
