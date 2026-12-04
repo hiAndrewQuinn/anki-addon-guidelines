@@ -34,7 +34,11 @@ class FollowupTests(unittest.TestCase):
         self.assertEqual(migrate(updated)["preview"]["limit"], 13)
 
     def test_update_metadata_is_bounded_and_typed(self):
-        opener = lambda data: (lambda _url, timeout: BytesIO(data))
+        def opener(data):
+            def open_fixture(_url, timeout):
+                return BytesIO(data)
+
+            return open_fixture
         self.assertEqual(available_release(1, opener(b'{"version":2}')), 2)
         self.assertIsNone(available_release(2, opener(b'{"version":2}')))
         for invalid in (b'{"version":true}', b"malformed", b" " * (MAX_METADATA_BYTES + 1)):

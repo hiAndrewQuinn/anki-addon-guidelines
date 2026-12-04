@@ -1,0 +1,44 @@
+minimum_pre_commit_version: '4.2.0'
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=1024, --enforce-all]
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
+      - id: mixed-line-ending
+        args: [--fix=no]
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+        exclude: ^docs/.*\.html$
+      - id: end-of-file-fixer
+        exclude: ^docs/.*\.html$
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca  # v1.7.12
+    hooks:
+      - id: actionlint
+  - repo: local
+    hooks:
+      - id: ruff
+        name: Lint Python
+        language: python
+        additional_dependencies: [ruff==0.17.5]
+        entry: ruff check
+        types: [python]
+      - id: check-site
+        name: Check generated site and downloads
+        language: python
+        additional_dependencies: [Markdown==3.8.2]
+        entry: python scripts/check_site.py
+        pass_filenames: false
+        always_run: true
+      - id: javascript-syntax
+        name: Check published JavaScript syntax
+        language: system
+        entry: node --check
+        files: ^docs/.*\.js$
