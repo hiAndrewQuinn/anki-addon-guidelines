@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cooperate through a small, versioned interface owned by the provider add-on.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/integrations.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Deliberate add-on integrations · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="integrations.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Deliberate add-on integrations</h1>
+        <p class="summary">Cooperate through a small, versioned interface owned by the provider add-on.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#negotiate-the-capability"><span>Negotiate the capability</span></a></li>
+<li><a href="#test-the-combinations"><span>Test the combinations</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Deliberate add-on integrations">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="negotiate-the-capability"><h2 id="negotiate-the-capability">Negotiate the capability<a class="permalink" href="#negotiate-the-capability" aria-label="Link to Negotiate the capability">#</a></h2>
+<p>Give an optional integration a name, version, and narrow contract. Pass plain values or an explicitly documented handle. State thread requirements, expected failures, and which side owns any writes. Resolve the provider when the user needs it, and treat an absent or unsupported provider as a normal result. Avoid blocking startup on an optional import or reaching into another add-on's widget tree.</p>
+<p>For the teaching packages, Tag Normalizer v2 resolves a known local package and requests pronunciation capability v1. The provider accepts snapshot text and returns immutable matches. The Browser owns the selection and collection read. The reviewer owns audio playback. An AnkiWeb release needs its own documented discovery arrangement because its installed package identity may differ from a local archive.</p>
+</section>
+<section class="chapter" aria-labelledby="test-the-combinations"><h2 id="test-the-combinations">Test the combinations<a class="permalink" href="#test-the-combinations" aria-label="Link to Test the combinations">#</a></h2>
+<p>Run with only the consumer installed, with both installed, with an unsupported capability version, and after the provider is removed. If you also share a hook, run both registration orders and preserve the incoming value in each. Keep integration tests alongside the contract so the next maintainer can see what counts as a breaking change.</p>
+<p><a href="https://docs.ankiweb.net/addons/addon-folders">Anki package identity</a> · <a href="composability.html">Composability and conflict testing</a> · <a href="upgrade-example.html">Upgrade worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -124,11 +124,30 @@ def register_smoke_test():
     gui_hooks.profile_did_open.append(lambda: QTimer.singleShot(250, start))
 
 
+def seed_profile(base):
+    import pickle
+    import sqlite3
+
+    with sqlite3.connect(base / "prefs21.db") as prefs:
+        prefs.execute("create table profiles (name text primary key, data blob not null)")
+        prefs.executemany("insert into profiles values (?, ?)", [
+            ("_global", pickle.dumps(dict(
+                ver=0, updates=False, created=0, id=1, lastMsg=0, suppressUpdate=True,
+                firstRun=False, defaultLang="en_US", last_run_version=240603,
+            ), protocol=4)),
+            ("Smoke Test", pickle.dumps(dict(
+                mainWindowGeom=None, mainWindowState=None, numBackups=0, lastOptimize=0,
+                searchHistory=[], syncKey=None, syncMedia=False, autoSync=False,
+                allowHTML=False, importMode=1, lastColour="#00f", stripHTML=True,
+                deleteMedia=False,
+            ), protocol=4)),
+        ])
+    (base / "gldriver6").write_text("software", encoding="utf-8")
+
+
 def run_desktop():
     import argparse
-    import pickle
     import shutil
-    import sqlite3
     import subprocess
     from tempfile import TemporaryDirectory
     from zipfile import ZipFile
@@ -156,21 +175,7 @@ def run_desktop():
         harness.mkdir()
         shutil.copyfile(__file__, harness / "__init__.py")
 
-        with sqlite3.connect(base / "prefs21.db") as prefs:
-            prefs.execute("create table profiles (name text primary key, data blob not null)")
-            prefs.executemany("insert into profiles values (?, ?)", [
-                ("_global", pickle.dumps(dict(
-                    ver=0, updates=False, created=0, id=1, lastMsg=0, suppressUpdate=True,
-                    firstRun=False, defaultLang="en_US", last_run_version=240603,
-                ), protocol=4)),
-                ("Smoke Test", pickle.dumps(dict(
-                    mainWindowGeom=None, mainWindowState=None, numBackups=0, lastOptimize=0,
-                    searchHistory=[], syncKey=None, syncMedia=False, autoSync=False,
-                    allowHTML=False, importMode=1, lastColour="#00f", stripHTML=True,
-                    deleteMedia=False,
-                ), protocol=4)),
-            ])
-        (base / "gldriver6").write_text("software", encoding="utf-8")
+        seed_profile(base)
         env = {
             **os.environ,
             "QT_QPA_PLATFORM": "offscreen",

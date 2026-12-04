@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Use a complete package, an explicit update boundary, and a rehearsed path back.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/updates.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Updating without interrupting study · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="updates.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Updating without interrupting study</h1>
+        <p class="summary">Use a complete package, an explicit update boundary, and a rehearsed path back.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#choose-a-distribution-channel"><span>Choose a distribution channel</span></a></li>
+<li><a href="#activate-on-restart"><span>Activate on restart</span></a></li>
+<li><a href="#rehearse-forward-and-backward"><span>Rehearse forward and backward</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Updating without interrupting study">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="choose-a-distribution-channel"><h2 id="choose-a-distribution-channel">Choose a distribution channel<a class="permalink" href="#choose-a-distribution-channel" aria-label="Link to Choose a distribution channel">#</a></h2>
+<p>Prefer AnkiWeb's update mechanism when you publish there. Keep package identity stable, set compatibility for builds you have tested, and rehearse a previous-version install with real overrides. For a GitHub or private release, an off-thread, user-invoked check can show the latest version and open a release page. Have Anki install the complete <code>.ankiaddon</code> file. Avoid two update channels competing for the same installed package.</p>
+<p>If your updater stages executable code itself, authenticate the release against a trusted signing identity and verify the whole archive before staging. An unauthenticated checksum served by the same source cannot establish publisher identity. Make a failed check or an interrupted download leave the current release usable.</p>
+<p><a href="https://docs.ankiweb.net/addons/sharing">Anki sharing</a> · <a href="https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py">Anki update implementation</a></p>
+</section>
+<section class="chapter" aria-labelledby="activate-on-restart"><h2 id="activate-on-restart">Activate on restart<a class="permalink" href="#activate-on-restart" aria-label="Link to Activate on restart">#</a></h2>
+<p>Installing changes the files on disk. Python, Qt, and background operations can still hold old callbacks and native objects. Let the next Anki process load the new package. If a Windows build keeps a native file locked, restart Anki in safe mode, install through the intended distribution path, then restart normally. Test native packages on each platform you advertise.</p>
+<p>If you want live updates, limit them to data with a defined reload contract, such as a validated dictionary. Make each operation use a stable generation. Code releases and collections deserve a defined activation boundary.</p>
+<p><a href="https://docs.python.org/3/library/importlib.html#importlib.reload">Python reload semantics</a></p>
+</section>
+<section class="chapter" aria-labelledby="rehearse-forward-and-backward"><h2 id="rehearse-forward-and-backward">Rehearse forward and backward<a class="permalink" href="#rehearse-forward-and-backward" aria-label="Link to Rehearse forward and backward">#</a></h2>
+<p>Keep user-created files in <code>user_files</code> when they must survive a package replacement. Preserve config overrides and migrate schema versions explicitly. Reinstalling older code can leave it reading newer data, so test that path with an older release. Keep a backward-readable representation during a transition where feasible. Otherwise explain what needs restoring alongside the old package.</p>
+<p>Upgrade with a pending job, modified settings, an existing database or user file, and a release that introduces a default. Test a malformed metadata reply, restart activation, rollback, and uninstall after the upgrade. A first installation tests a different state from an upgrade.</p>
+<p><a href="https://docs.ankiweb.net/addons/addon-config">Anki add-on configuration</a> · <a href="upgrade-example.html">Upgrade worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

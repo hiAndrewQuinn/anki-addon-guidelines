@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record enough to replay a failure and keep study data out of routine logs.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/diagnostics.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Logging and diagnostics · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="diagnostics.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Logging and diagnostics</h1>
+        <p class="summary">Record enough to replay a failure and keep study data out of routine logs.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#log-events-at-workflow-boundaries"><span>Log events at workflow boundaries</span></a></li>
+<li><a href="#bound-the-cost"><span>Bound the cost</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Logging and diagnostics">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="log-events-at-workflow-boundaries"><h2 id="log-events-at-workflow-boundaries">Log events at workflow boundaries<a class="permalink" href="#log-events-at-workflow-boundaries" aria-label="Link to Log events at workflow boundaries">#</a></h2>
+<p>Use a logger owned by the add-on and avoid configuring Anki's root logger. Record start, completion, cancellation, stale results, and errors at meaningful state transitions. Include an operation ID local to the session, a stable event name, elapsed time, and counts where useful. A debug line such as <code>request=18 event=discarded reason=stale_render</code> makes an ordering bug replayable without capturing a note.</p>
+<p>Omit note bodies, profile paths, media filenames, deck names, credentials, and raw service replies. Generic exception messages and tracebacks can contain a path or remote content. Use an allowlist of event fields and sanitized error categories for a report that might leave the machine.</p>
+</section>
+<section class="chapter" aria-labelledby="bound-the-cost"><h2 id="bound-the-cost">Bound the cost<a class="permalink" href="#bound-the-cost" aria-label="Link to Bound the cost">#</a></h2>
+<p>Prefer a bounded in-memory history for short diagnostics. For a file log, make persistence an explicit choice, rotate by size, bound retention, and avoid doing file I/O in a hot hook. Expose a reviewable report and keep sharing user-triggered. A report should say what it includes and whether it covers just this session.</p>
+<p>If there is a legitimate need to capture a verbose trace temporarily, make the scope and expiry visible. Test that enabling diagnostics leaves review responsive, and that your own logger does not duplicate records from Anki or other add-ons.</p>
+<p><a href="https://docs.python.org/3/library/logging.handlers.html">Python logging handlers</a> · <a href="troubleshooting.html">Troubleshooting</a> · <a href="pronunciation-example.html">Reviewer worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

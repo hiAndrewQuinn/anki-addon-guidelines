@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Add an accessible reviewer action, play bundled audio, and discard results when the card changes.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/pronunciation-example.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Offline pronunciation worked example · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="pronunciation-example.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Offline pronunciation worked example</h1>
+        <p class="summary">Add an accessible reviewer action, play bundled audio, and discard results when the card changes.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#install-and-try-the-reviewer"><span>Install and try the reviewer</span></a></li>
+<li><a href="#follow-the-request"><span>Follow the request</span></a></li>
+<li><a href="#read-the-diagnostics"><span>Read the diagnostics</span></a></li>
+<li><a href="#keep-the-audio-after-uninstall"><span>Keep the audio after uninstall</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Offline pronunciation worked example">
+        <div class="introduction">
+<p>Use a disposable desktop profile. This example includes a two-note Finnish deck and synthesized samples for <code>terve</code> and <code>kiitos</code>. It does no network I/O, captures no note text in its diagnostics, and makes no scheduling changes.</p>
+        </div>
+        <section class="chapter" aria-labelledby="install-and-try-the-reviewer"><h2 id="install-and-try-the-reviewer">Install and try the reviewer<a class="permalink" href="#install-and-try-the-reviewer" aria-label="Link to Install and try the reviewer">#</a></h2>
+<ul>
+<li><a href="../downloads/guidelines_pronunciation.ankiaddon">Offline Pronunciation add-on</a></li>
+<li><a href="../downloads/guidelines_pronunciation.apkg">Two-note pronunciation deck</a></li>
+<li><a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/example/guidelines_pronunciation">Source</a></li>
+</ul>
+<p>Install the archive through <strong>Tools → Add-ons → Install from file</strong>, restart Anki, and import the deck. Study <strong>Guidelines Pronunciation Demo</strong>. On the answer, use the visible <strong>Play demo pronunciation</strong> button. Tab to it and press its normal activation key. The add-on assigns no global keyboard shortcut.</p>
+<p>On the <code>kiitos</code> card, the native sound control and Replay Audio work with the attached collection sound. If native audio is already playing, the demo reports that it is busy and leaves the audio queue alone. The <code>terve</code> note illustrates the transient case. Its pronunciation is available through the add-on while the written answer remains useful without it.</p>
+</section>
+<section class="chapter" aria-labelledby="follow-the-request"><h2 id="follow-the-request">Follow the request<a class="permalink" href="#follow-the-request" aria-label="Link to Follow the request">#</a></h2>
+<p>The card's answer contains a marker for one of two known clips. The filter appends a native HTML button and stamps its message with the render generation. The bridge checks the incoming handler result, reviewer context, current card side, and generation before issuing a bounded background request. The worker opens no collection and resolves only an allowlisted bundled path.</p>
+<p>When the result returns, the controller checks the generation again. Advancing, rerendering, leaving the reviewer, and closing the collection retire the old generation. Only a current answer can request playback. Success appends one sound to Anki's idle player. This uses the shared playback engine while leaving Anki's native replay and rating behavior alone.</p>
+<p><a href="reviewer.html">Reviewer and scheduler etiquette</a> · <a href="accessibility.html">Accessibility and localization</a></p>
+</section>
+<section class="chapter" aria-labelledby="read-the-diagnostics"><h2 id="read-the-diagnostics">Read the diagnostics<a class="permalink" href="#read-the-diagnostics" aria-label="Link to Read the diagnostics">#</a></h2>
+<p>Use <strong>Tools → Pronunciation Demo: Show diagnostics</strong>. The report keeps the latest 32 events in memory. It records request IDs, timings, and outcome categories. It includes no note text, note IDs, paths, or filenames, and it clears on restart. The Anki 24.06.3 Linux desktop test replaces the player with an observer to verify queued and discarded requests. It also checks that the preview leaves the card's scheduling state unchanged. Physical speaker output and screen-reader behavior are manual checks.</p>
+<p><a href="diagnostics.html">Logging and diagnostics</a></p>
+</section>
+<section class="chapter" aria-labelledby="keep-the-audio-after-uninstall"><h2 id="keep-the-audio-after-uninstall">Keep the audio after uninstall<a class="permalink" href="#keep-the-audio-after-uninstall" aria-label="Link to Keep the audio after uninstall">#</a></h2>
+<p>Disable the add-on and restart, or import the same deck into a second profile with the add-on absent. The written answers are still available. The included <code>kiitos</code> media remains playable through Anki. The extra <code>terve</code> sample belongs to the add-on and disappears with that feature.</p>
+<p>Bundled audio is enough for this small local demo. A service-backed variant might store regenerated clips in a bounded cache. Add a SQLite queue only when pending downloads must survive restart or be queried and updated transactionally. A linked sound meant to travel with the card belongs in collection media.</p>
+<p><a href="portable-cards.html">Cards that outlive the add-on</a> · <a href="storage.html">Storage and job state</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

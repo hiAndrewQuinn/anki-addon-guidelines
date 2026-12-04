@@ -1,0 +1,27 @@
+# Storage and job state
+
+> Match the storage mechanism to the data's owner, lifetime, and recovery needs.
+
+## Start with the simplest durable representation
+
+| Data | Default home |
+| --- | --- |
+| Settings and switches | Anki add-on configuration. Document defaults and scope. |
+| Content that belongs to a card | Anki fields, tags, or collection media. |
+| Regenerable assets | A bounded local cache with clear eviction rules. |
+| A small independent document | A versioned file with validated, atomic replacement. |
+| A queryable index, resumable queue, or records that must commit together | An add-on-owned SQLite database. |
+
+An index used only to accelerate a small cache rarely needs a database. A durable download queue with cancellation, retry times, and jobs that resume after restart may justify one. Keep irreplaceable files separate from a cache so clearing space cannot remove user work.
+
+## Own the database lifecycle
+
+Choose installation-wide or profile-specific scope up front. Open the database through the worker that owns it and close its connections on teardown or installation when applicable. Write and test transactional, versioned migrations. Provide a rebuild path for derived data and an export and restore path for data valuable to the user.
+
+Use SQLite's backup API or a quiesced export. A live WAL database can have committed changes in the WAL sidecar. Copying just the main file is insufficient. WAL also assumes processes share a host, so leave a live WAL database off network-mounted storage.
+
+## Reconcile a write that spans two stores
+
+Treat the Anki write and the independent database write as separate commits. Persist a work item with enough information to check success. After restart, reread the target from Anki and determine whether to mark complete, retry, or ask about a conflicting edit. Anki's Undo and sync cover supported collection operations. Your sidecar needs its own reconciliation rule.
+
+[Anki add-on configuration](https://docs.ankiweb.net/addons/addon-config) · [SQLite WAL](https://sqlite.org/wal.html) · [SQLite backup API](https://sqlite.org/backup.html) · [Recovery](recovery.md)

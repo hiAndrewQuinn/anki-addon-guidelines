@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep the learner in control of the current card, its audio, and its scheduling.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/reviewer.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Reviewer and scheduler etiquette · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="reviewer.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Reviewer and scheduler etiquette</h1>
+        <p class="summary">Keep the learner in control of the current card, its audio, and its scheduling.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#observe-augment-and-ask-before-changing-scheduling"><span>Observe, augment, and ask before changing scheduling</span></a></li>
+<li><a href="#put-audio-in-its-proper-place"><span>Put audio in its proper place</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Reviewer and scheduler etiquette">
+        <div class="introduction">
+<p>Review is a latency-sensitive workflow. Observe through hooks, keep the callback short, and put optional controls in the relevant card context. Use the existing reviewer keys and audio preferences. A user who ignores your feature should be able to review in the same way as before.</p>
+        </div>
+        <section class="chapter" aria-labelledby="observe-augment-and-ask-before-changing-scheduling"><h2 id="observe-augment-and-ask-before-changing-scheduling">Observe, augment, and ask before changing scheduling<a class="permalink" href="#observe-augment-and-ask-before-changing-scheduling" aria-label="Link to Observe, augment, and ask before changing scheduling">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Intent</th>
+<th>Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Observe a review</td>
+<td>Subscribe to an event at the phase you need. Keep I/O out of that hook.</td>
+</tr>
+<tr>
+<td>Add a hint or pronunciation</td>
+<td>Scope it to the relevant card and side. Give it a visible control and keep rating keys free.</td>
+</tr>
+<tr>
+<td>Modify an answer or due date</td>
+<td>Name the scheduling consequence, make it an explicit action, and use Anki's scheduler APIs. Check the effect on review history and Undo.</td>
+</tr>
+</tbody>
+</table>
+<p>Test an interface-only feature by comparing scheduling data and review history immediately before and after invoking the feature on the same card. A normal answer or a change to the review queue needs a separate test.</p>
+</section>
+<section class="chapter" aria-labelledby="put-audio-in-its-proper-place"><h2 id="put-audio-in-its-proper-place">Put audio in its proper place<a class="permalink" href="#put-audio-in-its-proper-place" aria-label="Link to Put audio in its proper place">#</a></h2>
+<p>For user-owned, portable audio, attach a standard Anki sound file to a note. That lets the card use Anki's playback preferences and native Replay Audio. For a transient add-on preview, use an explicit control and avoid interrupting audio already playing. Check the render identity before both accepting a webview command and using a background result. A card ID alone can repeat when the same card is rendered again.</p>
+<p>The worked add-on offers a separate click-to-play sample with no shortcut and keeps its bundled example offline. It leaves the native Replay Audio command for the card's own sounds. Test an answer flip, a resumed card, a busy audio player, and a pending result after you leave review.</p>
+<p><a href="https://github.com/ankitects/anki/blob/main/qt/tools/genhooks_gui.py">Anki reviewer hook definitions</a> · <a href="pronunciation-example.html">Reviewer worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

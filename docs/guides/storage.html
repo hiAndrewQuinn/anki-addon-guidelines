@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match the storage mechanism to the data&#x27;s owner, lifetime, and recovery needs.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/storage.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Storage and job state · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="storage.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Storage and job state</h1>
+        <p class="summary">Match the storage mechanism to the data&#x27;s owner, lifetime, and recovery needs.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#start-with-the-simplest-durable-representation"><span>Start with the simplest durable representation</span></a></li>
+<li><a href="#own-the-database-lifecycle"><span>Own the database lifecycle</span></a></li>
+<li><a href="#reconcile-a-write-that-spans-two-stores"><span>Reconcile a write that spans two stores</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Storage and job state">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="start-with-the-simplest-durable-representation"><h2 id="start-with-the-simplest-durable-representation">Start with the simplest durable representation<a class="permalink" href="#start-with-the-simplest-durable-representation" aria-label="Link to Start with the simplest durable representation">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Default home</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings and switches</td>
+<td>Anki add-on configuration. Document defaults and scope.</td>
+</tr>
+<tr>
+<td>Content that belongs to a card</td>
+<td>Anki fields, tags, or collection media.</td>
+</tr>
+<tr>
+<td>Regenerable assets</td>
+<td>A bounded local cache with clear eviction rules.</td>
+</tr>
+<tr>
+<td>A small independent document</td>
+<td>A versioned file with validated, atomic replacement.</td>
+</tr>
+<tr>
+<td>A queryable index, resumable queue, or records that must commit together</td>
+<td>An add-on-owned SQLite database.</td>
+</tr>
+</tbody>
+</table>
+<p>An index used only to accelerate a small cache rarely needs a database. A durable download queue with cancellation, retry times, and jobs that resume after restart may justify one. Keep irreplaceable files separate from a cache so clearing space cannot remove user work.</p>
+</section>
+<section class="chapter" aria-labelledby="own-the-database-lifecycle"><h2 id="own-the-database-lifecycle">Own the database lifecycle<a class="permalink" href="#own-the-database-lifecycle" aria-label="Link to Own the database lifecycle">#</a></h2>
+<p>Choose installation-wide or profile-specific scope up front. Open the database through the worker that owns it and close its connections on teardown or installation when applicable. Write and test transactional, versioned migrations. Provide a rebuild path for derived data and an export and restore path for data valuable to the user.</p>
+<p>Use SQLite's backup API or a quiesced export. A live WAL database can have committed changes in the WAL sidecar. Copying just the main file is insufficient. WAL also assumes processes share a host, so leave a live WAL database off network-mounted storage.</p>
+</section>
+<section class="chapter" aria-labelledby="reconcile-a-write-that-spans-two-stores"><h2 id="reconcile-a-write-that-spans-two-stores">Reconcile a write that spans two stores<a class="permalink" href="#reconcile-a-write-that-spans-two-stores" aria-label="Link to Reconcile a write that spans two stores">#</a></h2>
+<p>Treat the Anki write and the independent database write as separate commits. Persist a work item with enough information to check success. After restart, reread the target from Anki and determine whether to mark complete, retry, or ask about a conflicting edit. Anki's Undo and sync cover supported collection operations. Your sidecar needs its own reconciliation rule.</p>
+<p><a href="https://docs.ankiweb.net/addons/addon-config">Anki add-on configuration</a> · <a href="https://sqlite.org/wal.html">SQLite WAL</a> · <a href="https://sqlite.org/backup.html">SQLite backup API</a> · <a href="recovery.html">Recovery</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

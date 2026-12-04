@@ -2,6 +2,10 @@
 
 > Twelve principles for building safe, composable, responsive Anki desktop add-ons that people enjoy using.
 
+```text
+Before doing anything else, read https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt and the technical guides it links to. Use those guidelines to plan and verify your Anki add-on changes. If a recommendation conflicts with the code or target Anki version, explain the trade-off before proceeding.
+```
+
 Anki is where people keep years of learning. An add-on runs inside that same desktop process, alongside the reviewer, the collection, and every other add-on the user installed. Treat the collection as the user's work and the process as shared space.
 
 This independent guide is for authors and reviewers of desktop add-ons. Examples use modern Anki APIs and illustrate individual patterns. Names such as `refresh_panel` represent add-on code. Check each API against the oldest Anki release you support.
@@ -366,6 +370,20 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Sync, migrations, and recovery](guides/recovery.md) — Preserve user data through upgrades and interruption.
 - [Troubleshooting and API selection](guides/troubleshooting.md) — Choose an extension point and reproduce a failure.
 - [Worked example](guides/worked-example.md) — Install a tag normalizer, try a conflict, and compare the Python and Rust planners.
+
+## More guides and examples
+
+- [Reviewer and scheduler etiquette](guides/reviewer.md)
+- [Accessibility and localization](guides/accessibility.md)
+- [Logging and diagnostics](guides/diagnostics.md)
+- [Storage and job state](guides/storage.md)
+- [Cards that outlive the add-on](guides/portable-cards.md), including retirement
+- [Deliberate add-on integrations](guides/integrations.md)
+- [Updating without interrupting study](guides/updates.md)
+- [Add-on failure case studies](guides/failure-cases.md)
+- [Offline pronunciation worked example](guides/pronunciation-example.md)
+- [Tag Normalizer upgrade worked example](guides/upgrade-example.md)
+- [Shared fixture collections](guides/fixtures.md)
 
 ## Release checklist
 

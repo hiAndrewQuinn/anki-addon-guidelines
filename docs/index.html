@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/">
   <link rel="stylesheet" href="style.css">
   <title>Anki Add-on Guidelines</title>
+  <script src="copy-prompt.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to main content</a>
@@ -30,14 +31,14 @@
           <p class="summary">Twelve principles for building safe, composable, responsive Anki desktop add-ons that people enjoy using.</p>
           <a class="start" href="#contents">Explore the principles <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="card-stack" aria-hidden="true">
-          <div class="sample-card">
-            <div class="sample-command">Preview change</div>
-            <div class="sample-note">Tag selected notes</div>
-            <div class="sample-tag">studytools::followup</div>
-            <div class="sample-result"><span>24 notes</span><span>↶ Undo available</span></div>
+        <section class="agent-prompt" aria-labelledby="agent-prompt-label">
+          <div class="prompt-header">
+            <h2 id="agent-prompt-label">Prompt for your coding agent</h2>
+            <button type="button" class="copy-prompt" hidden>Copy prompt</button>
           </div>
-        </div>
+          <textarea id="agent-prompt-text" aria-labelledby="agent-prompt-label" readonly>Before doing anything else, read https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt and the technical guides it links to. Use those guidelines to plan and verify your Anki add-on changes. If a recommendation conflicts with the code or target Anki version, explain the trade-off before proceeding.</textarea>
+          <span class="copy-status" role="status"></span>
+        </section>
       </div>
     </div>
 
@@ -59,6 +60,7 @@
 <li><a href="#ship-what-you-tested"><span class="principle-number" aria-hidden="true">11</span><span>Ship what you tested</span></a></li>
 <li><a href="#design-for-failure-and-recovery"><span class="principle-number" aria-hidden="true">12</span><span>Design for failure and recovery</span></a></li>
 <li><a href="#technical-guides"><span>Technical guides</span></a></li>
+<li><a href="#more-guides-and-examples"><span>More guides and examples</span></a></li>
 <li><a href="#release-checklist"><span>Release checklist</span></a></li>
 <li><a href="#further-reading"><span>Further reading</span></a></li>
           </ul>
@@ -312,6 +314,21 @@ QueryOp(
 <li><a href="guides/recovery.html">Sync, migrations, and recovery</a> — Preserve user data through upgrades and interruption.</li>
 <li><a href="guides/troubleshooting.html">Troubleshooting and API selection</a> — Choose an extension point and reproduce a failure.</li>
 <li><a href="guides/worked-example.html">Worked example</a> — Install a tag normalizer, try a conflict, and compare the Python and Rust planners.</li>
+</ul>
+</section>
+<section class="chapter" aria-labelledby="more-guides-and-examples"><h2 id="more-guides-and-examples">More guides and examples<a class="permalink" href="#more-guides-and-examples" aria-label="Link to More guides and examples">#</a></h2>
+<ul>
+<li><a href="guides/reviewer.html">Reviewer and scheduler etiquette</a></li>
+<li><a href="guides/accessibility.html">Accessibility and localization</a></li>
+<li><a href="guides/diagnostics.html">Logging and diagnostics</a></li>
+<li><a href="guides/storage.html">Storage and job state</a></li>
+<li><a href="guides/portable-cards.html">Cards that outlive the add-on</a>, including retirement</li>
+<li><a href="guides/integrations.html">Deliberate add-on integrations</a></li>
+<li><a href="guides/updates.html">Updating without interrupting study</a></li>
+<li><a href="guides/failure-cases.html">Add-on failure case studies</a></li>
+<li><a href="guides/pronunciation-example.html">Offline pronunciation worked example</a></li>
+<li><a href="guides/upgrade-example.html">Tag Normalizer upgrade worked example</a></li>
+<li><a href="guides/fixtures.html">Shared fixture collections</a></li>
 </ul>
 </section>
 <section class="chapter" aria-labelledby="release-checklist"><h2 id="release-checklist">Release checklist<a class="permalink" href="#release-checklist" aria-label="Link to Release checklist">#</a></h2>

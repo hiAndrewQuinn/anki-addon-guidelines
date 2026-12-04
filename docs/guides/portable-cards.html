@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Keep study content usable on another device and after the add-on is gone.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/portable-cards.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Cards that outlive the add-on · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="portable-cards.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Cards that outlive the add-on</h1>
+        <p class="summary">Keep study content usable on another device and after the add-on is gone.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#separate-preview-assets-from-card-content"><span>Separate preview assets from card content</span></a></li>
+<li><a href="#make-retirement-ordinary"><span>Make retirement ordinary</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Cards that outlive the add-on">
+        <div class="introduction">
+
+        </div>
+        <section class="chapter" aria-labelledby="separate-preview-assets-from-card-content"><h2 id="separate-preview-assets-from-card-content">Separate preview assets from card content<a class="permalink" href="#separate-preview-assets-from-card-content" aria-label="Link to Separate preview assets from card content">#</a></h2>
+<p>An audio cache speeds up local preview. It can be evicted and rebuilt. An audio file referenced by a note is part of the learner's collection. To make that audio travel with the card, add it with Anki's media API, use the actual filename returned by that API, and store a standard sound reference in a designated field. Preview the note change and preserve existing media references.</p>
+<p>Use a dedicated field only when the user has chosen the note type and understands the change. Support descriptive fallback content if your special rendering is absent. On a disposable profile, export with media, import into a second profile with the add-on disabled, and check the same cards there.</p>
+</section>
+<section class="chapter" aria-labelledby="make-retirement-ordinary"><h2 id="make-retirement-ordinary">Make retirement ordinary<a class="permalink" href="#make-retirement-ordinary" aria-label="Link to Make retirement ordinary">#</a></h2>
+<p>Inventory the data your add-on wrote. Preserve ordinary notes, tags, and media on uninstall. Offer export for add-on-owned data and explain which temporary files can be deleted. In a retirement release, describe how to disable or replace the feature, whether configuration remains readable by the preceding version, and how to recover the last supported release.</p>
+<p>For an integration handoff, write down the supported interface and the user data each maintainer owns. Exercise uninstall after upgrade, including a card reviewed with both add-ons disabled.</p>
+<p><a href="https://docs.ankiweb.net/media.html">Anki media</a> · <a href="https://docs.ankiweb.net/exporting.html">Anki exporting</a> · <a href="storage.html">Storage and job state</a> · <a href="pronunciation-example.html">Reviewer worked example</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

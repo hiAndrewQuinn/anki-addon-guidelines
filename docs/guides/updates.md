@@ -1,0 +1,27 @@
+# Updating without interrupting study
+
+> Use a complete package, an explicit update boundary, and a rehearsed path back.
+
+## Choose a distribution channel
+
+Prefer AnkiWeb's update mechanism when you publish there. Keep package identity stable, set compatibility for builds you have tested, and rehearse a previous-version install with real overrides. For a GitHub or private release, an off-thread, user-invoked check can show the latest version and open a release page. Have Anki install the complete `.ankiaddon` file. Avoid two update channels competing for the same installed package.
+
+If your updater stages executable code itself, authenticate the release against a trusted signing identity and verify the whole archive before staging. An unauthenticated checksum served by the same source cannot establish publisher identity. Make a failed check or an interrupted download leave the current release usable.
+
+[Anki sharing](https://docs.ankiweb.net/addons/sharing) · [Anki update implementation](https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py)
+
+## Activate on restart
+
+Installing changes the files on disk. Python, Qt, and background operations can still hold old callbacks and native objects. Let the next Anki process load the new package. If a Windows build keeps a native file locked, restart Anki in safe mode, install through the intended distribution path, then restart normally. Test native packages on each platform you advertise.
+
+If you want live updates, limit them to data with a defined reload contract, such as a validated dictionary. Make each operation use a stable generation. Code releases and collections deserve a defined activation boundary.
+
+[Python reload semantics](https://docs.python.org/3/library/importlib.html#importlib.reload)
+
+## Rehearse forward and backward
+
+Keep user-created files in `user_files` when they must survive a package replacement. Preserve config overrides and migrate schema versions explicitly. Reinstalling older code can leave it reading newer data, so test that path with an older release. Keep a backward-readable representation during a transition where feasible. Otherwise explain what needs restoring alongside the old package.
+
+Upgrade with a pending job, modified settings, an existing database or user file, and a release that introduces a default. Test a malformed metadata reply, restart activation, rollback, and uninstall after the upgrade. A first installation tests a different state from an upgrade.
+
+[Anki add-on configuration](https://docs.ankiweb.net/addons/addon-config) · [Upgrade worked example](upgrade-example.md)

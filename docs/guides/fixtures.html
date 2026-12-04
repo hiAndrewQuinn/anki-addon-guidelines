@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reproduce bugs with small synthetic decks and record an expected result for each case.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/fixtures.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Shared fixture collections · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="fixtures.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Shared fixture collections</h1>
+        <p class="summary">Reproduce bugs with small synthetic decks and record an expected result for each case.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#download-the-collections"><span>Download the collections</span></a></li>
+<li><a href="#check-the-edge-cases"><span>Check the edge cases</span></a></li>
+<li><a href="#use-them-in-automated-checks"><span>Use them in automated checks</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Shared fixture collections">
+        <div class="introduction">
+<p>Import these decks into disposable profiles. They contain generated content and no user review history. Point bug reports and verification scripts at a fixture tag and an expected result.</p>
+        </div>
+        <section class="chapter" aria-labelledby="download-the-collections"><h2 id="download-the-collections">Download the collections<a class="permalink" href="#download-the-collections" aria-label="Link to Download the collections">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Deck</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../downloads/guidelines_demo.apkg">Tag Normalizer</a></td>
+<td>Five notes covering legacy tags, an existing destination, unrelated tags, and stale preview conflict tests.</td>
+</tr>
+<tr>
+<td><a href="../downloads/guidelines_pronunciation.apkg">Offline Pronunciation</a></td>
+<td>Two notes comparing add-on-owned preview audio with portable collection media.</td>
+</tr>
+<tr>
+<td><a href="../downloads/guidelines_edge_cases.apkg">Edge Cases</a></td>
+<td>Note type boundaries, Unicode, missing media, and a large selection.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="chapter" aria-labelledby="check-the-edge-cases"><h2 id="check-the-edge-cases">Check the edge cases<a class="permalink" href="#check-the-edge-cases" aria-label="Link to Check the edge cases">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Search tag</th>
+<th>Expected behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>guidelines_edge::cloze</code></td>
+<td>Select both cloze cards and expect one note in note-level operations.</td>
+</tr>
+<tr>
+<td><code>guidelines_edge::reversed</code></td>
+<td>Select both card directions and expect one note.</td>
+</tr>
+<tr>
+<td><code>guidelines_edge::missing</code></td>
+<td>Import succeeds. A check for media detects the deliberately missing sound. The note includes the Unicode tag <code>ääni::日本語</code>.</td>
+</tr>
+<tr>
+<td><code>guidelines_edge::renamed</code></td>
+<td>The copied note type has a field named <code>Term</code> in place of <code>Front</code>. A tool that expects a specific field handles its absence explicitly.</td>
+</tr>
+<tr>
+<td><code>guidelines_edge::large</code></td>
+<td>The tag matches 1,001 distinct notes. The worked add-on rejects a preview of the entire set and asks for a smaller selection.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section class="chapter" aria-labelledby="use-them-in-automated-checks"><h2 id="use-them-in-automated-checks">Use them in automated checks<a class="permalink" href="#use-them-in-automated-checks" aria-label="Link to Use them in automated checks">#</a></h2>
+<p>Import into a temporary collection, assert the counts and schema, then exercise the feature and confirm the same invariants afterward. Use the same input for a UI test where selection and focus matter. Keep the fixture version with the expected results so a future deck edit does not silently change the test.</p>
+<p><a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/blob/main/example/build_followups.py">Fixture builder</a> · <a href="failure-cases.html">Failure case studies</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

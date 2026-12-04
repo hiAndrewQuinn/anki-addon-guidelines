@@ -66,9 +66,12 @@ class TagDialog(QDialog):
 
     def preview(self):
         note_ids = tuple(dict.fromkeys(self.browser.selected_notes()))
-        if not 1 <= len(note_ids) <= MAX_NOTES:
+        config = aqt.mw.addonManager.getConfig(__name__) or {}
+        size = config.get("preview_limit")
+        limit = size if type(size) is int and 1 <= size <= MAX_NOTES else MAX_NOTES
+        if not 1 <= len(note_ids) <= limit:
             self.dispatch(InvalidSelection(
-                f"Select between 1 and {MAX_NOTES} notes in the Browser."
+                f"Select between 1 and {limit} notes in the Browser."
             ))
             return
         self.request += 1

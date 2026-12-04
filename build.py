@@ -20,6 +20,10 @@ def build(source_path: Path = HOME) -> str:
     opening, *chapters = re.split(r"^## ", source, flags=re.MULTILINE)
     title, opening = opening.removeprefix("# ").split("\n\n", 1)
     summary, introduction = opening.split("\n\n", 1)
+    agent_prompt = ""
+    if is_home:
+        prompt_block, introduction = introduction.split("\n\n", 1)
+        agent_prompt = prompt_block.removeprefix("```text\n").removesuffix("\n```")
     renderer = Markdown(extensions=["fenced_code", "sane_lists", "tables"])
     contents = []
     sections = []
@@ -54,6 +58,7 @@ def build(source_path: Path = HOME) -> str:
     title_first, title_last = title.rsplit(" ", 1)
     return template.substitute(
         title=escape(title),
+        agent_prompt=escape(agent_prompt),
         canonical=BASE_URL + output_path(source_path).relative_to(SITE).as_posix(),
         markdown_file=escape(source_path.name),
         title_first=escape(title_first),

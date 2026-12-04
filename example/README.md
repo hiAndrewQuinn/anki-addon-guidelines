@@ -44,3 +44,17 @@ python example/tests/desktop_smoke.py --native-extension example/guidelines_tag_
 ```
 
 The benchmark uses a temporary collection, checks planner parity on generated snapshots, and reports the median and range for planning alone and for collection-backed reads, planning, and writes.
+
+## Build and verify the follow-up examples
+
+The public reviewer example includes Finnish audio generated with eSpeak NG. To regenerate the clips, run the following from the repository root.
+
+```sh
+espeak-ng -v fi -w example/guidelines_pronunciation/audio/terve.wav terve
+espeak-ng -v fi -w example/guidelines_pronunciation/audio/kiitos.wav kiitos
+python example/build_followups.py
+PYTHONPATH=example python -m unittest discover -s example/tests -v
+python example/tests/followup_desktop.py
+```
+
+The packaged audio is already in the repository. Building the archives uses the staged audio directly. The desktop test uses a disposable Anki 24.06.3 Linux profile and separate processes for upgrade, rollback, and uninstall. It observes requests to the audio player and verifies that the attached fixture audio remains after uninstall. It leaves sound output and assistive-technology behavior for manual checks.
