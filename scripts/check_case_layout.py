@@ -7,9 +7,13 @@ import re
 from playwright.sync_api import expect, sync_playwright
 
 SITE = Path(__file__).resolve().parents[1] / "docs"
-CASES = {
+LEGACY_LINKS = {
     "case-review-heatmap.html": "preserve-browser-search-ownership",
     "failure-cases.html": "a-sound-plays-on-the-next-card",
+}
+FINDINGS = {
+    "case-advanced-browser.html": 3,
+    "case-review-heatmap.html": 5,
 }
 
 
@@ -37,9 +41,19 @@ def check_layout(page, filename, viewport_width):
             viewport_width >= 1152,
         ), f"{filename} source placement is incorrect at {viewport_width}px"
 
+    if filename in FINDINGS:
+        findings = page.locator(".case-finding")
+        expect(findings).to_have_count(FINDINGS[filename])
+        for finding in findings.all():
+            expect(finding.locator(".case-finding-kind")).to_be_visible()
+            expect(finding.locator(".case-finding-evidence")).to_have_text("Observed in source")
+            why = finding.locator("+ .case-significance")
+            expect(why).to_be_visible()
+            expect(why).to_have_text(re.compile(r"^Why it matters\. .+"))
+
     if filename == "case-review-heatmap.html":
         hypotheses = page.get_by_role("complementary", name="Hypothesis", exact=True)
-        expect(hypotheses).to_have_count(2)
+        expect(hypotheses).to_have_count(3)
         expect(rails.get_by_role("link", name="Daily aggregation", exact=True)).to_be_visible()
         expect(rails.get_by_role("link", name="Anki search context", exact=True)).to_be_visible()
         for hypothesis in hypotheses.all():
@@ -59,7 +73,7 @@ def check_layout(page, filename, viewport_width):
 
 
 def check_legacy_links(page):
-    for filename, anchor in CASES.items():
+    for filename, anchor in LEGACY_LINKS.items():
         page.goto(f"{(SITE / 'guides' / filename).as_uri()}?from=legacy#{anchor}")
         page.wait_for_url(re.compile(rf"/case-studies/{re.escape(filename)}\?from=legacy#{anchor}$"))
         expect(page.locator(":target")).to_have_attribute("id", anchor)
@@ -73,14 +87,15 @@ def main():
         page_errors = []
         page.on("pageerror", lambda error: page_errors.append(str(error)))
         for width in (320, 390, 900, 1152, 1440):
-            for filename in CASES:
+            for filename in sorted(FINDINGS.keys() | LEGACY_LINKS.keys()):
                 check_layout(page, filename, width)
         page.emulate_media(color_scheme="light")
-        check_layout(page, "case-review-heatmap.html", 1440)
+        for filename in FINDINGS:
+            check_layout(page, filename, 1440)
         check_legacy_links(page)
         assert not page_errors, page_errors
         browser.close()
-    print("Checked case-study layout, source link focus, and legacy redirects.")
+    print("Checked case-study finding labels, layout, source link focus, and legacy redirects.")
 
 
 if __name__ == "__main__":

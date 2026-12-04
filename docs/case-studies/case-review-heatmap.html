@@ -39,6 +39,7 @@
 <li><a href="#preserve-browser-search-ownership"><span>Preserve Browser search ownership</span></a></li>
 <li><a href="#check-the-archive-served-by-each-channel"><span>Check the archive served by each channel</span></a></li>
 <li><a href="#other-source-observations"><span>Other source observations</span></a></li>
+<li><a href="#check-keyboard-access-to-heatmap-controls"><span>Check keyboard access to heatmap controls</span></a></li>
           </ul>
         </nav>
       </aside>
@@ -113,7 +114,9 @@
 <section class="chapter" aria-labelledby="bind-the-report-to-the-open-collection"><h2 id="bind-the-report-to-the-open-collection">Bind the report to the open collection<a class="permalink" href="#bind-the-report-to-the-open-collection" aria-label="Link to Bind the report to the open collection">#</a></h2>
 <div class="case-content">
 <div class="case-reading">
-<p><strong>Observed in source.</strong> The Deck Browser and overview append HTML through Anki’s render hooks. The controller creates its renderer on the first render, and the reporter retains that collection and its database proxy. Anki 2.1.50 closes the old collection and creates a new one on the same main window when switching profiles. The renderer keeps the original reporter.</p>
+<p class="case-finding"><strong class="case-finding-kind risk">Lifecycle risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> If you switch profiles, the heatmap needs to show the reviews from the profile you just opened. If you leave Anki open overnight, Today needs to advance even when you haven’t changed a card.</p>
+<p>The Deck Browser and overview append HTML through Anki’s render hooks. The controller creates its renderer on the first render, and the reporter retains that collection and its database proxy. Anki 2.1.50 closes the old collection and creates a new one on the same main window when switching profiles. The renderer keeps the original reporter.</p>
 <p>Its cache compares the live collection’s modification timestamp and render arguments, plus the selected deck for deck-scoped renders. Collection identity and scheduler day are absent from this check. Equal timestamps can therefore let the same view reuse old HTML after a switch, and a cache miss retains the reporter from the previous collection. The report itself computes today and forecast from time and scheduler inputs.</p>
 
 <p>Group large histories before passing them to a webview, as the daily review-log aggregation does here. Scope the reporter and render cache to the open collection, discard both when that collection closes or reopens, and include scheduler day in the cache inputs when it affects output. Measure warm and cold renders separately.</p>
@@ -137,7 +140,9 @@
 <section class="chapter" aria-labelledby="preserve-browser-search-ownership"><h2 id="preserve-browser-search-ownership">Preserve Browser search ownership<a class="permalink" href="#preserve-browser-search-ownership" aria-label="Link to Preserve Browser search ownership">#</a></h2>
 <div class="case-content">
 <div class="case-reading">
-<p><strong>Observed in source.</strong> Clicking a review-history day in a deck overview sends a deck-scoped Browser search containing both <code>deck:current</code> and the add-on’s <code>rid</code> term. The finder only matches a string consisting entirely of that term, so it leaves the combined query to Anki. The Anki 2.1.50 parser treats the unrecognized key as a field name.</p>
+<p class="case-finding"><strong class="case-finding-kind defect">Compatibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Clicking a square should show the cards behind that day’s count. A search that loses the deck or date constraint can give you a Browser list that doesn’t explain what you clicked.</p>
+<p>Clicking a review-history day in a deck overview sends a deck-scoped Browser search containing both <code>deck:current</code> and the add-on’s <code>rid</code> term. The finder only matches a string consisting entirely of that term, so it leaves the combined query to Anki. The Anki 2.1.50 parser treats the unrecognized key as a field name.</p>
 <p>For a standalone <code>rid</code> query, the finder writes card IDs to the shared search context, including when a previous callback has supplied IDs. Anki 2.1.49 and 2.1.50 run their native search only while <code>context.ids</code> is <code>None</code>. Supplying IDs bypasses native search, including its mode and sort handling.</p>
 
 <p>Use a native search expression if it can represent the intended review-history semantics on the supported builds. When an add-on supplies IDs itself, preserve a previous provider’s result, including an empty list, and honor the active table mode and sort. Treat the heatmap’s own query term as an implementation detail unless its author documents it as an integration contract.</p>
@@ -163,7 +168,9 @@
 <section class="chapter" aria-labelledby="check-the-archive-served-by-each-channel"><h2 id="check-the-archive-served-by-each-channel">Check the archive served by each channel<a class="permalink" href="#check-the-archive-served-by-each-channel" aria-label="Link to Check the archive served by each channel">#</a></h2>
 <div class="case-content">
 <div class="case-reading">
-<p><strong>Observed in source.</strong> The legacy desktop downloader requests a package with the running Anki point version and reads compatibility metadata from the redirected URL. It passes those values to the installer, where they override matching archive manifest fields.</p>
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Two people can use the same AnkiWeb code and receive different versions. Knowing which file each person got makes a compatibility report much easier to reproduce.</p>
+<p>The legacy desktop downloader requests a package with the running Anki point version and reads compatibility metadata from the redirected URL. It passes those values to the installer, where they override matching archive manifest fields.</p>
 <p>The 2.1.49 and 2.1.50 selectors returned identical bytes. The 2.1.48 selector returned the same filename with manifest version v1.0.0-beta.1 and SHA-256 <code>b4834318dc9de020fae642782dd599d1145b24d1b1414d4e2559124a0b0d570e</code>. Its redirect gives branch 0 and <code>maxpt=-48</code>. In this Anki implementation, the negative maximum enforces a ceiling. The positive maximum on branch 1 is informational.</p>
 
 <p>Record the Anki version used to request the archive, the channel’s compatibility metadata, and the checksum of the resulting bytes. A separate desktop check would install through that channel, restart, open options, and render the heatmap on each Qt runtime the release claims to support.</p>
@@ -183,13 +190,28 @@
 <section class="chapter" aria-labelledby="other-source-observations"><h2 id="other-source-observations">Other source observations<a class="permalink" href="#other-source-observations" aria-label="Link to Other source observations">#</a></h2>
 <div class="case-content">
 <div class="case-reading">
-<p><strong>Observed in source.</strong> The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection.</p>
-<p>The dashboard’s arrow, Today, and Options controls use clickable <code>div</code> elements. A keyboard-only desktop check would verify access to those controls and the return of focus after the options dialog.</p>
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> You keep Anki’s original graph and get the extra heatmap alongside it. Once you dismiss the dialog, the add-on stops sending refreshes to that window.</p>
+<p>The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection.</p>
 </div>
 <aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
 <li><a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L124-L170">Legacy Stats wrapper</a></li>
-<li><a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88">Web controls</a></li>
 <li><a href="../guides/upstream-hooks.html">Hook and wrapper guidance</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="check-keyboard-access-to-heatmap-controls"><h2 id="check-keyboard-access-to-heatmap-controls">Check keyboard access to heatmap controls<a class="permalink" href="#check-keyboard-access-to-heatmap-controls" aria-label="Link to Check keyboard access to heatmap controls">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Accessibility risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> If you navigate with a keyboard, you may be able to read the heatmap but still be unable to move between dates or open its settings.</p>
+<p>The dashboard’s arrow, Today, and Options controls use clickable <code>div</code> elements. These controls need a keyboard-only check.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>Keyboard users may be unable to reach or activate these controls. Check Tab order, activation, and where focus returns after the options dialog.</p>
+</aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88">Web controls</a></li>
 <li><a href="../guides/accessibility.html">Accessibility guide</a></li>
 </ul></aside>
 </div>
