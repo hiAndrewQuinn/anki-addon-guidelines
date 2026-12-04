@@ -156,7 +156,7 @@ h1 span { display: block; }
 }
 
 .prompt-header h2 { margin: 0; font-size: 1.15rem; }
-.copy-prompt {
+.copy-prompt, .copy-install {
   border: 1px solid var(--line);
   border-radius: .3rem;
   background: var(--hero);
@@ -181,6 +181,17 @@ h1 span { display: block; }
 }
 
 .copy-status { display: block; min-height: 1.2rem; color: var(--muted); font-size: .79rem; }
+
+.skill-install {
+  border-top: 1px solid var(--line);
+  padding-top: .75rem;
+  font-size: .86rem;
+}
+
+.skill-install pre { margin-bottom: .6rem; padding: .5rem .65rem; }
+.skill-install details pre { margin-top: .4rem; }
+.skill-install summary { color: var(--accent); cursor: pointer; }
+.skill-install p { margin: .55rem 0 .4rem; }
 
 .guide-layout {
   display: grid;

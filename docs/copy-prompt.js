@@ -1,17 +1,26 @@
-const promptText = document.querySelector("#agent-prompt-text");
-const button = document.querySelector(".copy-prompt");
-const status = document.querySelector(".copy-status");
-
 if (navigator.clipboard?.writeText) {
-  button.hidden = false;
-  button.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(promptText.value);
-      status.textContent = "Prompt copied.";
-    } catch {
-      promptText.focus();
-      promptText.select();
-      status.textContent = "Prompt selected. Copy it using your keyboard or browser menu.";
-    }
-  });
+  for (const button of document.querySelectorAll("[data-copy]")) {
+    const source = document.getElementById(button.dataset.copy);
+    const status = document.getElementById(button.dataset.status);
+    button.hidden = false;
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(source.value ?? source.textContent);
+        status.textContent = button.dataset.copied;
+      } catch {
+        if (typeof source.select === "function") {
+          source.focus();
+          source.select();
+        } else {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        status.textContent = "Text selected. Copy it using your keyboard or browser menu.";
+      }
+    });
+  }
 }

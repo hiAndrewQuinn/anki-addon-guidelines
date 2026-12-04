@@ -2,10 +2,19 @@
 
 An independent guide to building safe, composable, responsive Anki desktop add-ons.
 
+- [Anki add-on audit skill](skills/anki-addon-audit)
 - [Read the guide](https://hiandrewquinn.github.io/anki-addon-guidelines/)
 - [Download the Compatibility Kit](https://hiandrewquinn.github.io/anki-addon-guidelines/guides/compatibility-kit.html)
 - [Technical guides and worked example](https://hiandrewquinn.github.io/anki-addon-guidelines/#technical-guides)
 - [Read the principles and guide index as Markdown](https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt)
+
+Install the audit skill for your agents with:
+
+```sh
+npx skills add hiAndrewQuinn/anki-addon-guidelines --skill anki-addon-audit --global
+```
+
+Open an add-on directory and invoke the skill. It checks the package root and asks for confirmation before starting the review.
 
 Edit [the principles](docs/llms.txt) and the [technical guide sources](docs/guides/) to change the site. The HTML is generated from those Markdown files. GitHub Pages serves the `docs/` directory on `main`.
 

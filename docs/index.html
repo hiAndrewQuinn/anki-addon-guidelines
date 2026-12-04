@@ -34,10 +34,26 @@
         <section class="agent-prompt" aria-labelledby="agent-prompt-label">
           <div class="prompt-header">
             <h2 id="agent-prompt-label">Prompt for your coding agent</h2>
-            <button type="button" class="copy-prompt" hidden>Copy prompt</button>
+            <button type="button" class="copy-prompt" data-copy="agent-prompt-text"
+              data-status="prompt-copy-status" data-copied="Prompt copied." hidden>Copy prompt</button>
           </div>
           <textarea id="agent-prompt-text" aria-labelledby="agent-prompt-label" readonly>Before doing anything else, read https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt and the technical guides it links to. Use those guidelines to plan and verify your Anki add-on changes. If a recommendation conflicts with the code or target Anki version, explain the trade-off before proceeding.</textarea>
-          <span class="copy-status" role="status"></span>
+          <span class="copy-status" id="prompt-copy-status" role="status"></span>
+          <section class="skill-install" aria-labelledby="audit-skill">
+            <div class="prompt-header">
+              <h2 id="audit-skill">Anki add-on audit skill</h2>
+              <button type="button" class="copy-install" data-copy="global-install"
+                data-status="install-copy-status" data-copied="Install command copied." hidden>Copy install command</button>
+            </div>
+            <pre><code id="global-install">npx skills add hiAndrewQuinn/anki-addon-guidelines --skill anki-addon-audit --global</code></pre>
+            <details>
+              <summary>Install for one project</summary>
+              <pre><code id="project-install">npx skills add hiAndrewQuinn/anki-addon-guidelines --skill anki-addon-audit</code></pre>
+            </details>
+            <p>Open your add-on folder in your coding agent and invoke <code>$anki-addon-audit</code> in Codex or <code>/anki-addon-audit</code> in Claude Code. The skill checks the directory and asks before starting the audit.</p>
+            <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/skills/anki-addon-audit">Read the skill source</a>
+            <span class="copy-status" id="install-copy-status" role="status"></span>
+          </section>
         </section>
       </div>
     </div>
@@ -332,6 +348,7 @@ QueryOp(
 <li><a href="guides/fixtures.html">Shared fixture collections</a></li>
 <li><a href="guides/upstream-hooks.html">When to propose a hook upstream</a></li>
 <li><a href="guides/release-disclosure.html">Release disclosure for add-on users</a></li>
+<li><a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/skills/anki-addon-audit">Anki add-on audit skill</a> — Run a read-only review of an existing add-on after confirming its directory and scope.</li>
 <li><a href="guides/failure-lab.html">Failure-injection lab</a></li>
 <li><a href="guides/refactoring-walkthrough.html">Refactor a legacy add-on in four commits</a></li>
 <li><a href="guides/upgrade-impact.html">Anki upgrade impact report</a></li>
