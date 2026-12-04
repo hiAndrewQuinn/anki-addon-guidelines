@@ -19,7 +19,7 @@ Measure startup with and without the add-on, the time from an action to visible 
 
 ## Cache collection-derived views
 
-Tie the cache and any objects that read from the collection to the current open collection. Discard them when that collection closes or reopens. A modification timestamp tells you about freshness within one collection. Include a separate collection identity or generation and any inputs that can change without a collection write, such as the scheduler day for a forecast. Test a warm cache across a profile switch and across a day rollover with unchanged data. [Review Heatmap case study](case-review-heatmap.md#bind-the-report-to-the-open-collection)
+Tie the cache and any objects that read from the collection to the current open collection. Discard them when that collection closes or reopens. A modification timestamp tells you about freshness within one collection. Include a separate collection identity or generation and any inputs that can change without a collection write, such as the scheduler day for a forecast. Test a warm cache across a profile switch and across a day rollover with unchanged data. [Review Heatmap case study](../case-studies/case-review-heatmap.md#bind-the-report-to-the-open-collection)
 
 ## Keep Python thin
 

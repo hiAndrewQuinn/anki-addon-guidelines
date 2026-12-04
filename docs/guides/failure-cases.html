@@ -2,79 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Recreate failures on synthetic data and keep the regression visible.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/failure-cases.html">
-  <link rel="stylesheet" href="../style.css">
-  <title>Add-on failure case studies · Anki Add-on Guidelines</title>
+  <title>Case study moved</title>
+  <link rel="canonical" href="../case-studies/failure-cases.html">
+  <script>location.replace("../case-studies/failure-cases.html" + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=../case-studies/failure-cases.html">
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to main content</a>
-  <header class="masthead">
-    <div class="frame bar">
-      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
-      <nav aria-label="Site">
-        <a href="../#technical-guides">Technical guides</a>
-        <a href="failure-cases.md">Plain Markdown</a>
-        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-    <div class="hero guide-hero">
-      <div class="frame">
-        <h1>Add-on failure case studies</h1>
-        <p class="summary">Recreate failures on synthetic data and keep the regression visible.</p>
-      </div>
-    </div>
-    <div class="frame guide-layout">
-      <aside class="sidebar">
-        <nav class="contents" id="contents" aria-labelledby="contents-heading">
-          <h2 id="contents-heading">On this page</h2>
-          <ul>
-            <li><a href="#two-filters-interfere"><span>Two filters interfere</span></a></li>
-<li><a href="#a-sound-plays-on-the-next-card"><span>A sound plays on the next card</span></a></li>
-<li><a href="#old-code-reads-new-settings"><span>Old code reads new settings</span></a></li>
-<li><a href="#a-pending-result-renders-into-a-deleted-browser"><span>A pending result renders into a deleted Browser</span></a></li>
-<li><a href="#use-shared-synthetic-fixtures"><span>Use shared synthetic fixtures</span></a></li>
-          </ul>
-        </nav>
-      </aside>
-
-      <article class="guide" aria-label="Add-on failure case studies">
-        <div class="introduction">
-
-        </div>
-        <section class="chapter" aria-labelledby="two-filters-interfere"><h2 id="two-filters-interfere">Two filters interfere<a class="permalink" href="#two-filters-interfere" aria-label="Link to Two filters interfere">#</a></h2>
-<p>A reviewer filter returns the original rendered card, so a badge appended by another add-on vanishes. Reproduce with two filters and run them in both orders. The fix is to return the incoming HTML for unhandled cards and append to the incoming value on handled cards. The Tag Normalizer and Conflict Fixture exercise these cases with real answer HTML.</p>
-<p><a href="worked-example.html">Tag Normalizer worked example</a></p>
-</section>
-<section class="chapter" aria-labelledby="a-sound-plays-on-the-next-card"><h2 id="a-sound-plays-on-the-next-card">A sound plays on the next card<a class="permalink" href="#a-sound-plays-on-the-next-card" aria-label="Link to A sound plays on the next card">#</a></h2>
-<p>A learner requests audio and advances before the worker completes. Reproduce by delivering the result after a new question, a replayed answer, or a profile close. Carry a render generation with the request and verify it again before using the result. The offline pronunciation example has a deterministic test for this event ordering.</p>
-<p><a href="pronunciation-example.html">Reviewer worked example</a></p>
-</section>
-<section class="chapter" aria-labelledby="old-code-reads-new-settings"><h2 id="old-code-reads-new-settings">Old code reads new settings<a class="permalink" href="#old-code-reads-new-settings" aria-label="Link to Old code reads new settings">#</a></h2>
-<p>Installing v2 over v1 preserves an override. The v2 schema moves the field. Reinstalling v1 now sees its default instead of the user's override. Reproduce by installing both directions through Anki's package manager. In the example, v2 writes a backward-readable value alongside its structured value. A migration needing destructive changes should offer a restore path.</p>
-<p><a href="upgrade-example.html">Upgrade worked example</a></p>
-</section>
-<section class="chapter" aria-labelledby="a-pending-result-renders-into-a-deleted-browser"><h2 id="a-pending-result-renders-into-a-deleted-browser">A pending result renders into a deleted Browser<a class="permalink" href="#a-pending-result-renders-into-a-deleted-browser" aria-label="Link to A pending result renders into a deleted Browser">#</a></h2>
-<p>The user closes the Browser while a child preview is preparing. Qt can destroy the child without following the explicit Close button path. Retire the workflow when its C++ widget has been deleted, before any render. The failure lab holds the worker, observes the destruction, then releases the original result.</p>
-<p><a href="failure-lab.html#keep-the-failure-that-found-a-bug">Failure-injection lab</a></p>
-</section>
-<section class="chapter" aria-labelledby="use-shared-synthetic-fixtures"><h2 id="use-shared-synthetic-fixtures">Use shared synthetic fixtures<a class="permalink" href="#use-shared-synthetic-fixtures" aria-label="Link to Use shared synthetic fixtures">#</a></h2>
-<p>Use the <a href="fixtures.html">edge-case collection</a> to compare expected results across versions and add-ons. Attach an expected outcome to every fixture so a passing import alone is never the acceptance test.</p>
-</section>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    <div class="frame bar">
-      <a href="../#technical-guides">All technical guides</a>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
+<body>
+  <p><a href="../case-studies/failure-cases.html">Read the case study at its new address.</a></p>
 </body>
 </html>

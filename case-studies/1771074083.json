@@ -2,7 +2,7 @@
   "schema_version": 1,
   "ankiweb_id": "1771074083",
   "title": "Review Heatmap",
-  "guide": "docs/guides/case-review-heatmap.md",
+  "guide": "docs/case-studies/case-review-heatmap.md",
   "studied_on": "2026-12-04",
   "listing_url": "https://ankiweb.net/shared/info/1771074083",
   "source_url": "https://github.com/glutanimate/review-heatmap",

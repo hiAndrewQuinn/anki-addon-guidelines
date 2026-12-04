@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path, PurePosixPath
 import posixpath
+import re
 import stat
 import subprocess
 import sys
@@ -15,10 +16,14 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from build import BASE_URL, HOME, SITE, build, output_path  # noqa: E402
+from build import BASE_URL, CASE_REDIRECTS, CASE_STUDIES, SITE, rendered_pages  # noqa: E402
 
 DOWNLOADS = "downloads/"
 BASE = urlsplit(BASE_URL)
+CASE_SECTION = CASE_STUDIES.relative_to(ROOT)
+CASE_NAME = re.compile(r"case-[a-z0-9]+(?:-[a-z0-9]+)*\.(?:md|html)")
+CASE_TITLE = re.compile(r"\bcase (?:stud(?:y|ies)|reviews?)\b", re.IGNORECASE)
+SYNTHETIC_CASES = {"failure-cases.md", "failure-cases.html"}
 
 
 class Page(HTMLParser):
@@ -38,18 +43,24 @@ class Page(HTMLParser):
                 self.references.append((attribute, attributes[attribute], self.getpos()[0]))
 
 
-def published_files(errors):
+def tracked_files():
     result = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
-    files = set()
+    tracked = {}
     for entry in result.decode().split("\0"):
-        if not entry:
-            continue
-        metadata, name = entry.split("\t", 1)
+        if entry:
+            metadata, name = entry.split("\t", 1)
+            tracked[name] = metadata.split()[0]
+    return tracked
+
+
+def published_files(tracked, errors):
+    files = set()
+    for name, mode in tracked.items():
         if name.startswith("skills/") and not name.startswith("skills/anki-addon-audit/"):
             errors.append(f"{name}: skill is outside the public skills allowlist")
         if not name.startswith("docs/"):
             continue
-        if metadata.split()[0] != "100644" or (ROOT / name).is_symlink():
+        if mode != "100644" or (ROOT / name).is_symlink():
             errors.append(f"{name}: Pages files must be regular, non-executable files")
         elif not (ROOT / name).is_file():
             errors.append(f"{name}: tracked Pages file is missing")
@@ -61,13 +72,81 @@ def published_files(errors):
     return files
 
 
+def check_case_studies(tracked, errors):
+    studies = set()
+    records = {}
+    redirects = {"docs/" + name for name in CASE_REDIRECTS}
+    for name, mode in tracked.items():
+        path = Path(name)
+        if path.parts[0] == "case-studies":
+            if (
+                len(path.parts) != 2 or not re.fullmatch(r"[0-9]+\.json", path.name)
+                or mode != "100644" or (ROOT / path).is_symlink() or not (ROOT / path).is_file()
+            ):
+                errors.append(f"{name}: use case-studies/<ankiweb-id>.json for case metadata")
+                continue
+            try:
+                record = json.loads((ROOT / path).read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                errors.append(f"{name}: invalid case metadata JSON")
+                continue
+            if (
+                not isinstance(record, dict)
+                or type(record.get("schema_version")) is not int
+                or record["schema_version"] != 1
+                or record.get("ankiweb_id") != path.stem
+            ):
+                errors.append(f"{name}: case metadata must declare schema version 1 and its filename ID")
+                continue
+            guide = record.get("guide")
+            directory, _, filename = guide.rpartition("/") if isinstance(guide, str) else ("", "", "")
+            if directory != CASE_SECTION.as_posix() or not filename.endswith(".md") or not CASE_NAME.fullmatch(filename):
+                errors.append(f"{name}: guide must point to docs/case-studies/case-<slug>.md")
+                continue
+            if guide in records:
+                errors.append(f"{name}: {guide} already has metadata in {records[guide]}")
+            records[guide] = name
+        elif path.is_relative_to(CASE_SECTION):
+            if path.parent != CASE_SECTION or not (CASE_NAME.fullmatch(path.name) or path.name in SYNTHETIC_CASES):
+                errors.append(f"{name}: the case-study section accepts case Markdown and generated HTML only")
+            elif path.suffix == ".md" and path.name not in SYNTHETIC_CASES:
+                studies.add(name)
+        elif name not in redirects:
+            if (
+                "case-studies" in path.parts
+                or path.name.casefold().startswith(("case-", "case_"))
+                or path.name in SYNTHETIC_CASES
+            ):
+                errors.append(f"{name}: put case-study pages in docs/case-studies/")
+            elif mode == "100644" and (ROOT / path).is_file() and not (ROOT / path).is_symlink():
+                check_misplaced_case_content(path, errors)
+    for study in sorted(studies - records.keys()):
+        errors.append(f"{study}: missing case-studies/<ankiweb-id>.json metadata")
+    for study in sorted(records.keys() - studies):
+        errors.append(f"{records[study]}: {study} does not name a tracked case-study source")
+
+
+def check_misplaced_case_content(path, errors):
+    if path.suffix.lower() == ".md":
+        with (ROOT / path).open(encoding="utf-8") as source:
+            title = next((line for line in source if line.startswith("# ")), "")
+        if CASE_TITLE.search(title):
+            errors.append(f"{path}: put case-study pages in docs/case-studies/")
+    elif path.suffix.lower() == ".json":
+        try:
+            record = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        except ValueError:
+            return  # The JSON pre-commit hook reports malformed JSON.
+        if isinstance(record, dict) and {"ankiweb_id", "guide", "source_commit"} <= record.keys():
+            errors.append(f"{path}: put case metadata in case-studies/<ankiweb-id>.json")
+
+
 def check_pages(files, errors):
     expected = set()
-    sources = [HOME, *sorted(SITE.glob("guides/*.md"))]
-    for source in sources:
-        name = output_path(source).relative_to(SITE).as_posix()
+    for path, html in rendered_pages():
+        name = path.relative_to(SITE).as_posix()
         expected.add(name)
-        if name not in files or (SITE / name).read_bytes() != build(source).encode("utf-8"):
+        if name not in files or path.read_bytes() != html.encode("utf-8"):
             errors.append(f"docs/{name}: missing or stale output. Run python build.py")
     pages = {name: Page(SITE / name) for name in sorted(files) if name.endswith(".html")}
     for name in pages.keys() - expected:
@@ -137,9 +216,12 @@ def check_downloads(files, errors):
 
 def main():
     errors = []
-    files = published_files(errors)
-    check_pages(files, errors)
-    check_downloads(files, errors)
+    tracked = tracked_files()
+    files = published_files(tracked, errors)
+    check_case_studies(tracked, errors)
+    if not errors:
+        check_pages(files, errors)
+        check_downloads(files, errors)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         return 1

@@ -26,4 +26,4 @@ Import these decks into disposable profiles. They contain generated content and 
 
 Import into a temporary collection, assert the counts and schema, then exercise the feature and confirm the same invariants afterward. Use the same input for a UI test where selection and focus matter. Keep the fixture version with the expected results so a future deck edit does not silently change the test.
 
-[Fixture builder](https://github.com/hiAndrewQuinn/anki-addon-guidelines/blob/main/example/build_followups.py) · [Failure case studies](failure-cases.md)
+[Fixture builder](https://github.com/hiAndrewQuinn/anki-addon-guidelines/blob/main/example/build_followups.py) · [Failure case studies](../case-studies/failure-cases.md)

@@ -10,7 +10,7 @@ Extend hook inputs in place only when that is the hook's contract. Filters shoul
 
 Use a namespaced action object name and check the target menu before registering it again. Keep shortcuts configurable and scoped to the window where they make sense. Scope web assets and bridge commands to the view they belong to. Keep registration idempotent and avoid mutating the hook list during dispatch.
 
-When a Browser search callback supplies result IDs, check the search context for an earlier result and preserve it, including an empty list. Use the context field defined by the Anki version you support. Prefer a native search expression when the feature can use one so Anki can combine deck and tag filters and handle Cards and Notes modes and sorting. If you supply IDs yourself, test those combinations and use the ID type and order expected by the active mode. [Review Heatmap case study](case-review-heatmap.md#preserve-browser-search-ownership)
+When a Browser search callback supplies result IDs, check the search context for an earlier result and preserve it, including an empty list. Use the context field defined by the Anki version you support. Prefer a native search expression when the feature can use one so Anki can combine deck and tag filters and handle Cards and Notes modes and sorting. If you supply IDs yourself, test those combinations and use the ID type and order expected by the active mode. [Review Heatmap case study](../case-studies/case-review-heatmap.md#preserve-browser-search-ownership)
 
 [Anki hooks and filters](https://docs.ankiweb.net/addons/hooks-and-filters) · [Anki hook reference](https://docs.ankiweb.net/addons/hooks-reference)
 

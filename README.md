@@ -6,6 +6,7 @@ An independent guide to building safe, composable, responsive Anki desktop add-o
 - [Read the guide](https://hiandrewquinn.github.io/anki-addon-guidelines/)
 - [Download the Compatibility Kit](https://hiandrewquinn.github.io/anki-addon-guidelines/guides/compatibility-kit.html)
 - [Technical guides and worked example](https://hiandrewquinn.github.io/anki-addon-guidelines/#technical-guides)
+- [Case studies](https://hiandrewquinn.github.io/anki-addon-guidelines/#case-studies)
 - [Read the principles and guide index as Markdown](https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt)
 
 Install the audit skill for your agents with:
@@ -16,7 +17,9 @@ npx skills add hiAndrewQuinn/anki-addon-guidelines --skill anki-addon-audit --gl
 
 Open an add-on directory and invoke the skill. It checks the package root and asks for confirmation before starting the review.
 
-Edit [the principles](docs/llms.txt) and the [technical guide sources](docs/guides/) to change the site. The HTML is generated from those Markdown files. GitHub Actions publishes the checked `docs/` directory from `main` to GitHub Pages.
+Edit [the principles](docs/llms.txt) and the [technical guides](docs/guides/) to change the general guidance. Keep case-study Markdown and generated HTML in [the case-study section](docs/case-studies/). For a public AnkiWeb add-on review, use `docs/case-studies/case-<slug>.md`, add its record to `case-studies/<ankiweb-id>.json`, and link it from the homepage’s case-study index. Keep working notes and acquired packages outside the repository. The HTML is generated from those Markdown files. GitHub Actions publishes the checked `docs/` directory from `main` to GitHub Pages.
+
+Group supporting links after the relevant passage in a Markdown block quote with a bold `Sources` label and a bulleted list. The site builder renders this as a source panel on case-study pages.
 
 ```sh
 python3 -m venv .venv
@@ -38,6 +41,6 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-The hooks check file hygiene, Python and JavaScript syntax, workflow configuration, reproducible HTML, internal links and anchors, and downloadable archives and their recorded hashes. The first run downloads the pinned hook dependencies. If a formatting hook changes a file, review and stage the change before committing.
+The hooks check file hygiene, Python and JavaScript syntax, workflow configuration, reproducible HTML, case-study placement and metadata, internal links and anchors, and downloadable archives and their recorded hashes. The first run downloads the pinned hook dependencies. If a formatting hook changes a file, review and stage the change before committing.
 
 The [Pages workflow](.github/workflows/site.yml) also runs the headless example suite against both pinned Anki versions and checks and tests the Rust planner with its lockfile. Successful checks on `main` publish the Pages artifact. To retry a failed deployment of the current commit, rerun the workflow from the Actions tab. The [example README](example/README.md) lists the separate desktop smoke checks.

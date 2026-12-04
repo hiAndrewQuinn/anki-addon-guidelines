@@ -381,7 +381,6 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Cards that outlive the add-on](guides/portable-cards.md), including retirement
 - [Deliberate add-on integrations](guides/integrations.md)
 - [Updating without interrupting study](guides/updates.md)
-- [Add-on failure case studies](guides/failure-cases.md)
 - [Offline pronunciation worked example](guides/pronunciation-example.md)
 - [Tag Normalizer upgrade worked example](guides/upgrade-example.md)
 - [Shared fixture collections](guides/fixtures.md)
@@ -394,7 +393,8 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
-- [Review Heatmap](guides/case-review-heatmap.md) — Collection lifetime, Browser search ownership, and AnkiWeb version selection.
+- [Review Heatmap](case-studies/case-review-heatmap.md) — Collection lifetime, Browser search ownership, and AnkiWeb version selection.
+- [Add-on failure case studies](case-studies/failure-cases.md) — Synthetic fixtures for testing add-on failures and fixes.
 
 ## Release checklist
 

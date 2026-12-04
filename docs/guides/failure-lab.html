@@ -102,7 +102,7 @@
 <section class="chapter" aria-labelledby="keep-the-failure-that-found-a-bug"><h2 id="keep-the-failure-that-found-a-bug">Keep the failure that found a bug<a class="permalink" href="#keep-the-failure-that-found-a-bug" aria-label="Link to Keep the failure that found a bug">#</a></h2>
 <p>The Browser-destruction case initially failed. Closing a parent Browser can destroy a child dialog without the explicit dialog-finish path that normally retires its state. The Python completion still held a reference to the wrapper, and the next render tried to touch a deleted Qt control. The fix checks the wrapper at dispatch and retires the workflow before rendering. Keep the case even when a test for clicking Close already passes.</p>
 <p>For your own add-on, pick a boundary you own, block it with a controllable gate, then assert something a user can observe after the failure. Run the normal install and feature tests alongside fault cases. It is possible to handle every failure gracefully and still ship a feature that never succeeds.</p>
-<p><a href="compatibility-kit.html">Compatibility Kit</a> · <a href="failure-cases.html">Failure case studies</a> · <a href="functional-design.html">Functional design</a></p>
+<p><a href="compatibility-kit.html">Compatibility Kit</a> · <a href="../case-studies/failure-cases.html">Failure case studies</a> · <a href="functional-design.html">Functional design</a></p>
 </section>
       </article>
     </div>

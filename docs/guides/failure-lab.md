@@ -51,4 +51,4 @@ The Browser-destruction case initially failed. Closing a parent Browser can dest
 
 For your own add-on, pick a boundary you own, block it with a controllable gate, then assert something a user can observe after the failure. Run the normal install and feature tests alongside fault cases. It is possible to handle every failure gracefully and still ship a feature that never succeeds.
 
-[Compatibility Kit](compatibility-kit.md) · [Failure case studies](failure-cases.md) · [Functional design](functional-design.md)
+[Compatibility Kit](compatibility-kit.md) · [Failure case studies](../case-studies/failure-cases.md) · [Functional design](functional-design.md)
