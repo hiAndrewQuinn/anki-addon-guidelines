@@ -1,0 +1,6 @@
+{
+  "package": "guidelines_legacy_audit",
+  "name": "Legacy Tag Audit (Anki Guidelines refactoring lab)",
+  "human_version": "1.0.0",
+  "min_point_version": 240603
+}
