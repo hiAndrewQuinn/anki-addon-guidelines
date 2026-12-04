@@ -12,6 +12,8 @@ Use a namespaced action object name and check the target menu before registering
 
 When a Browser search callback supplies result IDs, check the search context for an earlier result and preserve it, including an empty list. Use the context field defined by the Anki version you support. Prefer a native search expression when the feature can use one so Anki can combine deck and tag filters and handle Cards and Notes modes and sorting. If you supply IDs yourself, test those combinations and use the ID type and order expected by the active mode. [Review Heatmap case study](../case-studies/case-review-heatmap.md#preserve-browser-search-ownership)
 
+When a UI override rebuilds a menu, check which host hooks the original method calls. Preserve each relevant hook’s arguments and timing so another add-on can still contribute before the menu opens. If you expose a column registration API, give providers stable namespaced column keys and make collisions visible. Test the menu with a companion registered through the native hook. [Advanced Browser case study](../case-studies/case-advanced-browser.md#preserve-native-browser-menu-hooks)
+
 [Anki hooks and filters](https://docs.ankiweb.net/addons/hooks-and-filters) · [Anki hook reference](https://docs.ankiweb.net/addons/hooks-reference)
 
 ## Treat edits as proposals

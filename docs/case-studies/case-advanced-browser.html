@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow Browser columns from registration and row rendering through inline edits.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-advanced-browser.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Advanced Browser · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-advanced-browser.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Advanced Browser</h1>
+        <p class="summary">Follow Browser columns from registration and row rendering through inline edits.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#preserve-native-browser-menu-hooks"><span>Preserve native Browser menu hooks</span></a></li>
+<li><a href="#keep-the-built-in-row-path-cheap"><span>Keep the built-in row path cheap</span></a></li>
+<li><a href="#confirm-inline-edits-at-the-collection-boundary"><span>Confirm inline edits at the collection boundary</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Advanced Browser">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Advanced Browser adds sortable columns for note fields, review statistics, and internal values. It exposes hooks so other add-ons can contribute columns. This source-only study compared the AnkiWeb and GitHub archives with the pinned package tree and checked the relevant Anki 23.10 and 26.09.5 APIs in source.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/874215009">AnkiWeb listing</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/tree/61146839aa823d13df7e3f7d540beb8921702feb">Pinned Advanced Browser source</a></li>
+<li><a href="https://github.com/ankitects/anki/tree/51a10f096940dbd9d86b7a434612e3b8b9469cc7">Anki 23.10 source</a></li>
+<li><a href="https://github.com/ankitects/anki/tree/c2d0ab093763cc00321732deca7725adb645b832">Anki 26.09.5 source</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source checkout</td>
+<td><code>61146839aa823d13df7e3f7d540beb8921702feb</code></td>
+</tr>
+<tr>
+<td>GitHub release</td>
+<td>v4.4, published 2023-10-15, tag commit <code>aafa77d88ed1a9707924360f2231abab58a9eb5b</code></td>
+</tr>
+<tr>
+<td>AnkiWeb archive</td>
+<td><code>Advanced_Browser.ankiaddon</code>, package <code>874215009</code>, retrieved 2026-12-04 with the 23.10 and 26.09.5 selectors</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>c33612e85830fb9ba1822f20594986678299529ba044605ba0faa6e201bcf523</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Verified package contents. All 15 non-manifest files match the pinned tree byte for byte. The only manifest difference is <code>mod</code>, which the release script writes when packaging.</td>
+</tr>
+</tbody>
+</table>
+<p>The selectors for Anki 23.10 and 26.09.5 served identical bytes. Those bytes also match the GitHub v4.4 attachment. Compare ZIP files by hash and compare the extracted members with the tracked files under <code>advancedbrowser/</code>, dropping that prefix. Compare the manifests as JSON after accounting for the generated <code>mod</code> field. The pinned checkout includes the <code>int_time</code> spelling present in the archive’s <code>internal_fields.py</code>. The v4.4 tag predates that one code difference. The upstream packaging script and the add-on remained unexecuted.</p>
+<p>AnkiWeb reported branch 5, <code>minpt=231000</code>, <code>maxpt=231000</code>, and timestamp 2024-10-27T14:20:42Z. The archive has a separate <code>mod</code> value corresponding to 2023-10-15T13:26:24Z. The compatibility predicate in Anki 26.09.5 treats a negative maximum as a hard ceiling. The 2.1.66 selector served a different archive under the same filename with branch 4 and <code>maxpt=-66</code>. Download selection gives evidence about the package served. Feature compatibility remains a desktop question.</p>
+<p>The package defaults group fields by note type, hide internal columns, disable table interaction, and align column content at the start. The edit path below applies only with <strong>Table content</strong> set to <strong>Editable</strong>.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/874215009?v=2.1&amp;p=231000">AnkiWeb 23.10 request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/874215009?t=1730038842&amp;minpt=231000&amp;maxpt=231000&amp;bidx=5">Resolved branch 5 archive</a></li>
+<li><a href="https://ankiweb.net/shared/download/874215009?v=2.1&amp;p=260905">AnkiWeb 26.09.5 request</a></li>
+<li><a href="https://ankiweb.net/shared/download/874215009?v=2.1&amp;p=66">AnkiWeb 2.1.66 request</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/releases/tag/v4.4">GitHub v4.4 release</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/release.py#L10-L25">Release script</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/addons.py#L129-L136">Version compatibility predicate</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/addons.py#L1112-L1127">AnkiWeb download implementation</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/config.json#L1-L6">Packaged defaults</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-native-browser-menu-hooks"><h2 id="preserve-native-browser-menu-hooks">Preserve native Browser menu hooks<a class="permalink" href="#preserve-native-browser-menu-hooks" aria-label="Link to Preserve native Browser menu hooks">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p><strong>Observed in source.</strong> When a user opens the Browser column header menu, stock Anki invokes <code>browser_header_will_show_context_menu</code> with the Browser and assembled menu before displaying it. Advanced Browser replaces the table method, rebuilds the column menu, and invokes its own <code>advBrowserBuildContext</code> hook. The replacement path leaves out the stock notification. The visible built-in column entries can therefore be present while a companion that participates through the stock hook receives no call on this path.</p>
+<p>The add-on documents a separate extension contract for custom columns. Its registration uses the column type as the dictionary key, and a later registration with the same key replaces the earlier definition. For custom columns, use stable provider-qualified keys and check collisions. When a replacement changes menu structure, preserve the native hook’s arguments and phase. Where the supported host exposes additive column or menu hooks that meet the feature’s needs, use those as the integration point.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>A companion’s menu action may disappear when both add-ons are active. In a disposable profile, compare the stock header menu with a companion that appends one namespaced, inert action. Enable Advanced Browser and check that the action and representative built-in and custom columns each appear once.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/README.md#L56-L57">Documented custom column integration</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/core.py#L36-L60">Column registration and identity</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/core.py#L179-L220">Replacement menu assembly</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/core.py#L251-L270">Method replacement</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/aqt/browser/table/table.py#L453-L467">Anki 23.10 stock header menu</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/browser/table/table.py#L462-L478">Anki 26.09.5 stock header menu</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/tools/genhooks_gui.py#L529-L556">Anki 23.10 additive column and row hooks</a></li>
+<li><a href="../guides/composability.html#preserve-other-contributions">Composability guide</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-the-built-in-row-path-cheap"><h2 id="keep-the-built-in-row-path-cheap">Keep the built-in row path cheap<a class="permalink" href="#keep-the-built-in-row-path-cheap" aria-label="Link to Keep the built-in row path cheap">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p><strong>Observed in source.</strong> Anki calls the row hook as it fetches a missing or stale display row. Advanced Browser gets both the card and the note before checking the active column keys. Those reads happen even with only built-in columns visible. In Anki 23.10 Cards mode, the note lookup goes through another card lookup. In Notes mode, it loads the note’s cards before choosing the first, then reads the note again. The First Review and Last Review columns add separate review-log queries when enabled.</p>
+<p>Check whether any active owned column needs row data before loading it. If several columns need the same data, share a mode-correct snapshot during that row fetch. Measure the built-ins-only path as well as an enabled-column workload. A per-row check can catch added reads that warm scrolling hides.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>The extra lookups may slow cold or invalidated rows on a large collection. Compare cold and warm scrolling in Cards and Notes modes on the same synthetic collection with built-in columns only, then with both review-history columns enabled. Record fetch and query counts and row latency. A fix should preserve display values and incur zero add-on lookups when it owns no active column.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/core.py#L126-L158">Advanced Browser row callback</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/advanced_fields.py#L33-L60">First and last review column definitions</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/aqt/browser/table/model.py#L63-L123">Anki 23.10 row fetch and hook</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/aqt/browser/table/model.py#L327-L346">Anki 23.10 display role</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/aqt/browser/table/state.py#L147-L151">Anki 23.10 Cards-mode lookups</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/qt/aqt/browser/table/state.py#L194-L200">Anki 23.10 Notes-mode lookups</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/pylib/anki/notes.py#L126-L130">Note card loading</a></li>
+<li><a href="../guides/performance.html#measure-the-feature-the-user-feels">Performance guide</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="confirm-inline-edits-at-the-collection-boundary"><h2 id="confirm-inline-edits-at-the-collection-boundary">Confirm inline edits at the collection boundary<a class="permalink" href="#confirm-inline-edits-at-the-collection-boundary" aria-label="Link to Confirm inline edits at the collection boundary">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p><strong>Observed in source.</strong> In opt-in Editable mode, the named-field callback loads the editor, updates the Python note object, and returns success without calling a collection update. The table then emits <code>dataChanged</code>. Anki’s note item assignment changes the object’s field list. The persistent write occurs through a separate collection update. The Tags cell follows a different path and calls <code>Note.flush()</code>, which updates the note with <code>skip_undo_entry=True</code> in both Anki versions examined.</p>
+<p>An inline edit should report success and refresh the table and any open editor after the supported write succeeds. Verify the result by rereading the note from the collection and checking the expected Undo behavior. The table’s acceptance signal serves as UI feedback.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>The named-field edit may be lost after a fresh read, and the Tags edit may lack its own Undo entry. In a disposable collection, change a named-field cell and a Tags cell in separate trials. Reopen the Browser and reread the target note by ID in each trial. Verify that accepted edits persist and Undo restores the original value.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/core.py#L160-L175">Table edit dispatch</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/note_fields.py#L86-L97">Named-field setter</a></li>
+<li><a href="https://github.com/AnKing-VIP/advanced-browser/blob/61146839aa823d13df7e3f7d540beb8921702feb/advancedbrowser/advancedbrowser/basic_fields.py#L83-L95">Tags setter</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/pylib/anki/notes.py#L158-L162">Anki 23.10 note assignment</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/pylib/anki/collection.py#L495-L508">Anki 23.10 note update</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/51a10f096940dbd9d86b7a434612e3b8b9469cc7/pylib/anki/notes.py#L81-L88">Anki 23.10 flush and Undo</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/pylib/anki/notes.py#L82-L89">Anki 26.09.5 flush and Undo</a></li>
+<li><a href="../guides/recovery.html#verify-inline-edits">Recovery guide</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

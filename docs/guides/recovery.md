@@ -29,6 +29,10 @@ A custom undo entry can combine supported collection operations into one menu ac
 
 [Anki undo guidance](https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4) · [Anki collection APIs](https://docs.ankiweb.net/addons/the-anki-module)
 
+## Verify inline edits
+
+Use a supported collection update for the note or card the user edited. Refresh the table and any open editor after the update succeeds. Verify persistence by fetching a fresh object by ID after the operation and reopening the view. Exercise Undo separately for each editable column that has its own update path. [Advanced Browser case study](../case-studies/case-advanced-browser.md#confirm-inline-edits-at-the-collection-boundary)
+
 ## Rehearse interrupted work
 
 Run an operation while closing the dialog, closing the profile, or initiating a collection reload. Separate a pending computation from an approved write already committed. Show a stale preview as stale and let the user prepare a fresh one. Check what happens when an operation is requested twice.

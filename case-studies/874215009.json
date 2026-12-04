@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "874215009",
+  "title": "Advanced Browser",
+  "guide": "docs/case-studies/case-advanced-browser.md",
+  "studied_on": "2026-12-04",
+  "listing_url": "https://ankiweb.net/shared/info/874215009",
+  "source_url": "https://github.com/AnKing-VIP/advanced-browser",
+  "source_commit": "61146839aa823d13df7e3f7d540beb8921702feb",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/874215009?v=2.1&p=231000",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/874215009?t=1730038842&minpt=231000&maxpt=231000&bidx=5",
+    "asset": "Advanced_Browser.ankiaddon",
+    "version": "v4.4",
+    "timestamp": "2024-10-27T14:20:42Z",
+    "retrieved_on": "2026-12-04",
+    "sha256": "c33612e85830fb9ba1822f20594986678299529ba044605ba0faa6e201bcf523"
+  },
+  "runtime": null,
+  "initial_base": "b88461f87e38366cf90c364bc8073d296d7a60b2",
+  "submission_base": "b88461f87e38366cf90c364bc8073d296d7a60b2",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/performance.md",
+    "docs/guides/recovery.md"
+  ]
+}
