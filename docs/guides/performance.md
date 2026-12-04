@@ -8,6 +8,8 @@ Make the fast path predictable. Keep imports, hook callbacks, and card flips che
 
 Measure startup with and without the add-on, the time from an action to visible feedback, and review latency while the add-on has work pending. For bulk jobs, record the collection read, computation, collection write, and UI update separately. Use the same synthetic collection, Anki version, platform, and workload for both runs. Report a median and a tail measurement or range, and say whether startup and first-use costs are included.
 
+For custom table columns, check whether any active column needs your data before fetching it. Share common inputs among the columns of one row. Benchmark with only built-in columns visible, then with custom columns enabled. Record lookups per row, first fetch latency, and warm scrolling separately. [Advanced Browser case study](../case-studies/case-advanced-browser.md#keep-the-built-in-row-path-cheap)
+
 | Symptom | First measurement |
 | --- | --- |
 | Reviewer pauses during a job | Event-loop delay or card-flip latency while the job runs. |

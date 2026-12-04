@@ -386,7 +386,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Shared fixture collections](guides/fixtures.md)
 - [When to propose a hook upstream](guides/upstream-hooks.md)
 - [Release disclosure for add-on users](guides/release-disclosure.md)
-- [Anki add-on audit skill](https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/skills/anki-addon-audit) — Run a read-only review of an existing add-on after confirming its directory and scope.
+- [Anki add-on audit skill](https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/skills/anki-addon-audit) — Run a read-only review of an existing add-on from a supplied directory or the current checkout.
 - [Failure-injection lab](guides/failure-lab.md)
 - [Refactor a legacy add-on in four commits](guides/refactoring-walkthrough.md)
 - [Anki upgrade impact report](guides/upgrade-impact.md)
@@ -394,6 +394,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 ## Case studies
 
 - [Review Heatmap](case-studies/case-review-heatmap.md) — Collection lifetime, Browser search ownership, and AnkiWeb version selection.
+- [Advanced Browser](case-studies/case-advanced-browser.md) — Browser menu hooks, row rendering, and inline edit persistence.
 - [Add-on failure case studies](case-studies/failure-cases.md) — Synthetic fixtures for testing add-on failures and fixes.
 
 ## Release checklist

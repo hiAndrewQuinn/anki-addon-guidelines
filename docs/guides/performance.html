@@ -48,6 +48,7 @@
         </div>
         <section class="chapter" aria-labelledby="measure-the-feature-the-user-feels"><h2 id="measure-the-feature-the-user-feels">Measure the feature the user feels<a class="permalink" href="#measure-the-feature-the-user-feels" aria-label="Link to Measure the feature the user feels">#</a></h2>
 <p>Measure startup with and without the add-on, the time from an action to visible feedback, and review latency while the add-on has work pending. For bulk jobs, record the collection read, computation, collection write, and UI update separately. Use the same synthetic collection, Anki version, platform, and workload for both runs. Report a median and a tail measurement or range, and say whether startup and first-use costs are included.</p>
+<p>For custom table columns, check whether any active column needs your data before fetching it. Share common inputs among the columns of one row. Benchmark with only built-in columns visible, then with custom columns enabled. Record lookups per row, first fetch latency, and warm scrolling separately. <a href="../case-studies/case-advanced-browser.html#keep-the-built-in-row-path-cheap">Advanced Browser case study</a></p>
 <table>
 <thead>
 <tr>

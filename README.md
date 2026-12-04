@@ -15,7 +15,7 @@ Install the audit skill for your agents with:
 npx skills add hiAndrewQuinn/anki-addon-guidelines --skill anki-addon-audit --global
 ```
 
-Open an add-on directory and invoke the skill. It checks the package root and asks for confirmation before starting the review.
+Open an add-on directory and invoke the skill. The skill starts a read-only review of the detected package.
 
 Edit [the principles](docs/llms.txt) and the [technical guides](docs/guides/) to change the general guidance. Keep case-study Markdown and generated HTML in [the case-study section](docs/case-studies/). For a public AnkiWeb add-on review, use `docs/case-studies/case-<slug>.md`, add its record to `case-studies/<ankiweb-id>.json`, and link it from the homepage’s case-study index. Keep working notes and acquired packages outside the repository. The HTML is generated from those Markdown files. GitHub Actions publishes the checked `docs/` directory from `main` to GitHub Pages.
 

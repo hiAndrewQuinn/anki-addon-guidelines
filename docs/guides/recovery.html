@@ -36,6 +36,7 @@
           <ul>
             <li><a href="#map-each-kind-of-data"><span>Map each kind of data</span></a></li>
 <li><a href="#migrate-in-explicit-steps"><span>Migrate in explicit steps</span></a></li>
+<li><a href="#verify-inline-edits"><span>Verify inline edits</span></a></li>
 <li><a href="#rehearse-interrupted-work"><span>Rehearse interrupted work</span></a></li>
           </ul>
         </nav>
@@ -88,6 +89,9 @@
 </ol>
 <p>A custom undo entry can combine supported collection operations into one menu action. It does not roll back external API calls, files, or earlier commits after a later step fails. A migration with those effects needs its own recovery policy. For example, if a job migrates and commits records in batches, keep a list of completed IDs and recheck each record on restart. After an interruption between a commit and bookkeeping, a record already at the target state can be recorded as complete without repeating the write. Keep an export of the original data for a full rollback.</p>
 <p><a href="https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4">Anki undo guidance</a> · <a href="https://docs.ankiweb.net/addons/the-anki-module">Anki collection APIs</a></p>
+</section>
+<section class="chapter" aria-labelledby="verify-inline-edits"><h2 id="verify-inline-edits">Verify inline edits<a class="permalink" href="#verify-inline-edits" aria-label="Link to Verify inline edits">#</a></h2>
+<p>Use a supported collection update for the note or card the user edited. Refresh the table and any open editor after the update succeeds. Verify persistence by fetching a fresh object by ID after the operation and reopening the view. Exercise Undo separately for each editable column that has its own update path. <a href="../case-studies/case-advanced-browser.html#confirm-inline-edits-at-the-collection-boundary">Advanced Browser case study</a></p>
 </section>
 <section class="chapter" aria-labelledby="rehearse-interrupted-work"><h2 id="rehearse-interrupted-work">Rehearse interrupted work<a class="permalink" href="#rehearse-interrupted-work" aria-label="Link to Rehearse interrupted work">#</a></h2>
 <p>Run an operation while closing the dialog, closing the profile, or initiating a collection reload. Separate a pending computation from an approved write already committed. Show a stale preview as stale and let the user prepare a fresh one. Check what happens when an operation is requested twice.</p>
