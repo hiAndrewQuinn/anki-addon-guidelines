@@ -3,6 +3,7 @@
 An independent guide to building safe, composable, responsive Anki desktop add-ons.
 
 - [Read the guide](https://hiandrewquinn.github.io/anki-addon-guidelines/)
+- [Download the Compatibility Kit](https://hiandrewquinn.github.io/anki-addon-guidelines/guides/compatibility-kit.html)
 - [Technical guides and worked example](https://hiandrewquinn.github.io/anki-addon-guidelines/#technical-guides)
 - [Read the principles and guide index as Markdown](https://hiandrewquinn.github.io/anki-addon-guidelines/llms.txt)
 

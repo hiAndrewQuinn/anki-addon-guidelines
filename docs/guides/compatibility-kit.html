@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Run the exact release archive in disposable Anki desktop profiles and keep the result with your release.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/compatibility-kit.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Anki Compatibility Kit · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="compatibility-kit.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Anki Compatibility Kit</h1>
+        <p class="summary">Run the exact release archive in disposable Anki desktop profiles and keep the result with your release.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#run-the-bundled-exercise"><span>Run the bundled exercise</span></a></li>
+<li><a href="#make-a-matrix-for-your-release"><span>Make a matrix for your release</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Anki Compatibility Kit">
+        <div class="introduction">
+<p>The downloadable kit includes a standard-library Python launcher, a feature probe, the example upgrade archives, and synthetic fixture decks. It installs through Anki's own add-on manager, restarts into the installed code, and reports what each run verifies.</p>
+        </div>
+        <section class="chapter" aria-labelledby="run-the-bundled-exercise"><h2 id="run-the-bundled-exercise">Run the bundled exercise<a class="permalink" href="#run-the-bundled-exercise" aria-label="Link to Run the bundled exercise">#</a></h2>
+<p><a href="../downloads/anki-compatibility-kit.zip">Download the Compatibility Kit</a> · <a href="../downloads/compatibility-example-report.json">See the example evidence report</a></p>
+<p>Use a Linux machine with Python 3.9 or later and Anki Desktop already installed. Unpack the download and run from its directory:</p>
+<pre><code class="language-sh">python3 run.py \
+  --anki 24.06.3=anki \
+  --artifact fixtures/tag_normalizer_v2.ankiaddon \
+  --previous fixtures/tag_normalizer_v1.ankiaddon \
+  --fixture fixtures/guidelines_demo.apkg \
+  --check example_probe.py \
+  --config example-config.json \
+  --expect-config example-expected-config.json &gt; report.json
+</code></pre>
+<p>The example verifies a fresh installation and an upgrade. It exercises the Browser action, previews and applies three tag changes, undoes them, and checks configuration and user-file retention. Use a disposable machine or runner for unfamiliar archives. The profiles are temporary, while the add-on and feature probe still run with the process's OS permissions.</p>
+</section>
+<section class="chapter" aria-labelledby="make-a-matrix-for-your-release"><h2 id="make-a-matrix-for-your-release">Make a matrix for your release<a class="permalink" href="#make-a-matrix-for-your-release" aria-label="Link to Make a matrix for your release">#</a></h2>
+<p>Repeat <code>--anki VERSION=/path/to/anki</code> for the installed desktop runtimes you want to test, including the oldest and newest versions you claim. The tool records the version reported inside Anki and fails a mislabeled row. For Anki installations with a separate launcher, point at the already installed runtime executable.</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--artifact</code></td>
+<td>Installs and starts the exact candidate archive.</td>
+</tr>
+<tr>
+<td><code>--previous</code></td>
+<td>Installs the preceding release separately, places a synthetic user file, upgrades, and checks what survives.</td>
+</tr>
+<tr>
+<td><code>--config</code> and <code>--expect-config</code></td>
+<td>Seed overrides with v1 and verify the specified values after the upgrade, including migrated fields.</td>
+</tr>
+<tr>
+<td><code>--fixture</code> and <code>--check</code></td>
+<td>Import disposable data and assert the behavior that matters to your users.</td>
+</tr>
+<tr>
+<td><code>--logs</code></td>
+<td>Retain Anki console logs for runs where you need more detail. Review them before sharing.</td>
+</tr>
+</tbody>
+</table>
+<p>The JSON records hashes for the input artifacts and the fixture and feature probe when supplied. Each stage reports the runtime Anki, Python, and Qt versions, OS and architecture, and its passing or failing assertions. In CI, keep the report with the package and use the exit code to fail the job when a matrix row fails. A green run without a feature probe supports installation and startup claims. Sound output, screen readers, other platforms, and feature behavior each need checks of their own.</p>
+<p>The example report contains a real Linux x86-64 desktop run on Anki 24.06.3. Add evidence for any other platform or Anki version you intend to list in a release.</p>
+<p><a href="fixtures.html">Shared fixtures</a> · <a href="release-disclosure.html">Release disclosure</a> · <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/example/compatibility_kit">Kit source</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

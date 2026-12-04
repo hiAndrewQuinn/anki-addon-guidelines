@@ -370,6 +370,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Sync, migrations, and recovery](guides/recovery.md) — Preserve user data through upgrades and interruption.
 - [Troubleshooting and API selection](guides/troubleshooting.md) — Choose an extension point and reproduce a failure.
 - [Worked example](guides/worked-example.md) — Install a tag normalizer, try a conflict, and compare the Python and Rust planners.
+- [Compatibility Kit](guides/compatibility-kit.md) — Test release archives and report exactly what passed.
 
 ## More guides and examples
 
@@ -384,6 +385,8 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Offline pronunciation worked example](guides/pronunciation-example.md)
 - [Tag Normalizer upgrade worked example](guides/upgrade-example.md)
 - [Shared fixture collections](guides/fixtures.md)
+- [When to propose a hook upstream](guides/upstream-hooks.md)
+- [Release disclosure for add-on users](guides/release-disclosure.md)
 
 ## Release checklist
 
