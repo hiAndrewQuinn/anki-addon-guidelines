@@ -27,14 +27,45 @@ def render_markdown(renderer: Markdown, text: str, is_case_study: bool) -> str:
         r'href="\1.html',
         html,
     )
-    if is_case_study:
-        html = re.sub(
-            r"<blockquote>\s*<p><strong>Sources</strong></p>\s*(<ul>.*?</ul>)\s*</blockquote>",
-            r'<aside class="case-sources" aria-label="Source references"><p>Sources</p>\1</aside>',
-            html,
-            flags=re.DOTALL,
+    return render_case_content(html) if is_case_study else html
+
+
+def render_case_content(html: str) -> str:
+    sources = []
+
+    label_pattern = re.compile(r"<p><strong>(Sources|Hypothesis)</strong></p>")
+
+    def render_note(match: re.Match[str]) -> str:
+        content = match.group(1).strip()
+        if not label_pattern.match(content):
+            return match.group(0)
+        # Python Markdown can join adjacent labeled block quotes into one element.
+        parts = label_pattern.split(content)
+        notes = []
+        for label, body in zip(parts[1::2], parts[2::2], strict=True):
+            if label == "Hypothesis":
+                notes.append(
+                    '<aside class="case-hypothesis" aria-label="Hypothesis">'
+                    '<p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>'
+                    f"{body}</aside>"
+                )
+            elif source_list := re.fullmatch(r"\s*<ul>(.*?)</ul>\s*", body, flags=re.DOTALL):
+                sources.append(source_list.group(1))
+            else:
+                notes.append(f"<blockquote><p><strong>{label}</strong></p>{body}</blockquote>")
+        return "\n".join(notes)
+
+    reading = re.sub(r"<blockquote>(.*?)</blockquote>", render_note, html, flags=re.DOTALL).strip()
+    if not reading and not sources:
+        return ""
+    rail = ""
+    if sources:
+        rail = (
+            '<aside class="case-sources" aria-label="Sources">'
+            '<p class="case-sources-label" aria-hidden="true">Sources</p>'
+            f'<ul>{"".join(sources)}</ul></aside>'
         )
-    return html
+    return f'<div class="case-content">\n<div class="case-reading">\n{reading}\n</div>\n{rail}\n</div>'
 
 
 def build(source_path: Path = HOME) -> str:
@@ -84,6 +115,7 @@ def build(source_path: Path = HOME) -> str:
         agent_prompt=escape(agent_prompt),
         canonical=BASE_URL + output_path(source_path).relative_to(SITE).as_posix(),
         markdown_file=escape(source_path.name),
+        body_class=' class="case-page"' if is_case_study else "",
         article_class="guide case-study" if is_case_study else "guide",
         section_id="case-studies" if is_case_study else "technical-guides",
         section_title="Case studies" if is_case_study else "Technical guides",

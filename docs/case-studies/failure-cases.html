@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../style.css">
   <title>Add-on failure case studies · Anki Add-on Guidelines</title>
 </head>
-<body id="top">
+<body id="top" class="case-page">
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     <div class="frame bar">
@@ -48,23 +48,54 @@
 
         </div>
         <section class="chapter" aria-labelledby="two-filters-interfere"><h2 id="two-filters-interfere">Two filters interfere<a class="permalink" href="#two-filters-interfere" aria-label="Link to Two filters interfere">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
 <p>A reviewer filter returns the original rendered card, so a badge appended by another add-on vanishes. Reproduce with two filters and run them in both orders. The fix is to return the incoming HTML for unhandled cards and append to the incoming value on handled cards. The Tag Normalizer and Conflict Fixture exercise these cases with real answer HTML.</p>
-<p><a href="../guides/worked-example.html">Tag Normalizer worked example</a></p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="../guides/worked-example.html">Tag Normalizer worked example</a></li>
+</ul></aside>
+</div>
 </section>
 <section class="chapter" aria-labelledby="a-sound-plays-on-the-next-card"><h2 id="a-sound-plays-on-the-next-card">A sound plays on the next card<a class="permalink" href="#a-sound-plays-on-the-next-card" aria-label="Link to A sound plays on the next card">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
 <p>A learner requests audio and advances before the worker completes. Reproduce by delivering the result after a new question, a replayed answer, or a profile close. Carry a render generation with the request and verify it again before using the result. The offline pronunciation example has a deterministic test for this event ordering.</p>
-<p><a href="../guides/pronunciation-example.html">Reviewer worked example</a></p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="../guides/pronunciation-example.html">Reviewer worked example</a></li>
+</ul></aside>
+</div>
 </section>
 <section class="chapter" aria-labelledby="old-code-reads-new-settings"><h2 id="old-code-reads-new-settings">Old code reads new settings<a class="permalink" href="#old-code-reads-new-settings" aria-label="Link to Old code reads new settings">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
 <p>Installing v2 over v1 preserves an override. The v2 schema moves the field. Reinstalling v1 now sees its default instead of the user's override. Reproduce by installing both directions through Anki's package manager. In the example, v2 writes a backward-readable value alongside its structured value. A migration needing destructive changes should offer a restore path.</p>
-<p><a href="../guides/upgrade-example.html">Upgrade worked example</a></p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="../guides/upgrade-example.html">Upgrade worked example</a></li>
+</ul></aside>
+</div>
 </section>
 <section class="chapter" aria-labelledby="a-pending-result-renders-into-a-deleted-browser"><h2 id="a-pending-result-renders-into-a-deleted-browser">A pending result renders into a deleted Browser<a class="permalink" href="#a-pending-result-renders-into-a-deleted-browser" aria-label="Link to A pending result renders into a deleted Browser">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
 <p>The user closes the Browser while a child preview is preparing. Qt can destroy the child without following the explicit Close button path. Retire the workflow when its C++ widget has been deleted, before any render. The failure lab holds the worker, observes the destruction, then releases the original result.</p>
-<p><a href="../guides/failure-lab.html#keep-the-failure-that-found-a-bug">Failure-injection lab</a></p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="../guides/failure-lab.html#keep-the-failure-that-found-a-bug">Failure-injection lab</a></li>
+</ul></aside>
+</div>
 </section>
 <section class="chapter" aria-labelledby="use-shared-synthetic-fixtures"><h2 id="use-shared-synthetic-fixtures">Use shared synthetic fixtures<a class="permalink" href="#use-shared-synthetic-fixtures" aria-label="Link to Use shared synthetic fixtures">#</a></h2>
-<p>Use the <a href="../guides/fixtures.html">edge-case collection</a> to compare expected results across versions and add-ons. Attach an expected outcome to every fixture so a passing import alone is never the acceptance test.</p>
+<div class="case-content">
+<div class="case-reading">
+<p>Use the edge-case collection to compare expected results across versions and add-ons. Attach an expected outcome to every fixture so a passing import alone is never the acceptance test.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="../guides/fixtures.html">Edge-case collection</a></li>
+</ul></aside>
+</div>
 </section>
       </article>
     </div>

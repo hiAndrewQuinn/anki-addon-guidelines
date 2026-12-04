@@ -67,7 +67,11 @@ Group large histories before passing them to a webview, as the daily review-log 
 > - [Daily aggregation](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/activity.py#L459-L507)
 > - [Performance guide](../guides/performance.md#cache-collection-derived-views)
 
-**Hypothesis.** Switching profiles without restarting may show stale or incomplete activity, or interrupt rendering. Warm the heatmap in a disposable profile, switch to a second synthetic profile with a distinct history and deck scope, and check that each visit shows only the open profile’s activity. On a synthetic collection with stable data, repeat a render on either side of scheduler rollover and check that Today and the forecast advance.
+> **Hypothesis**
+>
+> Switching profiles without restarting may show stale or incomplete activity, or interrupt rendering.
+>
+> Warm the heatmap in a disposable profile, switch to a second synthetic profile with a distinct history and deck scope, and check that each visit shows only the open profile’s activity. On a synthetic collection with stable data, repeat a render on either side of scheduler rollover and check that Today and the forecast advance.
 
 ## Preserve Browser search ownership
 
@@ -93,7 +97,11 @@ Use a native search expression if it can represent the intended review-history s
 > - [Composability guide](../guides/composability.md#preserve-other-contributions)
 > - [Anki search context](https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/browser/table/__init__.py#L19-L30)
 
-**Hypothesis.** A populated history square may open a Browser result that differs from its deck and day. Give two synthetic decks reviews on the same day. Compare global and deck overview clicks in Cards and Notes modes with both sort directions. Repeat with a controlled companion returning an empty list, then a nonempty list, and verify that the first provider’s results survive.
+> **Hypothesis**
+>
+> A populated history square may open a Browser result that differs from its deck and day.
+>
+> Give two synthetic decks reviews on the same day. Compare global and deck overview clicks in Cards and Notes modes with both sort directions. Repeat with a controlled companion returning an empty list, then a nonempty list, and verify that the first provider’s results survive.
 
 ## Check the archive served by each channel
 
@@ -118,9 +126,11 @@ Record the Anki version used to request the archive, the channel’s compatibili
 
 **Observed in source.** The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection.
 
-The dashboard’s arrow, Today, and Options controls use clickable `div` elements. A keyboard-only desktop check would verify access to those controls and the return of focus after the options dialog. These observations fit the existing [hook and wrapper guidance](../guides/upstream-hooks.md) and [accessibility guide](../guides/accessibility.md).
+The dashboard’s arrow, Today, and Options controls use clickable `div` elements. A keyboard-only desktop check would verify access to those controls and the return of focus after the options dialog.
 
 > **Sources**
 >
 > - [Legacy Stats wrapper](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L124-L170)
 > - [Web controls](https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88)
+> - [Hook and wrapper guidance](../guides/upstream-hooks.md)
+> - [Accessibility guide](../guides/accessibility.md)

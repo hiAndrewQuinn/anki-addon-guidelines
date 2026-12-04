@@ -19,7 +19,7 @@ Open an add-on directory and invoke the skill. It checks the package root and as
 
 Edit [the principles](docs/llms.txt) and the [technical guides](docs/guides/) to change the general guidance. Keep case-study Markdown and generated HTML in [the case-study section](docs/case-studies/). For a public AnkiWeb add-on review, use `docs/case-studies/case-<slug>.md`, add its record to `case-studies/<ankiweb-id>.json`, and link it from the homepage’s case-study index. Keep working notes and acquired packages outside the repository. The HTML is generated from those Markdown files. GitHub Actions publishes the checked `docs/` directory from `main` to GitHub Pages.
 
-Group supporting links after the relevant passage in a Markdown block quote with a bold `Sources` label and a bulleted list. The site builder renders this as a source panel on case-study pages.
+Group supporting links after the relevant passage in a Markdown block quote with a bold `Sources` label and a bulleted list. The site builder places sources beside the section on wide screens and below it on narrower screens. Use a block quote with a bold `Hypothesis` label for an unverified claim and its proposed verification.
 
 ```sh
 python3 -m venv .venv
@@ -43,4 +43,4 @@ pre-commit run --all-files
 
 The hooks check file hygiene, Python and JavaScript syntax, workflow configuration, reproducible HTML, case-study placement and metadata, internal links and anchors, and downloadable archives and their recorded hashes. The first run downloads the pinned hook dependencies. If a formatting hook changes a file, review and stage the change before committing.
 
-The [Pages workflow](.github/workflows/site.yml) also runs the headless example suite against both pinned Anki versions and checks and tests the Rust planner with its lockfile. Successful checks on `main` publish the Pages artifact. To retry a failed deployment of the current commit, rerun the workflow from the Actions tab. The [example README](example/README.md) lists the separate desktop smoke checks.
+The [Pages workflow](.github/workflows/site.yml) checks the case-study layout, keyboard focus, and legacy redirects in headless Chromium before uploading the Pages artifact. It also runs the headless example suite against both pinned Anki versions and checks and tests the Rust planner with its lockfile. Successful checks on `main` publish the Pages artifact. To retry a failed deployment of the current commit, rerun the workflow from the Actions tab. The [example README](example/README.md) lists the separate desktop smoke checks.
