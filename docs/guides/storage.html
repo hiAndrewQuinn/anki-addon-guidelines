@@ -84,6 +84,7 @@
 </section>
 <section class="chapter" aria-labelledby="reconcile-a-write-that-spans-two-stores"><h2 id="reconcile-a-write-that-spans-two-stores">Reconcile a write that spans two stores<a class="permalink" href="#reconcile-a-write-that-spans-two-stores" aria-label="Link to Reconcile a write that spans two stores">#</a></h2>
 <p>Treat the Anki write and the independent database write as separate commits. Persist a work item with enough information to check success. After restart, reread the target from Anki and determine whether to mark complete, retry, or ask about a conflicting edit. Anki's Undo and sync cover supported collection operations. Your sidecar needs its own reconciliation rule.</p>
+<p>Before replacing a shared file, journal the original and the identity of the intended replacement. During recovery, compare the current file with both. Preserve newer edits and retain backups for unresolved conflicts. If the collection commit may already have succeeded, check references before removing or restoring media. <a href="../case-studies/case-anki-connect.html#preserve-later-media-edits-during-recovery">AnkiConnect case study</a></p>
 <p><a href="https://docs.ankiweb.net/addons/addon-config">Anki add-on configuration</a> · <a href="https://sqlite.org/wal.html">SQLite WAL</a> · <a href="https://sqlite.org/backup.html">SQLite backup API</a> · <a href="recovery.html">Recovery</a></p>
 </section>
       </article>

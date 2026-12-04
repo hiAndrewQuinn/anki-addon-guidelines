@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "2055492159",
+  "title": "AnkiConnect",
+  "guide": "docs/case-studies/case-anki-connect.md",
+  "studied_on": "2026-12-04",
+  "listing_url": "https://ankiweb.net/shared/info/2055492159",
+  "source_url": "https://git.sr.ht/~foosoft/anki-connect",
+  "source_commit": "1f872f9ea7149dc29b362971b4e22dc67a22e41a",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/2055492159?v=2.1&p=260905",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/2055492159?t=1795913499&minpt=15&maxpt=260800&bidx=2",
+    "asset": "AnkiConnect.ankiaddon",
+    "version": null,
+    "timestamp": "2026-11-29T00:51:39Z",
+    "retrieved_on": "2026-12-04",
+    "sha256": "4b48e03a0c978de5bb0669ae839247782c8ca1a7da5dc9531c2c9c681e3a828a"
+  },
+  "runtime": null,
+  "initial_base": "be10dc962d8e8b37a3e4d08b1e20751c2b359d5e",
+  "submission_base": "be10dc962d8e8b37a3e4d08b1e20751c2b359d5e",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/performance.md",
+    "docs/guides/storage.md",
+    "docs/guides/updates.md"
+  ]
+}

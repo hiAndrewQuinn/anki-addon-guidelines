@@ -24,4 +24,6 @@ Use SQLite's backup API or a quiesced export. A live WAL database can have commi
 
 Treat the Anki write and the independent database write as separate commits. Persist a work item with enough information to check success. After restart, reread the target from Anki and determine whether to mark complete, retry, or ask about a conflicting edit. Anki's Undo and sync cover supported collection operations. Your sidecar needs its own reconciliation rule.
 
+Before replacing a shared file, journal the original and the identity of the intended replacement. During recovery, compare the current file with both. Preserve newer edits and retain backups for unresolved conflicts. If the collection commit may already have succeeded, check references before removing or restoring media. [AnkiConnect case study](../case-studies/case-anki-connect.md#preserve-later-media-edits-during-recovery)
+
 [Anki add-on configuration](https://docs.ankiweb.net/addons/addon-config) · [SQLite WAL](https://sqlite.org/wal.html) · [SQLite backup API](https://sqlite.org/backup.html) · [Recovery](recovery.md)
