@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1771074083",
+  "title": "Review Heatmap",
+  "guide": "docs/guides/case-review-heatmap.md",
+  "studied_on": "2026-12-04",
+  "listing_url": "https://ankiweb.net/shared/info/1771074083",
+  "source_url": "https://github.com/glutanimate/review-heatmap",
+  "source_commit": "b796468e99037726c4e46740e3c6dd3b6d80df34",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1771074083?v=2.1&p=50",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1771074083?t=1656553428&minpt=49&maxpt=54&bidx=1",
+    "asset": "Review_Heatmap.ankiaddon",
+    "version": "v1.0.1",
+    "timestamp": "2022-06-30T01:43:48Z",
+    "retrieved_on": "2026-12-04",
+    "sha256": "adedc16be7caa46761b7997acc919a5d9c3f9024004773d41004a3f7a5b1bd1b"
+  },
+  "runtime": null,
+  "initial_base": "4e0e6c42c4fbe85e59ff9af94e74238c63d7662f",
+  "submission_base": "4e0e6c42c4fbe85e59ff9af94e74238c63d7662f",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/performance.md",
+    "docs/guides/updates.md"
+  ]
+}

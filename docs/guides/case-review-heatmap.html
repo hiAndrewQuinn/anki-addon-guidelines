@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a review dashboard across profile switches, Browser searches, and AnkiWeb release branches.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/guides/case-review-heatmap.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Review Heatmap · Anki Add-on Guidelines</title>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#technical-guides">Technical guides</a>
+        <a href="case-review-heatmap.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Review Heatmap</h1>
+        <p class="summary">Follow a review dashboard across profile switches, Browser searches, and AnkiWeb release branches.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#bind-the-report-to-the-open-collection"><span>Bind the report to the open collection</span></a></li>
+<li><a href="#preserve-browser-search-ownership"><span>Preserve Browser search ownership</span></a></li>
+<li><a href="#check-the-archive-served-by-each-channel"><span>Check the archive served by each channel</span></a></li>
+<li><a href="#other-source-observations"><span>Other source observations</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide" aria-label="Case study of Review Heatmap">
+        <div class="introduction">
+<p>Review Heatmap adds review history, forecasts, and streaks to the Deck Browser and deck overview, with a legacy Stats integration. This source-only study inspected the AnkiWeb archive as data and checked Anki 2.1.49 and 2.1.50 source for the historical APIs. Desktop behavior, Qt behavior, and performance timings remain unmeasured. <a href="https://ankiweb.net/shared/info/1771074083">AnkiWeb listing</a> · <a href="https://github.com/glutanimate/review-heatmap/tree/b796468e99037726c4e46740e3c6dd3b6d80df34">Pinned add-on source</a> · <a href="https://github.com/ankitects/anki/tree/dc80804af6a2dfd6900fb61f30fbe63b9f767311">Anki 2.1.49 source</a> · <a href="https://github.com/ankitects/anki/tree/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51">Anki 2.1.50 source</a></p>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source checkout</td>
+<td><code>b796468e99037726c4e46740e3c6dd3b6d80df34</code></td>
+</tr>
+<tr>
+<td>GitHub release</td>
+<td>v1.0.0, published 2022-05-18, tag commit <code>8ba4dedb313ac912ce97bf8e4ad3bf2b643e5dbe</code>. The release record has no attached installable asset and directs users to AnkiWeb.</td>
+</tr>
+<tr>
+<td>AnkiWeb archive</td>
+<td><code>Review_Heatmap.ankiaddon</code>, manifest v1.0.1, package <code>1771074083</code>, retrieved 2026-12-04 with the Anki 2.1.50 selector. The response redirect gives branch 1, <code>minpt=49</code>, <code>maxpt=54</code>, and timestamp 2022-06-30T01:43:48Z. The archive itself declares <code>min_point_version=28</code>.</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>adedc16be7caa46761b7997acc919a5d9c3f9024004773d41004a3f7a5b1bd1b</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial. All 99 files tracked under <code>src/review_heatmap/</code> match their archive counterparts byte for byte. The ZIP contains 25 additional members, including the generated browser bundle, Qt5 and Qt6 forms, and the manifest. Build reproduction remains unverified.</td>
+</tr>
+</tbody>
+</table>
+<p>To repeat the archive check, request the AnkiWeb download for point version 50, record the redirect, and hash the returned bytes. Read the ZIP manifest and compare each tracked <code>src/review_heatmap/</code> file against the corresponding archive member with that prefix removed. The archive’s Python version constant is <code>1.0.1</code>. Five files shared with the GitHub tag differ, including <code>activity.py</code>. The shipped browser bundle contains the deck-scope and custom history search terms discussed below. <a href="https://ankiweb.net/shared/download/1771074083?v=2.1&amp;p=50">AnkiWeb download request</a> · <a href="https://ankiweb.net/svc/shared/download-addon/1771074083?t=1656553428&amp;minpt=49&amp;maxpt=54&amp;bidx=1">Resolved archive</a> · <a href="https://github.com/glutanimate/review-heatmap/releases/tag/v1.0.0">GitHub release</a> · <a href="https://github.com/glutanimate/review-heatmap/tree/8ba4dedb313ac912ce97bf8e4ad3bf2b643e5dbe">Tagged source</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/_version.py#L32-L36">Pinned version constant</a></p>
+<p>The source defaults select the lime theme and yearly overview and enable display on all three supported screens. History, start-date, and forecast limits are zero. Deleted-card exclusion is off, manual reschedule exclusion is on, and no decks are excluded. The config manager stores the theme, mode, and report filters in collection configuration, and display and stats visibility in the desktop profile. Report queries read the collection’s cards and review log. Changing settings has a separate persistence path. <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/config.py#L75-L97">Defaults</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/libaddon/config/storages/anki.py#L47-L73">Config storage</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/activity.py#L417-L507">Report queries</a></p>
+</section>
+<section class="chapter" aria-labelledby="bind-the-report-to-the-open-collection"><h2 id="bind-the-report-to-the-open-collection">Bind the report to the open collection<a class="permalink" href="#bind-the-report-to-the-open-collection" aria-label="Link to Bind the report to the open collection">#</a></h2>
+<p><strong>Observed in source.</strong> The Deck Browser and overview append HTML through Anki’s render hooks. The controller creates its renderer on the first render, and the reporter retains that collection and its database proxy. Anki 2.1.50 closes the old collection and creates a new one on the same main window when switching profiles. The renderer keeps the original reporter. Its cache compares the live collection’s modification timestamp and render arguments, plus the selected deck for deck-scoped renders. Collection identity and scheduler day are absent from this check. Equal timestamps can therefore let the same view reuse old HTML after a switch, and a cache miss retains the reporter from the previous collection. The report itself computes today and forecast from time and scheduler inputs. <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L69-L115">Render hooks</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/controller.py#L49-L82">Controller</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/activity.py#L113-L165">Reporter</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/activity.py#L271-L311">Report time inputs</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/renderer.py#L138-L210">Cache</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/main.py#L573-L626">Anki collection load and close</a></p>
+<p>Group large histories before passing them to a webview, as the daily review-log aggregation does here. Scope the reporter and render cache to the open collection, discard both when that collection closes or reopens, and include scheduler day in the cache inputs when it affects output. Measure warm and cold renders separately. <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/activity.py#L459-L507">Daily aggregation</a> · <a href="performance.html#cache-collection-derived-views">Performance guide</a></p>
+<p><strong>Hypothesis.</strong> Switching profiles without restarting may show stale or incomplete activity, or interrupt rendering. Warm the heatmap in a disposable profile, switch to a second synthetic profile with a distinct history and deck scope, and check that each visit shows only the open profile’s activity. On a synthetic collection with stable data, repeat a render on either side of scheduler rollover and check that Today and the forecast advance.</p>
+</section>
+<section class="chapter" aria-labelledby="preserve-browser-search-ownership"><h2 id="preserve-browser-search-ownership">Preserve Browser search ownership<a class="permalink" href="#preserve-browser-search-ownership" aria-label="Link to Preserve Browser search ownership">#</a></h2>
+<p><strong>Observed in source.</strong> Clicking a review-history day in a deck overview sends a deck-scoped Browser search containing both <code>deck:current</code> and the add-on’s <code>rid</code> term. The finder only matches a string consisting entirely of that term, so it leaves the combined query to Anki. The Anki 2.1.50 parser treats the unrecognized key as a field name. For a standalone <code>rid</code> query, the finder writes card IDs to the shared search context, including when a previous callback has supplied IDs. Anki 2.1.49 and 2.1.50 run their native search only while <code>context.ids</code> is <code>None</code>. Supplying IDs bypasses native search, including its mode and sort handling. <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L109-L115">Overview hook</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/renderer.py#L222-L242">Render scope</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L45-L54">Default finder selection</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/web/main.ts#L139-L181">Click query</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/finder.py#L49-L98">Finder</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/rslib/src/search/parser.rs#L309-L337">Anki 2.1.50 parser</a> · <a href="https://github.com/ankitects/anki/blob/dc80804af6a2dfd6900fb61f30fbe63b9f767311/qt/aqt/browser/table/model.py#L201-L220">Anki 2.1.49 search</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/browser/table/model.py#L245-L264">Anki 2.1.50 search</a></p>
+<p>Use a native search expression if it can represent the intended review-history semantics on the supported builds. When an add-on supplies IDs itself, preserve a previous provider’s result, including an empty list, and honor the active table mode and sort. Treat the heatmap’s own query term as an implementation detail unless its author documents it as an integration contract. <a href="composability.html#preserve-other-contributions">Composability guide</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/browser/table/__init__.py#L19-L30">Anki search context</a></p>
+<p><strong>Hypothesis.</strong> A populated history square may open a Browser result that differs from its deck and day. Give two synthetic decks reviews on the same day. Compare global and deck overview clicks in Cards and Notes modes with both sort directions. Repeat with a controlled companion returning an empty list, then a nonempty list, and verify that the first provider’s results survive.</p>
+</section>
+<section class="chapter" aria-labelledby="check-the-archive-served-by-each-channel"><h2 id="check-the-archive-served-by-each-channel">Check the archive served by each channel<a class="permalink" href="#check-the-archive-served-by-each-channel" aria-label="Link to Check the archive served by each channel">#</a></h2>
+<p><strong>Observed in source.</strong> The legacy desktop downloader requests a package with the running Anki point version and reads compatibility metadata from the redirected URL. It passes those values to the installer, where they override matching archive manifest fields. The 2.1.49 and 2.1.50 selectors returned identical bytes. The 2.1.48 selector returned the same filename with manifest version v1.0.0-beta.1 and SHA-256 <code>b4834318dc9de020fae642782dd599d1145b24d1b1414d4e2559124a0b0d570e</code>. Its redirect gives branch 0 and <code>maxpt=-48</code>. In this Anki implementation, the negative maximum enforces a ceiling. The positive maximum on branch 1 is informational. <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/addons.py#L997-L1045">Anki download implementation</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/addons.py#L181-L205">Compatibility metadata</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/addons.py#L396-L408">Installer merge</a> · <a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/addons.py#L1088-L1102">Downloaded metadata</a> · <a href="https://ankiweb.net/shared/download/1771074083?v=2.1&amp;p=48">2.1.48 download</a> · <a href="https://ankiweb.net/shared/download/1771074083?v=2.1&amp;p=49">2.1.49 download</a> · <a href="https://ankiweb.net/shared/download/1771074083?v=2.1&amp;p=50">2.1.50 download</a> · <a href="updates.html#choose-a-distribution-channel">Release guide</a></p>
+<p>Record the Anki version used to request the archive, the channel’s compatibility metadata, and the checksum of the resulting bytes. A separate desktop check would install through that channel, restart, open options, and render the heatmap on each Qt runtime the release claims to support.</p>
+</section>
+<section class="chapter" aria-labelledby="other-source-observations"><h2 id="other-source-observations">Other source observations<a class="permalink" href="#other-source-observations" aria-label="Link to Other source observations">#</a></h2>
+<p><strong>Observed in source.</strong> The legacy Stats integration wraps the previous graph renderer and appends the heatmap. Its reset callback is added when the dialog initializes and removed on rejection. The dashboard’s arrow, Today, and Options controls use clickable <code>div</code> elements. A keyboard-only desktop check would verify access to those controls and the return of focus after the options dialog. These observations fit the existing <a href="upstream-hooks.html">hook and wrapper guidance</a> and <a href="accessibility.html">accessibility guide</a>. <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/views.py#L124-L170">Legacy Stats wrapper</a> · <a href="https://github.com/glutanimate/review-heatmap/blob/b796468e99037726c4e46740e3c6dd3b6d80df34/src/review_heatmap/web_content.py#L61-L88">Web controls</a></p>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#technical-guides">All technical guides</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
