@@ -47,13 +47,13 @@ The dialog allows one preview at a time and bounds both the number of selected n
 
 Both planners receive the same input and produce the same plan. The PyO3 wrapper converts inputs to owned Rust data, detaches from Python for the pure computation, then returns the result for conversion to the same Python edit records. The universal archive uses Python. To try the optional ABI3 extension, follow the [native build instructions](https://github.com/hiAndrewQuinn/anki-addon-guidelines/tree/main/example#build-the-optional-rust-planner).
 
-One Linux x86-64 run on an Intel i7-1165G7 used Anki 24.06.3's collection library and CPython 3.12. The Rust extension was built in release mode. Eleven samples per row are shown as median and range, in milliseconds.
+One Linux x86-64 run on an Intel i7-1165G7 used Anki 24.06.3's collection library and CPython 3.12. The Rust extension was built in release mode with PyO3 0.29.3. Eleven samples per row are shown as median and range, in milliseconds.
 
 | Workload | Python | Rust |
 | --- | ---: | ---: |
-| 20,000 snapshots, planner only including conversions | 15.27 [14.67–27.82] | 11.79 [11.06–23.68] |
-| 1,000 notes, collection-backed planning stage | 0.86 [0.76–1.79] | 0.53 [0.50–0.78] |
-| 1,000 notes, collection read + plan + write | 22.27 [19.76–35.90] | 19.92 [18.42–23.71] |
+| 20,000 snapshots, planner only including conversions | 17.56 [16.75–34.05] | 14.52 [12.76–30.63] |
+| 1,000 notes, collection-backed planning stage | 0.93 [0.72–1.56] | 0.60 [0.54–1.01] |
+| 1,000 notes, collection read + plan + write | 22.79 [20.92–33.82] | 22.41 [20.55–26.79] |
 
 Rust reduced the median planning time in this run. The total ranges overlap, and reads and writes dominate this workload. The benchmark excludes startup, Qt rendering, time waiting for the operation queue, and Undo. Keep the portable Python path for a transformation this small, and measure heavier transformations before taking on native release work.
 

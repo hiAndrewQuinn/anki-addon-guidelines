@@ -38,6 +38,21 @@ def register_smoke():
         if phase == 1:
             manager.writeConfig(package, {"preview_limit": 7, "fixture_override": "keep"})
             personal.write_text(marker, encoding="utf-8")
+            messages = []
+
+            def failed_check(_version):
+                raise ValueError("Malformed metadata fixture")
+
+            edition.available_release = failed_check
+            edition.tooltip = lambda message: messages.append(message)
+            update_action = next(action for action in aqt.mw.form.menuTools.actions()
+                                 if action.text() == "Tag Normalizer v1: Check for updates")
+            update_action.trigger()
+            assert not update_action.isEnabled()
+            yield lambda: bool(messages)
+            assert update_action.isEnabled()
+            assert "current version remains installed" in messages[0]
+
             install(2)
             assert edition.EDITION == 1 and personal.read_text() == marker
             assert manager.getConfig(package)["preview_limit"] == 7

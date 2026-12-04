@@ -23,8 +23,11 @@ def migrate_installed_config(*_args):
         manager.writeConfig(__name__, updated)
 
 
-def check_update():
+def check_update(action):
+    action.setEnabled(False)
+
     def found(version):
+        action.setEnabled(True)
         if version is None:
             tooltip("Tag Normalizer is up to date.")
         elif askUser(
@@ -32,11 +35,13 @@ def check_update():
         ):
             openLink(RELEASE_PAGE)
 
+    def failed(_error):
+        action.setEnabled(True)
+        tooltip("Could not check for updates. The current version remains installed.")
+
     QueryOp(
         parent=aqt.mw, op=lambda _col: available_release(EDITION), success=found,
-    ).without_collection().failure(
-        lambda _error: tooltip("Could not check for updates. The current version remains installed.")
-    ).run_in_background()
+    ).without_collection().failure(failed).run_in_background()
 
 
 def invalidate_collection(*_args):
@@ -92,7 +97,7 @@ def add_browser_action(browser):
 
 def add_update_action():
     action = QAction(f"Tag Normalizer v{EDITION}: Check for updates", aqt.mw)
-    qconnect(action.triggered, check_update)
+    qconnect(action.triggered, lambda: check_update(action))
     aqt.mw.form.menuTools.addAction(action)
     if EDITION >= 2:
         aqt.mw.addonManager.setConfigUpdatedAction(__name__, migrate_installed_config)
