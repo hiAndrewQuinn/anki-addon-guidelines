@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow a diagram from the editor to a reviewable card and back to an editable copy.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-image-occlusion-enhanced.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Image Occlusion Enhanced · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-image-occlusion-enhanced.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Image Occlusion Enhanced</h1>
+        <p class="summary">Follow a diagram from the editor to a reviewable card and back to an editable copy.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#disconnect-a-dialog-from-the-hook-it-registered"><span>Disconnect a dialog from the hook it registered</span></a></li>
+<li><a href="#preserve-both-review-assets-and-the-editable-original"><span>Preserve both review assets and the editable original</span></a></li>
+<li><a href="#keep-the-old-mask-available-when-saving-an-edit"><span>Keep the old mask available when saving an edit</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Image Occlusion Enhanced">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Image Occlusion Enhanced creates cards that hide parts of a diagram. This source-only study covers v1.4.0 with the default Image Occlusion Enhanced note type and unmodified field mapping. It traces closing the desktop editor, reviewing newly generated cards, and editing an existing mask without changing the occlusion mode. The host APIs were checked in Anki 2.1.50 and 26.09.5 source. Desktop behavior remains untested.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1374772155">AnkiWeb listing</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/tree/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f">Pinned Image Occlusion Enhanced source</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/config.py#L47-L92">Default field mapping</a></li>
+<li><a href="https://github.com/ankitects/anki/tree/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51">Anki 2.1.50 source</a></li>
+<li><a href="https://github.com/ankitects/anki/tree/c2d0ab093763cc00321732deca7725adb645b832">Anki 26.09.5 source</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source checkout</td>
+<td><code>8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f</code>, the commit tagged v1.4.0</td>
+</tr>
+<tr>
+<td>AnkiWeb release</td>
+<td><code>Image_Occlusion_Enhanced.ankiaddon</code>, branch 1, retrieved 2026-12-04</td>
+</tr>
+<tr>
+<td>Channel metadata</td>
+<td><code>minpt=50</code>, <code>maxpt=50</code>, timestamp 2022-04-09T07:15:07Z</td>
+</tr>
+<tr>
+<td>AnkiWeb SHA-256</td>
+<td><code>9a225a788302d455f10973875e6e178fe1d1862f2501e20263844ae525d6878e</code></td>
+</tr>
+<tr>
+<td>GitHub v1.4.0 asset SHA-256</td>
+<td><code>e523dee9f94ba5954439758b24a43c14815cce6e5ac960a29a7064ef424a9f11</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Verified package contents. All 258 files under the tagged package directory match both ZIPs byte for byte. The two documentation files match the tagged repository-root copies.</td>
+</tr>
+</tbody>
+</table>
+<p>Compare the uncompressed ZIP members with the tag's <code>src/image_occlusion_enhanced/</code> tree, root <code>CHANGELOG.md</code>, and root <code>LICENSE</code> (packaged as <code>LICENSE.txt</code>). The ZIPs have identical member names and contents apart from the generated manifest. The AnkiWeb manifest installs as <code>1374772155</code>, while the GitHub manifest installs as <code>image_occlusion_enhanced</code>. Each declares the other as a conflict. Both report v1.4.0 and the same manifest modification timestamp.</p>
+<p>Requests with <code>p=50</code>, <code>p=231000</code>, and <code>p=260905</code> returned the same branch 1 ZIP. The request with <code>p=49</code> selected branch 0 and returned v1.3.0-alpha6, with SHA-256 <code>fb7013a1d87047bdba82b5c6202ff400d897b5cda152fe4a19d765249dc01499</code>. The branch 1 download result establishes which code was served. Feature compatibility is a separate desktop check.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/1374772155?v=2.1&amp;p=50">AnkiWeb 2.1.50 request</a></li>
+<li><a href="https://ankiweb.net/shared/download/1374772155?v=2.1&amp;p=231000">AnkiWeb 23.10 request</a></li>
+<li><a href="https://ankiweb.net/shared/download/1374772155?v=2.1&amp;p=260905">AnkiWeb 26.09.5 request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1374772155?t=1649488507&amp;minpt=50&amp;maxpt=50&amp;bidx=1">Resolved branch 1 archive</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1374772155?t=1649488507&amp;minpt=0&amp;maxpt=-49&amp;bidx=0">Resolved branch 0 archive</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/releases/tag/v1.4.0">GitHub v1.4.0 release</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="disconnect-a-dialog-from-the-hook-it-registered"><h2 id="disconnect-a-dialog-from-the-hook-it-registered">Disconnect a dialog from the hook it registered<a class="permalink" href="#disconnect-a-dialog-from-the-hook-it-registered" aria-label="Link to Disconnect a dialog from the hook it registered">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Lifecycle defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A closed window can stay on Anki's list of things to notify. Repeatedly opening and closing the editor can leave more callbacks behind for the next profile switch.</p>
+<p>The editor registers its bound <code>onProfileUnload</code> callback with <code>profile_will_close</code> when the dialog is created. The shipped <code>closeEvent</code> appends it again on the same hook. The fallback removes its legacy hook. Both checked Anki versions append directly to the live list, so the modern close path adds another entry and leaves the original registered. The callback checks whether Qt has deleted the dialog. That check does not remove its registration.</p>
+<p>Later upstream changes make the modern path remove the callback, route an accepted Escape dismissal through shared cleanup, and explicitly clean up the webview. The inspected v1.4.0 archive predates those changes. Pair registration with idempotent cleanup on every exit path. If cleanup is reached from within the same hook, arrange the removal after dispatch.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>With a synthetic diagram in a disposable profile, compare the number of registered callbacks before and after repeated opens and closes through the title bar and Escape. A corrected implementation should return to the baseline on each exit. Switch profiles with a dialog open and verify a companion callback still runs once.</p>
+</aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/editor.py#L125-L175">Shipped dialog registration and close</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/pylib/tools/hookslib.py#L76-L89">Anki 2.1.50 hook append and removal</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/pylib/tools/hookslib.py#L83-L132">Anki 26.09.5 hook append and dispatch</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/commit/0a1cfffa70afcb28cf9098636c71a2d4c60b2c85">Upstream callback removal</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/commit/cd7094fa073efe1e4682efeb13127c805b90d218">Upstream shared close cleanup</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/commit/8a5f7cfc56cbe2dd06acfc53438fbaa40a87c5fc">Upstream webview cleanup</a></li>
+<li><a href="../guides/composability.html">Composability guide</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-both-review-assets-and-the-editable-original"><h2 id="preserve-both-review-assets-and-the-editable-original">Preserve both review assets and the editable original<a class="permalink" href="#preserve-both-review-assets-and-the-editable-original" aria-label="Link to Preserve both review assets and the editable original">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A card can still look right even when the file needed to change its masks is missing. Keeping both kinds of assets makes it possible to review the card now and edit the diagram later.</p>
+<p>The generator imports the source image through Anki's media API and uses the returned filename. The note stores collection-media references for the source image, question and answer overlays, and original editable SVG. The default note type stores the front, back, and styles in Anki. Those templates render the image and overlays from fields and provide a button to toggle the answer mask. The editor separately reads the original SVG reference and the group ID when reopening the diagram.</p>
+<p>Treat the editable original as durable user data even when the review template never reads it. Verify review and editing separately after a media-inclusive export and import.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>Export a synthetic diagram with media and import it into a fresh profile with the add-on disabled. Check both card sides and the answer's mask toggle. In a separate disposable copy with the add-on enabled, reopen the same diagram for editing and verify that the mask shapes and grouping survived import.</p>
+</aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/ngen.py#L106-L118">Source image import and returned filename</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/ngen.py#L472-L485">Media references in note fields</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/template.py#L39-L147">Front and back templates</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/template.py#L276-L293">Note type creation</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/add.py#L134-L155">Reopening the editable original</a></li>
+<li><a href="../guides/portable-cards.html">Portable cards guide</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-the-old-mask-available-when-saving-an-edit"><h2 id="keep-the-old-mask-available-when-saving-an-edit">Keep the old mask available when saving an edit<a class="permalink" href="#keep-the-old-mask-available-when-saving-an-edit" aria-label="Link to Keep the old mask available when saving an edit">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Recovery risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Moving a mask can replace the file an existing card already points to. Restoring the note alone may still leave the card showing the newer mask.</p>
+<p>Editing a diagram with the same mode and mask IDs rewrites the original SVG and generated overlays at their existing filenames. The generator opens each destination for writing directly and then persists existing notes one at a time with <code>Note.flush()</code>. In Anki 2.1.50, the editor's checkpoint calls collection save. In 26.09.5 it is a no-op, and <code>Note.flush()</code> skips creating a native Undo entry in both versions. The checkpoint does not save copies of the old media bytes.</p>
+<p>Stage replacement assets through Anki's media API under new names. After staging succeeds, update the note references together in a supported collection operation. Keep the prior files available for the promised Undo or recovery period. Check note values and referenced file contents when verifying recovery.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>With a synthetic diagram, move an existing mask and save without changing its ID or mode. Compare the original and generated SVG bytes before the edit, after saving, and after any available Undo. A refactored workflow should restore the original note references and the mask geometry they resolve to.</p>
+</aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/ngen.py#L127-L179">Existing diagram edit flow</a></li>
+<li><a href="https://github.com/glutanimate/image-occlusion-enhanced/blob/8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f/src/image_occlusion_enhanced/ngen.py#L450-L505">Mask file writes and note persistence</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/qt/aqt/main.py#L1115-L1117">Anki 2.1.50 checkpoint</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/main.py#L1291-L1293">Anki 26.09.5 checkpoint</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/26d40c3a8ef066fd4bb3c023bddcc606f8cdfe51/pylib/anki/notes.py#L81-L88">Anki 2.1.50 note flush</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/pylib/anki/notes.py#L83-L89">Anki 26.09.5 note flush</a></li>
+<li><a href="../guides/recovery.html">Recovery guide</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -8,6 +8,8 @@ An audio cache speeds up local preview. It can be evicted and rebuilt. An audio 
 
 Use a dedicated field only when the user has chosen the note type and understands the change. Support descriptive fallback content if your special rendering is absent. On a disposable profile, export with media, import into a second profile with the add-on disabled, and check the same cards there.
 
+If an authoring tool generates review assets from editable source files, preserve both. Store references to the original and generated assets in the collection. After importing a media-inclusive export, check that the card still reviews with the add-on disabled. In a separate copy with the add-on enabled, reopen the source and verify it remains editable. [Image Occlusion Enhanced case study](../case-studies/case-image-occlusion-enhanced.md#preserve-both-review-assets-and-the-editable-original)
+
 ## Make retirement ordinary
 
 Inventory the data your add-on wrote. Preserve ordinary notes, tags, and media on uninstall. Offer export for add-on-owned data and explain which temporary files can be deleted. In a retirement release, describe how to disable or replace the feature, whether configuration remains readable by the preceding version, and how to recover the last supported release.

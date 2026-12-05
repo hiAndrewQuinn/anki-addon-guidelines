@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1374772155",
+  "title": "Image Occlusion Enhanced",
+  "guide": "docs/case-studies/case-image-occlusion-enhanced.md",
+  "studied_on": "2026-12-05",
+  "listing_url": "https://ankiweb.net/shared/info/1374772155",
+  "source_url": "https://github.com/glutanimate/image-occlusion-enhanced",
+  "source_commit": "8ee9cf4f4a646f6b97c05b41c554b2eaf137f96f",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1374772155?v=2.1&p=260905",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1374772155?t=1649488507&minpt=50&maxpt=50&bidx=1",
+    "asset": "Image_Occlusion_Enhanced.ankiaddon",
+    "version": "v1.4.0",
+    "timestamp": "2022-04-09T07:15:07Z",
+    "retrieved_on": "2026-12-04",
+    "sha256": "9a225a788302d455f10973875e6e178fe1d1862f2501e20263844ae525d6878e"
+  },
+  "runtime": null,
+  "initial_base": "e615659b4e6f7d2a9d82928d284319d5e774e963",
+  "submission_base": "e615659b4e6f7d2a9d82928d284319d5e774e963",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/portable-cards.md",
+    "docs/guides/recovery.md"
+  ]
+}
