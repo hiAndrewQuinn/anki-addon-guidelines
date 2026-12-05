@@ -397,6 +397,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 - [Advanced Browser](case-studies/case-advanced-browser.md) — Browser menu hooks, row rendering, and inline edit persistence.
 - [AnkiConnect](case-studies/case-anki-connect.md) — Old-client downloads, one-shot Browser hooks, and collection-safe media storage and recovery.
 - [Image Occlusion Enhanced](case-studies/case-image-occlusion-enhanced.md) — Dialog hook cleanup, portable diagrams, and recovery after editing masks.
+- [abdnh’s Anki Add-on Template](case-studies/case-abdnh-anki-addon-template.md) — Template and release provenance, manifest limits, archive checks, and logging ownership.
 - [Add-on failure case studies](case-studies/failure-cases.md) — Synthetic fixtures for testing add-on failures and fixes.
 
 ## Release checklist

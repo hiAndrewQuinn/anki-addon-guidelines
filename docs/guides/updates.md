@@ -10,6 +10,8 @@ For AnkiWeb, request the add-on at the Anki versions around each support boundar
 
 Replay the download request each supported client actually sends, including its user agent and any version selector. Compare the returned archive’s own startup requirements with the channel’s declared range before testing installation. [AnkiConnect case study](../case-studies/case-anki-connect.md#check-the-download-path-older-clients-actually-use)
 
+In a local package manifest, a positive `max_point_version` reports a tested-through version. Anki’s compatibility check enforces a hard ceiling when the value is negative. Check the generated manifest and the channel’s effective metadata when you intend to cap support. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#verify-the-manifest-ceiling)
+
 If your updater stages executable code itself, authenticate the release against a trusted signing identity and verify the whole archive before staging. An unauthenticated checksum served by the same source cannot establish publisher identity. Make a failed check or an interrupted download leave the current release usable.
 
 [Anki sharing](https://docs.ankiweb.net/addons/sharing) · [Anki update implementation](https://github.com/ankitects/anki/blob/main/qt/aqt/addons.py)
@@ -25,6 +27,8 @@ If you want live updates, limit them to data with a defined reload contract, suc
 ## Rehearse forward and backward
 
 Keep user-created files in `user_files` when they must survive a package replacement. Preserve config overrides and migrate schema versions explicitly. Reinstalling older code can leave it reading newer data, so test that path with an older release. Keep a backward-readable representation during a transition where feasible. Otherwise explain what needs restoring alongside the old package.
+
+Keep release-managed defaults outside `user_files`. On a same-package update, Anki preserves an existing `user_files` entry even if the new archive carries a file at the same path. Build from a clean tree and inspect the ZIP member list for unintended state under that directory. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#check-which-user-files-ship)
 
 Upgrade with a pending job, modified settings, an existing database or user file, and a release that introduces a default. Test a malformed metadata reply, restart activation, rollback, and uninstall after the upgrade. A first installation tests a different state from an upgrade.
 

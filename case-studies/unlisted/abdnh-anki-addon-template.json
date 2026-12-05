@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": null,
+  "title": "abdnh’s Anki Add-on Template",
+  "guide": "docs/case-studies/case-abdnh-anki-addon-template.md",
+  "studied_on": "2026-12-05",
+  "listing_url": null,
+  "source_url": "https://github.com/abdnh/anki-addon-template",
+  "source_commit": "8e5f02d47452c2656578cdfbc9233960243f405b",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://github.com/abdnh/anki-addon-template/releases/download/0.0.3/addon_name_ankiweb.ankiaddon",
+    "asset": "addon_name_ankiweb.ankiaddon",
+    "version": "0.0.3",
+    "source_commit": "a42170896ab33efbc4d9457bb0aece126979ea6e",
+    "timestamp": "2026-01-23T04:23:36Z",
+    "retrieved_on": "2026-12-05",
+    "sha256": "033e9f129e384c54648f6a61dc9531df5492b3246a68190552ea5040f05a1d8e"
+  },
+  "runtime": null,
+  "initial_base": "a0e122d19e71ed6b33a606ad66f7d0356c0ad864",
+  "submission_base": "a0e122d19e71ed6b33a606ad66f7d0356c0ad864",
+  "guide_changes": [
+    "docs/guides/diagnostics.md",
+    "docs/guides/release-disclosure.md",
+    "docs/guides/updates.md"
+  ]
+}
