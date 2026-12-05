@@ -27,6 +27,8 @@ Automatic collection backups omit media. A recovery exercise should include open
 
 A custom undo entry can combine supported collection operations into one menu action. It does not roll back external API calls, files, or earlier commits after a later step fails. A migration with those effects needs its own recovery policy. For example, if a job migrates and commits records in batches, keep a list of completed IDs and recheck each record on restart. After an interruption between a commit and bookkeeping, a record already at the target state can be recorded as complete without repeating the write. Keep an export of the original data for a full rollback.
 
+For an edit that replaces generated media, stage the new files under fresh names through the media API. Switch the note references in an undoable collection operation and retain the prior assets for the promised recovery period. Verify that Undo restores both the references and the expected file contents. [Image Occlusion Enhanced case study](../case-studies/case-image-occlusion-enhanced.md#keep-the-old-mask-available-when-saving-an-edit)
+
 [Anki undo guidance](https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4) · [Anki collection APIs](https://docs.ankiweb.net/addons/the-anki-module)
 
 ## Verify inline edits
