@@ -90,11 +90,17 @@ def check_case_studies(tracked, errors):
     for name, mode in tracked.items():
         path = Path(name)
         if path.parts[0] == "case-studies":
+            listed = len(path.parts) == 2 and re.fullmatch(r"[0-9]+\.json", path.name)
+            unlisted = (
+                path.parent == Path("case-studies/unlisted")
+                and path.suffix == ".json"
+                and CASE_NAME.fullmatch(f"case-{path.stem}.md")
+            )
             if (
-                len(path.parts) != 2 or not re.fullmatch(r"[0-9]+\.json", path.name)
+                not (listed or unlisted)
                 or mode != "100644" or (ROOT / path).is_symlink() or not (ROOT / path).is_file()
             ):
-                errors.append(f"{name}: use case-studies/<ankiweb-id>.json for case metadata")
+                errors.append(f"{name}: use case-studies/<ankiweb-id>.json or case-studies/unlisted/<slug>.json")
                 continue
             try:
                 record = json.loads((ROOT / path).read_text(encoding="utf-8"))
@@ -105,14 +111,19 @@ def check_case_studies(tracked, errors):
                 not isinstance(record, dict)
                 or type(record.get("schema_version")) is not int
                 or record["schema_version"] != 1
-                or record.get("ankiweb_id") != path.stem
+                or "ankiweb_id" not in record
+                or record["ankiweb_id"] != (path.stem if listed else None)
+                or (unlisted and ("listing_url" not in record or record["listing_url"] is not None))
             ):
-                errors.append(f"{name}: case metadata must declare schema version 1 and its filename ID")
+                errors.append(f"{name}: case metadata must declare schema version 1 and the appropriate listing identity")
                 continue
             guide = record.get("guide")
             directory, _, filename = guide.rpartition("/") if isinstance(guide, str) else ("", "", "")
             if directory != CASE_SECTION.as_posix() or not filename.endswith(".md") or not CASE_NAME.fullmatch(filename):
                 errors.append(f"{name}: guide must point to docs/case-studies/case-<slug>.md")
+                continue
+            if unlisted and filename != f"case-{path.stem}.md":
+                errors.append(f"{name}: unlisted metadata filename must match the study slug")
                 continue
             if guide in records:
                 errors.append(f"{name}: {guide} already has metadata in {records[guide]}")
@@ -132,7 +143,7 @@ def check_case_studies(tracked, errors):
             elif mode == "100644" and (ROOT / path).is_file() and not (ROOT / path).is_symlink():
                 check_misplaced_case_content(path, errors)
     for study in sorted(studies - records.keys()):
-        errors.append(f"{study}: missing case-studies/<ankiweb-id>.json metadata")
+        errors.append(f"{study}: missing case study metadata")
     for study in sorted(records.keys() - studies):
         errors.append(f"{records[study]}: {study} does not name a tracked case-study source")
 

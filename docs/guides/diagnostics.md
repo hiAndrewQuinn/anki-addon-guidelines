@@ -8,6 +8,8 @@ Use a logger owned by the add-on and avoid configuring Anki's root logger. Recor
 
 Omit note bodies, profile paths, media filenames, deck names, credentials, and raw service replies. Generic exception messages and tracebacks can contain a path or remote content. Use an allowlist of event fields and sanitized error categories for a report that might leave the machine.
 
+At shutdown, detach, flush, and close the handlers your add-on owns while their Qt objects are still alive. Leave the process-wide shutdown callback registered. Test normal Anki exit with an independent logger and check that its handler stays open until its usual shutdown point. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#close-only-the-log-handlers-you-own)
+
 ## Bound the cost
 
 Prefer a bounded in-memory history for short diagnostics. For a file log, make persistence an explicit choice, rotate by size, bound retention, and avoid doing file I/O in a hot hook. Expose a reviewable report and keep sharing user-triggered. A report should say what it includes and whether it covers just this session.

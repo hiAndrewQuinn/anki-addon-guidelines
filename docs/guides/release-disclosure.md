@@ -6,6 +6,8 @@
 
 Write a short disclosure alongside the release notes. Base each claim on a behavior you exercised or an artifact you inspected. Give users the release version, package, and actual test matrix. Keep a separate line for behavior they may still need to verify in their own environment.
 
+Record the tested archive’s SHA-256 and publish those same bytes. In a release from a scaffold, pin the reusable workflow and build dependencies. Verify that a test actually installs the package, starts the oldest claimed Anki release, and exercises a representative action. Use a separate result for the desktop test in your disclosure. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#test-the-archive-you-publish)
+
 ## Explain the effects people care about
 
 | Ask | Include |

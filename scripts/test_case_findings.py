@@ -1,8 +1,12 @@
 """Regression cases for the publication gate on add-on findings."""
 
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from check_site import check_case_findings
+from check_site import check_case_findings, check_case_studies
 
 PAGE = "docs/case-studies/case-example.md"
 LABEL = "**Compatibility defect** · **Observed in source**"
@@ -57,6 +61,38 @@ class CaseFindingTests(unittest.TestCase):
             "## Extra result\n\nAn additional outcome.",
         )
         self.assertIn(f"{PAGE} [Extra result]: start with a finding tag and evidence label", errors)
+
+
+class CaseMetadataTests(unittest.TestCase):
+    def test_listing_identity_matches_metadata_path(self):
+        for record_path, ankiweb_id, listing_url, expected in (
+            ("case-studies/123.json", "123", "https://ankiweb.net/shared/info/123", None),
+            ("case-studies/123.json", None, None, "listing identity"),
+            ("case-studies/unlisted/example.json", None, None, None),
+            ("case-studies/unlisted/example.json", "1", None, "listing identity"),
+            ("case-studies/unlisted/example.json", None, "https://ankiweb.net/shared/info/1", "listing identity"),
+            ("case-studies/unlisted/other.json", None, None, "must match the study slug"),
+        ):
+            with self.subTest(record_path=record_path, ankiweb_id=ankiweb_id, listing_url=listing_url):
+                with TemporaryDirectory() as workdir, patch("check_site.ROOT", Path(workdir)):
+                    root = Path(workdir)
+                    study = root / PAGE
+                    study.parent.mkdir(parents=True)
+                    study.write_text(f"# Example\n\n## Finding\n\n{LABEL}\n\n{WHY}\n", encoding="utf-8")
+                    metadata = root / record_path
+                    metadata.parent.mkdir(parents=True)
+                    metadata.write_text(json.dumps({
+                        "schema_version": 1,
+                        "ankiweb_id": ankiweb_id,
+                        "listing_url": listing_url,
+                        "guide": PAGE,
+                    }), encoding="utf-8")
+                    errors = []
+                    check_case_studies({PAGE: "100644", record_path: "100644"}, errors)
+                if expected is None:
+                    self.assertEqual(errors, [])
+                else:
+                    self.assertTrue(any(expected in error for error in errors), errors)
 
 
 if __name__ == "__main__":

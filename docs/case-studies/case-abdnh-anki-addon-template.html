@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check what a generated add-on inherits and what its release process actually verifies.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-abdnh-anki-addon-template.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of abdnh’s Anki Add-on Template · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-abdnh-anki-addon-template.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of abdnh’s Anki Add-on Template</h1>
+        <p class="summary">Check what a generated add-on inherits and what its release process actually verifies.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#close-only-the-log-handlers-you-own"><span>Close only the log handlers you own</span></a></li>
+<li><a href="#verify-the-manifest-ceiling"><span>Verify the manifest ceiling</span></a></li>
+<li><a href="#test-the-archive-you-publish"><span>Test the archive you publish</span></a></li>
+<li><a href="#check-which-user-files-ship"><span>Check which user files ship</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of abdnh’s Anki Add-on Template">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>This source-only study covers a Copier scaffold and its historical GitHub example archive. The current scaffold generates an add-on with a Tools submenu, a Help dialog backed by a SvelteKit server, and an Upload logs action. The illustrated support-links service returns project URLs. The reviewed entry points do not edit the collection or register reviewer callbacks. Desktop behavior, accessibility, and network transfers remain unmeasured.</p>
+</div>
+
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scaffold source</td>
+<td><code>8e5f02d47452c2656578cdfbc9233960243f405b</code>, from the default branch. The rendered project tree starts under <code>template/</code> and its Anki package under <code>template/src/</code>.</td>
+</tr>
+<tr>
+<td>Default answers</td>
+<td>Display name <code>Add-on Template</code>, derived package <code>add_on_template</code>, placeholder AnkiWeb ID <code>1</code>, minimum <code>260500</code> (26.05), maximum omitted, Sentry and author support links off. The generated default config is empty. The Python toolchain file specifies 3.13.18.</td>
+</tr>
+<tr>
+<td>GitHub example</td>
+<td><code>addon_name_ankiweb.ankiaddon</code>, released as 0.0.3 on 2026-01-23, retrieved 2026-12-05. The tag resolves to <code>a42170896ab33efbc4d9457bb0aece126979ea6e</code>.</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>033e9f129e384c54648f6a61dc9531df5492b3246a68190552ea5040f05a1d8e</code></td>
+</tr>
+<tr>
+<td>Example archive metadata</td>
+<td>Internal version 0.0.3, display name <code>Add-on Name</code>, package <code>1</code>, conflict <code>addon_name</code>, minimum <code>50</code> (2.1.50), no maximum. The package ID comes from the example metadata. No corresponding AnkiWeb listing was identified.</td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial against the release tag. The GitHub archive contains 427 file members, of which 19 match files under the tag’s <code>src/</code> byte for byte.</td>
+</tr>
+</tbody>
+</table>
+<p>To reproduce the comparison, take the file members from the archive and compare each overlapping name to <code>git show 0.0.3:src/&lt;member&gt;</code>. The archive replaces the tracked <code>.version</code> value <code>dev</code> with <code>0.0.3</code> and omits the tracked <code>py.typed</code>. The remaining 407 archive-only files include generated forms, protocol bindings, web assets, vendored code, copied documents, and the manifest. The tagged project predates the current Copier layout and includes the old deck browser and Hello examples. The archive comparison therefore establishes evidence about the tag. Current scaffold findings use the default-branch source, the Anki 26.05 host source, and independent snapshots of the referenced build helper and reusable workflows. No scaffold generation, add-on execution, or desktop installation was performed.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/abdnh/anki-addon-template/tree/8e5f02d47452c2656578cdfbc9233960243f405b">Pinned scaffold tree</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/copier.yml#L8-L66">Copier questions and defaults</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/config.json.jinja#L1-L5">Configuration template</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/.python-version#L1">Generated project’s Python toolchain</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/backend/services.py#L7-L13">Support-links service</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/releases/tag/0.0.3">GitHub release and asset</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/a42170896ab33efbc4d9457bb0aece126979ea6e/addon.json">Tagged project metadata</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="close-only-the-log-handlers-you-own"><h2 id="close-only-the-log-handlers-you-own">Close only the log handlers you own<a class="permalink" href="#close-only-the-log-handlers-you-own" aria-label="Link to Close only the log handlers you own">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Composability defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Quitting Anki can close another add-on’s log handler early, while Anki still has shutdown work to do.</p>
+<p>On import, the scaffold calls its error setup even with the default Sentry choice. The setup wraps Anki’s <code>cleanupAndExit</code> with a callback that unregisters Python’s usual exit callback and immediately invokes <code>logging.shutdown()</code>. Python flushes and closes handlers from its process-wide registry. In Anki 26.05, this happens before the original method unloads its error handler, shuts down the media server, and waits for backup completion. The template gives a concrete reason for early cleanup of a Qt-backed handler. The 0.0.3 example archive contains the same shutdown wrapper. Detaching and closing only the handlers owned by the add-on addresses their lifetime while preserving Python’s normal cleanup for the rest of the process.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>A companion’s handler may miss diagnostics emitted after its premature close. In a disposable profile, compare normal quit with an independent inert handler, first by itself and then with the generated add-on in both load orders. Record close ordering and whether messages emitted during host shutdown reach the companion.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/__init__.py#L1-L6">Package import</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/main.py#L25-L28">Startup and error setup call</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/errors.py#L32-L41">Shutdown wrapper</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/e64c6b1aee3e8d668fb8bbe084beada8e070d985/pylib/anki/hooks.py#L77-L93">Anki’s before-wrapper order</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/e64c6b1aee3e8d668fb8bbe084beada8e070d985/qt/aqt/main.py#L589-L610">Anki 26.05 exit sequence</a></li>
+<li><a href="https://github.com/python/cpython/blob/6cb20a219a860eaf687b2d968b41c480c7461909/Lib/logging/__init__.py#L2237-L2273">CPython 3.13 logging shutdown and exit callback</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="verify-the-manifest-ceiling"><h2 id="verify-the-manifest-ceiling">Verify the manifest ceiling<a class="permalink" href="#verify-the-manifest-ceiling" aria-label="Link to Verify the manifest ceiling">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> An author can enter a maximum expecting Anki to disable the add-on on newer versions. A positive value leaves it eligible to load.</p>
+<p>Copier asks for a maximum supported Anki version and passes a nonzero response through to build metadata. The inspected builder copies it to the manifest. For a manually installed package using that manifest, Anki 26.05 applies a hard upper limit only to a negative maximum. A positive value describes the tested-through version. The default <code>0</code> omits the field. Decide whether the value is meant to document testing or restrict loading, then check the manifest and the actual channel metadata around the boundary.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/copier.yml#L48-L56">Support-range questions</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/addon.json.jinja#L1-L7">Generated build metadata</a></li>
+<li><a href="https://github.com/abdnh/ankiscripts/blob/bf8827575be2443e6d84c050c420076f88d41081/src/ankiscripts/build.py#L188-L220">Manifest generation</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/e64c6b1aee3e8d668fb8bbe084beada8e070d985/qt/aqt/addons.py#L129-L136">Anki 26.05 compatibility predicate</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/e64c6b1aee3e8d668fb8bbe084beada8e070d985/qt/aqt/addons.py#L175-L196">Anki 26.05 manifest schema</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="test-the-archive-you-publish"><h2 id="test-the-archive-you-publish">Test the archive you publish<a class="permalink" href="#test-the-archive-you-publish" aria-label="Link to Test the archive you publish">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A green build can coexist with an archive that fails to load on the oldest Anki version advertised to users.</p>
+<p>Generated CI and tag releases call reusable workflows through the moving <code>main</code> branch. In the inspected workflow revision, CI builds an AnkiWeb package and separately runs the Python suite in version-matrix jobs. The scaffold’s only Python test asserts <code>True</code>, and the entry point skips initialization when pytest is loaded. The release workflow builds its own archive from the tag and uploads it to GitHub. Together these steps establish how the starter builds and runs tests. To establish desktop compatibility, pin the workflow, install the packaged build in a disposable profile at the claimed floor, restart Anki, and exercise an action such as opening Help. Publish the exact checked archive and record its hash. Check the manifest package ID for each distribution channel, especially before moving users between the named local package and the numeric AnkiWeb package.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/.github/workflows/ci.yml#L9-L13">Generated CI workflow</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/.github/workflows/create-release.yml#L3-L16">Generated release workflow</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/tests/test_example.py#L1-L2">Placeholder Python test</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/__init__.py#L1-L6">Pytest startup guard</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-actions/blob/e9a485620a89615abf2586d4a3d6532acd1d51cc/.github/workflows/ci.yml#L55-L107">Inspected reusable CI</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-actions/blob/e9a485620a89615abf2586d4a3d6532acd1d51cc/.github/workflows/create-release.yml#L28-L47">Inspected reusable release build and upload</a></li>
+<li><a href="https://github.com/abdnh/ankiscripts/blob/bf8827575be2443e6d84c050c420076f88d41081/src/ankiscripts/build.py#L188-L208">Package identity for each build target</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="check-which-user-files-ship"><h2 id="check-which-user-files-ship">Check which user files ship<a class="permalink" href="#check-which-user-files-ship" aria-label="Link to Check which user files ship">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A release can carry files the author expected the build to omit. A user’s existing copy can also take precedence over a new file at the same path.</p>
+<p>The scaffold reserves <code>user_files</code> for update-preserved data. Both build recipes pass an exclusion for that tree. The 0.0.3 example archive still includes <code>user_files/README.txt</code>, which matches the tag. Anki 26.05 backs up and restores <code>user_files</code> during replacement of the same installed package and skips any incoming member at an existing path under that directory. Keep release-managed defaults elsewhere. Inspect the built ZIP against an explicit list of permitted seed files, and test a same-package update with a synthetic user file.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/src/user_files/README.txt#L1">Current scaffold’s storage contract</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/8e5f02d47452c2656578cdfbc9233960243f405b/template/justfile#L7-L13">Current packaging recipes</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/blob/a42170896ab33efbc4d9457bb0aece126979ea6e/justfile#L7-L13">Release tag’s packaging recipes</a></li>
+<li><a href="https://github.com/abdnh/anki-addon-template/releases/download/0.0.3/addon_name_ankiweb.ankiaddon">GitHub example archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/e64c6b1aee3e8d668fb8bbe084beada8e070d985/qt/aqt/addons.py#L494-L521">Anki 26.05 same-package replacement</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
