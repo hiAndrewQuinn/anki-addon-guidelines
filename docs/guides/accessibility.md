@@ -8,6 +8,8 @@ Start from Anki's Browser or reviewer with the mouse out of reach. Open the comm
 
 When an embedded panel leaves focus with the host on open, keep its controls in the Tab order. Check that you can enter, operate, and close the panel with the keyboard and that focus returns to the host control. [AnkiWebView Inspector case study](../case-studies/case-ankiwebview-inspector.md#keep-panel-controls-reachable-by-keyboard)
 
+If a dialog confirms discarding edits, share that policy across Cancel, title-bar close, and Escape. Check each path with unsaved edits and confirm that declining to discard leaves the draft available. [Extended Editor for Field case study](../case-studies/case-extended-editor-for-field.md#apply-the-same-discard-policy-to-mouse-and-keyboard)
+
 Use a screen reader to check whether controls and errors make sense out of visual context. A button can use a short visible action label. A result can use a status announcement rather than moving focus away. Give an icon-only action a usable accessible name and avoid communicating state through color alone.
 
 ## Try hostile layouts

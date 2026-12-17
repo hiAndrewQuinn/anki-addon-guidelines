@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow an Anki field from the main editor through a TinyMCE dialog and back.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-extended-editor-for-field.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Extended Editor for Field · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-extended-editor-for-field.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Extended Editor for Field</h1>
+        <p class="summary">Follow an Anki field from the main editor through a TinyMCE dialog and back.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#keep-a-failed-read-distinct-from-an-empty-edit"><span>Keep a failed read distinct from an empty edit</span></a></li>
+<li><a href="#change-text-case-while-preserving-markup"><span>Change text case while preserving markup</span></a></li>
+<li><a href="#apply-the-same-discard-policy-to-mouse-and-keyboard"><span>Apply the same discard policy to mouse and keyboard</span></a></li>
+<li><a href="#preserve-user-preferences-during-a-settings-migration"><span>Preserve user preferences during a settings migration</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Extended Editor for Field">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Extended Editor for Field opens the focused field in a separate dialog for rich-text editing, including table edits. The study examines the Python and HTML members shipped by AnkiWeb and checks the relevant host APIs in Anki 25.09.2. The add-on was inspected as source. Desktop behaviour remains untested.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/805891399">AnkiWeb listing</a></li>
+<li><a href="https://forums.ankiweb.net/t/extended-editor-for-field-for-tables-search-replace-official-thread/552/1">Author's support thread</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Shipped field editor and dialog, branch 1 archive</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Anki selector</th>
+<th>AnkiWeb response</th>
+<th>SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25.09.2 (<code>p=250902</code>)</td>
+<td>Branch <code>1</code>, <code>minpt=66</code>, <code>maxpt=250800</code></td>
+<td><code>8def7c406124f843f61414811b959609779b43d1c0f4d244f89114f8769bfa75</code></td>
+</tr>
+<tr>
+<td>2.1.65 (<code>p=65</code>)</td>
+<td>Branch <code>0</code>, <code>minpt=22</code>, <code>maxpt=-65</code></td>
+<td><code>5c3dd9b80221c05bea880fcc5dfe6626a02c4c3cf1d641fb873237c525c0f76a</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both downloads were acquired on 2026-12-17 as <code>extended_editor_for_field_for_tables_searchreplace_.ankiaddon</code> and carried the same AnkiWeb modification time, <code>2025-07-06T10:41:00Z</code>. The branch 1 manifest records <code>2025-07-06T08:27:33Z</code> and the branch 0 manifest records <code>2023-07-31T14:04:04Z</code>. Neither carries a package version. No corresponding public source repository or GitHub release was located. The findings use the shipped branch 1 archive as the source snapshot. It contains 132 files and 61 directory entries. The SHA-256 pins that snapshot, and a comparison with an upstream commit is unavailable. A file and line reference below identifies a member of that archive.</p>
+<p>Branch 1 bundles TinyMCE 6.5.1. The default opening shortcut is Ctrl+0 and the dialog accepts Save or Ctrl+Return. It uses Times New Roman at size 20, left-to-right text and two configurable toolbars. Anki's built-in HTML processing is enabled when the edited field is returned. The add-on invokes Anki's external-paste preprocessing on the full field output. This can change markup on a save even when the learner leaves that portion unedited.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/805891399?v=2.1&amp;p=250902">AnkiWeb request for 25.09.2</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Resolved branch 1 archive and shipped settings</a></li>
+<li><a href="https://ankiweb.net/shared/download/805891399?v=2.1&amp;p=65">AnkiWeb request for 2.1.65</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=22&amp;maxpt=-65&amp;bidx=0">Resolved branch 0 archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Anki 25.09.2 download and redirect parsing</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/aa9a734f695d0b0981aa3c0aaa2745ce86832f08/qt/aqt/addons.py#L1019-L1071">Anki 2.1.65 download and redirect parsing</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/editor.py#L1006-L1023">Anki external-paste preprocessing</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-a-failed-read-distinct-from-an-empty-edit"><h2 id="keep-a-failed-read-distinct-from-an-empty-edit">Keep a failed read distinct from an empty edit<a class="permalink" href="#keep-a-failed-read-distinct-from-an-empty-edit" aria-label="Link to Keep a failed read distinct from an empty edit">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A learner who tries to save can lose a populated field if the dialog receives no HTML from the webview and treats that result as a request to clear the field.</p>
+<p>The Save path reads the TinyMCE result and passes it through the HTML helper. The helper displays an error on a non-string result and returns an empty string. The dialog then accepts that string. Its completion callback only checks that the result is a string before assigning it to the field. For an existing note it calls the note's save method. This establishes the write path if the callback returns a non-string result. The Save button is wired before the document loads, and whether an early click produces that result needs a desktop check.</p>
+<p>Represent read failure separately from a successful empty edit. Enable Save after the editor is ready and leave it open when a read fails. Check the original field and pending draft after a simulated read failure, then verify that deliberately clearing the field still saves.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile with a populated synthetic field, use a stub webview read that returns no value and trigger Save. Check for an error and verify the original field remains intact. Separately return a successful empty string and verify only that attempt clears the field.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive members dialog.py lines 62–99 and helpers.py lines 40–47</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive member external_js_editor_for_field.py lines 68–95</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/editor.py#L650-L660">Anki save callback and legacy alias</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/notes.py#L82-L91">Anki existing-note write</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="change-text-case-while-preserving-markup"><h2 id="change-text-case-while-preserving-markup">Change text case while preserving markup<a class="permalink" href="#change-text-case-while-preserving-markup" aria-label="Link to Change text case while preserving markup">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Changing the case of selected words can also change the CSS classes and link destinations that give a note its appearance and meaning.</p>
+<p>The uppercase and lowercase shortcuts fetch the selected fragment as serialized HTML, change the case of the entire string and reinsert it as HTML. That transformation also changes attribute values, including class names and case-sensitive link paths. The source establishes the input to reinsertion. A particular page's rendering and a particular link's destination still depend on the saved content and its surroundings.</p>
+<p>Apply the transformation to text nodes in the selected fragment. Check a selection that includes a styled span and a benign mixed-case link. Verify the visible words changed case and the class and link target survived the save.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive member template_tiny6_body.html lines 169–170</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="apply-the-same-discard-policy-to-mouse-and-keyboard"><h2 id="apply-the-same-discard-policy-to-mouse-and-keyboard">Apply the same discard policy to mouse and keyboard<a class="permalink" href="#apply-the-same-discard-policy-to-mouse-and-keyboard" aria-label="Link to Apply the same discard policy to mouse and keyboard">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A learner can dismiss unsaved changes with Escape even though the same dialog asks for confirmation when they click Cancel.</p>
+<p>The Cancel button calls a custom handler that asks before discarding, and the title-bar close event has its own confirmation. When Escape reaches the Qt dialog, Qt calls its rejection method. The subclass inherits that method, leaving the keyboard path outside its custom confirmation handler. Use one guarded rejection path for these exits. Verify Cancel, the title-bar close button, and Escape from a focus position where the dialog receives it.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive member dialog.py lines 62–74 and 102–115</a></li>
+<li><a href="https://doc.qt.io/qt-6/qdialog.html#escape-key">Qt QDialog Escape behaviour</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-user-preferences-during-a-settings-migration"><h2 id="preserve-user-preferences-during-a-settings-migration">Preserve user preferences during a settings migration<a class="permalink" href="#preserve-user-preferences-during-a-settings-migration" aria-label="Link to Preserve user preferences during a settings migration">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Compatibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> After an upgrade, a copied profile can lose its preferred font, writing direction and shortcut on open.</p>
+<p>The profile-loaded hook reads the merged configuration and checks <code>auto_reset_number</code>. When the marker is missing or at most 1, it reloads the package defaults, sets the marker to 2 and writes the result as the new settings. Anki writes that object into the saved configuration, so the prior overrides are replaced. The marker limits how often the reset runs. The reset still affects unrelated preferences.</p>
+<p>Migrate the settings whose meaning changed and retain compatible overrides for other keys. Check a previous settings fixture with an older marker and a customized shortcut and text direction, then open the profile twice and verify both settings survive.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive member <strong>init</strong>.py lines 20–29</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&amp;minpt=66&amp;maxpt=250800&amp;bidx=1">Archive member config.md lines 7–14</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L706-L730">Anki configuration merge and write</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

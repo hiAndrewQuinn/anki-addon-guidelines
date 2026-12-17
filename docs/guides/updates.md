@@ -32,6 +32,8 @@ Keep user-created files in `user_files` when they must survive a package replace
 
 If a host upgrade replaces a settings screen while keeping the legacy editor available, show the supported route to that editor in the new screen. Start with a preset created before the upgrade and check that its values survive editing, saving, and reopening through that route. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#the-new-settings-screen-points-to-surviving-legacy-controls)
 
+Scope a settings migration to keys whose meaning changed. Run it on a copy with saved shortcuts, layout or language choices, and an older migration marker. Verify the unrelated choices survive the first and subsequent starts. [Extended Editor for Field case study](../case-studies/case-extended-editor-for-field.md#preserve-user-preferences-during-a-settings-migration)
+
 Use the same managed interpreter and child environment for the setup probe and normal engine launch. Remove host Python path and virtual environment settings from the child environment. Use a fixture with a host-only marker module and check that the probe and normal launch resolve the same engine packages. [AnkiBrain case study](../case-studies/case-ankibrain.md#verify-and-launch-the-engine-with-the-same-python-environment)
 
 Pin the Python interpreter used to resolve dependencies and record the target wheel tags. Inspect wheel metadata and native files across the whole release archive, including optional accelerators. When one package serves multiple platforms, exercise its fallback on systems that cannot load an included extension. [Anki MCP Server case study](../case-studies/case-anki-mcp-server.md#check-the-archive-for-native-modules-across-every-dependency)
