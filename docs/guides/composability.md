@@ -20,6 +20,8 @@ When a UI override rebuilds a menu, check which host hooks the original method c
 
 For editor paste filters, return the incoming MIME object for inputs outside your policy. Decide how to handle mixed image, HTML, URL, and text formats before replacing a payload, and check which representation the host actually consumes. Test a mixed payload with a companion filter in both registration orders. For a shortcut that prepares an editor paste, keep the action scoped to that editor and count transformation calls with automatic processing enabled. [ImageResizer case study](../case-studies/case-image-resizer.md#preserve-editor-paste-formats-you-do-not-own)
 
+For clipboard automation, let users control sending and monitoring independently. Name the triggers and explain when clipboard text changes an existing Browser query, requests focus, or enters search history. On the sending path, check the text after conversion and preserve the clipboard for blank results. In a disposable profile, start with an existing Browser query and a known clipboard value, then test each direction separately with the other direction paused. [AJT Autocopy case study](../case-studies/case-ajt-autocopy.md#distinguish-clipboard-reading-from-clipboard-writing)
+
 [Anki hooks and filters](https://docs.ankiweb.net/addons/hooks-and-filters) · [Anki hook reference](https://docs.ankiweb.net/addons/hooks-reference)
 
 ## Treat edits as proposals
