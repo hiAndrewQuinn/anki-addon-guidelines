@@ -394,6 +394,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 ## Case studies
 
 - [ImageResizer](case-studies/case-image-resizer.md) — Editor paste formats, clipboard ownership, and startup settings validation.
+- [Advanced Review Bottom Bar](case-studies/case-advanced-review-bottom-bar.md) — Skip restoration, rating-button hooks, and preset validation.
 - [Batch Editing](case-studies/case-batch-editing.md) — Undoable batch writes, mixed note types, and attachment import.
 - [Speed Focus Mode](case-studies/case-speed-focus-mode.md) — Shared reviewer audio, typed-answer timer lifetime, and deck options across host versions.
 - [Review Heatmap](case-studies/case-review-heatmap.md) — Collection lifetime, Browser search ownership, and AnkiWeb version selection.
