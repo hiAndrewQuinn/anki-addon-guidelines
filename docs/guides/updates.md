@@ -28,6 +28,8 @@ If you want live updates, limit them to data with a defined reload contract, suc
 
 Keep user-created files in `user_files` when they must survive a package replacement. Preserve config overrides and migrate schema versions explicitly. Reinstalling older code can leave it reading newer data, so test that path with an older release. Keep a backward-readable representation during a transition where feasible. Otherwise explain what needs restoring alongside the old package.
 
+If a host upgrade replaces a settings screen while keeping the legacy editor available, show the supported route to that editor in the new screen. Start with a preset created before the upgrade and check that its values survive editing, saving, and reopening through that route. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#the-new-settings-screen-points-to-surviving-legacy-controls)
+
 Keep release-managed defaults outside `user_files`. On a same-package update, Anki preserves an existing `user_files` entry even if the new archive carries a file at the same path. Build from a clean tree and inspect the ZIP member list for unintended state under that directory. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#check-which-user-files-ship)
 
 Upgrade with a pending job, modified settings, an existing database or user file, and a release that introduces a default. Test a malformed metadata reply, restart activation, rollback, and uninstall after the upgrade. A first installation tests a different state from an upgrade.

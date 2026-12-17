@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Speed Focus Mode adds an optional alert, answer reveal, and automatic rating or burying to the Anki reviewer. This study traces how those timers share the reviewer&#x27;s audio player, card document, and settings UI with Anki itself. The findings come from source inspection. The add-on was not installed or run.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-speed-focus-mode.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study: Speed Focus Mode · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-speed-focus-mode.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study: Speed Focus Mode</h1>
+        <p class="summary">Speed Focus Mode adds an optional alert, answer reveal, and automatic rating or burying to the Anki reviewer. This study traces how those timers share the reviewer&#x27;s audio player, card document, and settings UI with Anki itself. The findings come from source inspection. The add-on was not installed or run.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#a-timer-alert-replaces-queued-card-audio"><span>A timer alert replaces queued card audio</span></a></li>
+<li><a href="#the-typing-listener-belongs-to-the-reviewer-document"><span>The typing listener belongs to the reviewer document</span></a></li>
+<li><a href="#the-new-settings-screen-points-to-surviving-legacy-controls"><span>The new settings screen points to surviving legacy controls</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study: Speed Focus Mode">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>The AnkiWeb package defaults to showing the More Time button and stopping the timer when the learner types an answer. Its configurable shortcut defaults to <code>p</code>. The deck preset stores the alert, reveal, and action delays in seconds under <code>autoAlert</code>, <code>autoAnswer</code>, and <code>autoAgain</code> respectively. Each missing delay defaults to zero. The preset's action defaults to <code>again</code>, with <code>good</code> and <code>bury</code> as alternatives. The <code>autoSkip</code> switch defaults to false. Enabling it starts the action countdown on the question side and gives it precedence over automatic reveal.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/config.json">Packaged configuration defaults</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/reviewer.py#L88-L131">Timer selection by card side</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/options.py#L51-L55">Action choices and classic preset defaults</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p>On 2026-12-17, AnkiWeb served the same <code>Speed_Focus_Mode_auto-alert_auto-reveal_auto-answer.ankiaddon</code> bytes for selectors <code>p=55</code> and <code>p=65</code>. The resolved URL records branch 1, <code>minpt=55</code>, <code>maxpt=55</code>, and modification time 2022-12-16 11:24:34 UTC. Anki 2.1.55's compatibility check treats a negative maximum as an upper bound. These downloads establish what AnkiWeb returned for the requested versions. Desktop behavior on both versions remains untested.</p>
+<p>The ZIP manifest and bundled <code>_version.py</code> identify the package as 1.0.0. Thirteen of its sixteen files match source commit <code>4431b1e2a48de53fa12eccf104357c9d5465ffab</code> byte for byte, including the license under its archive name. The archive adds a manifest, updates the version file from 1.0.0-beta.2 to 1.0.0, and adds release notes to the changelog. GitHub's separate 2.1 asset for v0.4.0-beta.1 has twelve files matching its own tag commit byte for byte, with the packaging manifest as the thirteenth file. The <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines/blob/main/case-studies/1046608507.json">study metadata</a> records both hashes.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1046608507">AnkiWeb listing</a></li>
+<li><a href="https://ankiweb.net/shared/download/1046608507?v=2.1&amp;p=55">AnkiWeb download for 2.1.55</a></li>
+<li><a href="https://ankiweb.net/shared/download/1046608507?v=2.1&amp;p=65">AnkiWeb download for 2.1.65</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/addons.py#L1024-L1072">Anki 2.1.55 download and metadata handling</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/addons.py#L133-L140">Anki 2.1.55 compatibility bounds</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/tree/4431b1e2a48de53fa12eccf104357c9d5465ffab">AnkiWeb source revision</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/releases/tag/v0.4.0-beta.1">GitHub beta release</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="a-timer-alert-replaces-queued-card-audio"><h2 id="a-timer-alert-replaces-queued-card-audio">A timer alert replaces queued card audio<a class="permalink" href="#a-timer-alert-replaces-queued-card-audio" aria-label="Link to A timer alert replaces queued card audio">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Compatibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> When a question has several audio clips, a configured alert can drop the ones the learner has yet to hear.</p>
+<p>The Anki 2.1.55 reviewer submits question audio to the shared player. When the alert fires, Speed Focus Mode clears that queue and plays its alert through the same player. Anki's interruption preference controls whether the active clip stops. The pending queue is cleared in either case. Anki's <code>play_file()</code> also replaces the queue, so removing the explicit clear call alone would still drop queued clips.</p>
+<p>A visual alert can preserve card audio. For an optional audible alert, verify that the playback method preserves both the current clip and the queue, or play only when the shared player is idle. Check a question with two clips and a timer that expires during the first clip. Repeat with both values of Anki's interruption preference and verify that the second clip still plays. See <a href="../guides/reviewer.html">Reviewer and scheduler etiquette</a>.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/reviewer.py#L220-L231">Speed Focus Mode alert handler</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/reviewer.py#L345-L359">Anki 2.1.55 question playback</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/sound.py#L146-L170">Anki 2.1.55 queue replacement</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="the-typing-listener-belongs-to-the-reviewer-document"><h2 id="the-typing-listener-belongs-to-the-reviewer-document">The typing listener belongs to the reviewer document<a class="permalink" href="#the-typing-listener-belongs-to-the-reviewer-document" aria-label="Link to The typing listener belongs to the reviewer document">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Lifecycle defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A learner can pause the countdown by typing on one card and lose that protection on the next typed-answer card.</p>
+<p>The reviewer script looks for the typed-answer input once, 500 ms after the script loads. It binds a listener to that input and removes the listener on the first keyup. Anki 2.1.55 renders later questions into the existing reviewer document. The add-on's question hook updates the timers without binding the input listener again. That leaves subsequent typed-answer inputs without the pause listener until the document is initialized again.</p>
+<p>Bind on each card render and dispose of the previous binding, or let a listener on the stable reviewer container handle events from the current input. Test two consecutive typed-answer cards and a plain card followed by a typed-answer card in one review session. The first input on each typed-answer card should cancel that card's countdown. See <a href="../guides/reviewer.html">Reviewer and scheduler etiquette</a>.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/web/sfm-reviewer.js#L34-L46">One-time input lookup and self-removing listener</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/reviewer.py#L283-L313">Question hook and timer updates</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/reviewer.py#L311-L376">Anki 2.1.55 reviewer initialization and card rendering</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="the-new-settings-screen-points-to-surviving-legacy-controls"><h2 id="the-new-settings-screen-points-to-surviving-legacy-controls">The new settings screen points to surviving legacy controls<a class="permalink" href="#the-new-settings-screen-points-to-surviving-legacy-controls" aria-label="Link to The new settings screen points to surviving legacy controls">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Users who open the new deck options screen can find the legacy screen where their existing timer values are still editable.</p>
+<p>Speed Focus Mode adds a notice to the replacement settings screen. It directs users to hold Shift while opening deck options, which Anki 2.1.55 checks when choosing the options screen for an ordinary deck. The classic form still reads and writes preset data. For example, it keeps the original <code>autoAgain</code> key as the delay even when the displayed action is Good or Bury.</p>
+<p>When a host replaces a settings screen, document the route to the old controls in the new screen while that route is supported. Exercise an existing preset through the documented path and verify that its values survive saving and reopening. See <a href="../guides/updates.html">Updates</a>.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/web/deck_options.js#L34-L49">Speed Focus Mode's notice in the new deck options UI</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/deckoptions.py#L45-L60">New deck options hook in Anki 2.1.55</a></li>
+<li><a href="https://github.com/glutanimate/speed-focus-mode/blob/4431b1e2a48de53fa12eccf104357c9d5465ffab/src/speed_focus_mode/options.py#L114-L159">Classic preset load and save</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/01caec2a722c44dbd1992e6f7c1b049ea3a6aed1/qt/aqt/deckoptions.py#L102-L114">Anki 2.1.55 options screen selection</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
