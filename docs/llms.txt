@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Add Table](case-studies/case-add-table.md) — Saved table styles, literal rows, and editor insertion context.
 - [Button Colours (Good, Again)](case-studies/case-button-colours.md) — Rating label composition, incomplete theme palettes, and version-selected archives.
 - [AnkiBrain](case-studies/case-ankibrain.md) — Partial-add recovery, active deck selection, and local engine startup.
 - [AnkiWebView Inspector](case-studies/case-ankiwebview-inspector.md) — Widget layout restoration, keyboard access, and separate context-menu hooks.

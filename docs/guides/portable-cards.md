@@ -10,6 +10,8 @@ Use a dedicated field only when the user has chosen the note type and understand
 
 If an authoring tool generates review assets from editable source files, preserve both. Store references to the original and generated assets in the collection. After importing a media-inclusive export, check that the card still reviews with the add-on disabled. In a separate copy with the add-on enabled, reopen the source and verify it remains editable. [Image Occlusion Enhanced case study](../case-studies/case-image-occlusion-enhanced.md#preserve-both-review-assets-and-the-editable-original)
 
+When converting selected text into stored HTML, define the delimiter grammar so literal rows survive. Test punctuation-only data alongside real separators, then review the saved card with the add-on disabled. [Add Table case study](../case-studies/case-add-table.md#keep-literal-data-rows-during-conversion)
+
 ## Make retirement ordinary
 
 Inventory the data your add-on wrote. Preserve ordinary notes, tags, and media on uninstall. Offer export for add-on-owned data and explain which temporary files can be deleted. In a retirement release, describe how to disable or replace the feature, whether configuration remains readable by the preceding version, and how to recover the last supported release.
