@@ -36,6 +36,7 @@
           <ul>
             <li><a href="#map-each-kind-of-data"><span>Map each kind of data</span></a></li>
 <li><a href="#migrate-in-explicit-steps"><span>Migrate in explicit steps</span></a></li>
+<li><a href="#confirm-the-scope-of-bulk-edits"><span>Confirm the scope of bulk edits</span></a></li>
 <li><a href="#verify-inline-edits"><span>Verify inline edits</span></a></li>
 <li><a href="#rehearse-interrupted-work"><span>Rehearse interrupted work</span></a></li>
           </ul>
@@ -90,6 +91,10 @@
 <p>A custom undo entry can combine supported collection operations into one menu action. It does not roll back external API calls, files, or earlier commits after a later step fails. A migration with those effects needs its own recovery policy. For example, if a job migrates and commits records in batches, keep a list of completed IDs and recheck each record on restart. After an interruption between a commit and bookkeeping, a record already at the target state can be recorded as complete without repeating the write. Keep an export of the original data for a full rollback.</p>
 <p>For an edit that replaces generated media, stage the new files under fresh names through the media API. Switch the note references in an undoable collection operation and retain the prior assets for the promised recovery period. Verify that Undo restores both the references and the expected file contents. <a href="../case-studies/case-image-occlusion-enhanced.html#keep-the-old-mask-available-when-saving-an-edit">Image Occlusion Enhanced case study</a></p>
 <p><a href="https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4">Anki undo guidance</a> · <a href="https://docs.ankiweb.net/addons/the-anki-module">Anki collection APIs</a></p>
+</section>
+<section class="chapter" aria-labelledby="confirm-the-scope-of-bulk-edits"><h2 id="confirm-the-scope-of-bulk-edits">Confirm the scope of bulk edits<a class="permalink" href="#confirm-the-scope-of-bulk-edits" aria-label="Link to Confirm the scope of bulk edits">#</a></h2>
+<p>When users select notes of different types, define how the field picker chooses its fields. Before replacing content, show how many selected notes have the chosen field and how many will be skipped. Recheck that scope in the collection operation and ask for fresh confirmation if the approved set changes. Test the same mixed selection in both orders and verify the prompt, changed notes, and Undo. <a href="../case-studies/case-batch-editing.html#confirm-the-notes-eligible-for-replacement">Batch Editing case study</a></p>
+<p>For a bulk edit with attachments, decide what Cancel and Undo do to the media file. If Cancel promises to discard the attachment, stage it until confirmation. Count imports per attachment and use the filename returned by the media API for every note that references it. Test canceling after attachment and undoing a confirmed edit. <a href="../case-studies/case-batch-editing.html#give-attachment-import-one-owner">Batch Editing attachment example</a></p>
 </section>
 <section class="chapter" aria-labelledby="verify-inline-edits"><h2 id="verify-inline-edits">Verify inline edits<a class="permalink" href="#verify-inline-edits" aria-label="Link to Verify inline edits">#</a></h2>
 <p>Use a supported collection update for the note or card the user edited. Refresh the table and any open editor after the update succeeds. Verify persistence by fetching a fresh object by ID after the operation and reopening the view. Exercise Undo separately for each editable column that has its own update path. <a href="../case-studies/case-advanced-browser.html#confirm-inline-edits-at-the-collection-boundary">Advanced Browser case study</a></p>
