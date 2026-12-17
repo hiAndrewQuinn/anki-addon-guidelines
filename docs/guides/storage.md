@@ -18,6 +18,8 @@ Fill missing settings from defaults and validate persisted values before making 
 
 Anki merges add-on configuration at the top level. For nested palettes or mappings, define how a partial override inherits defaults and how an empty mapping is handled. Test an omitted subkey, an empty value, and a short list with the active theme or mode. [Button Colours case study](../case-studies/case-button-colours.md#preserve-theme-defaults-when-a-palette-is-incomplete)
 
+Validate cross-field settings against the effective configuration. When a saved name points into a custom map, choose an available fallback or show a clear empty state if no entries are usable. Test an older saved name with a custom map that omits the shipped options. [Add Table case study](../case-studies/case-add-table.md#resolve-a-saved-style-against-the-active-style-map)
+
 Use distinct representations for first use and an intentionally empty setting. Save an empty list, exercise each consumer, then reopen the profile and check that the list stays empty. [Symbols As You Type case study](../case-studies/case-symbols-as-you-type.md#preserve-a-deliberately-empty-symbol-list)
 
 ## Own the database lifecycle

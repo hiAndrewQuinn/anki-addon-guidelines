@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1237621971",
+  "title": "Add Table",
+  "guide": "docs/case-studies/case-add-table.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1237621971",
+  "source_url": "https://github.com/ijgnd/anki__editor_add_table",
+  "source_commit": "f236029d43ae8f65fa93a684ba13ea1bdfe64852",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1237621971?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1237621971?t=1687088232&minpt=50&maxpt=65&bidx=3",
+    "asset": "Add_Table.ankiaddon",
+    "version": null,
+    "timestamp": "2023-06-18T11:37:12Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "1fc533e4fbe65d5b6d4c5d354e9a9e3225f2054ecb360ebda2c77a4f7b915126",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 3,
+    "min_point_version": 50,
+    "max_point_version": 65,
+    "additional_selectors": [
+      {
+        "anki_version": "2.1.65",
+        "point_version": 65,
+        "origin_url": "https://ankiweb.net/shared/download/1237621971?v=2.1&p=65",
+        "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1237621971?t=1687088232&minpt=50&maxpt=65&bidx=3",
+        "sha256": "1fc533e4fbe65d5b6d4c5d354e9a9e3225f2054ecb360ebda2c77a4f7b915126"
+      }
+    ],
+    "github": {
+      "origin_url": "https://github.com/ijgnd/anki__editor_add_table/releases/download/3/anki__editor_add_table__2020-07-24_1.ankiaddon",
+      "release_url": "https://github.com/ijgnd/anki__editor_add_table/releases/tag/3",
+      "asset": "anki__editor_add_table__2020-07-24_1.ankiaddon",
+      "version": "3",
+      "timestamp": "2020-07-24T15:17:07Z",
+      "retrieved_on": "2026-12-17",
+      "sha256": "c8eae735ff0bd6ac30a1849c91c1db77847d6f1f475522d06d01d5cd35970479",
+      "source_commit": "61ad1978100e0d3a9b7704b179a74b7809f5326b",
+      "source_match": "partial"
+    }
+  },
+  "runtime": null,
+  "initial_base": "e4c02e5257ae9241d156e313ff95f4862520d053",
+  "submission_base": "e4c02e5257ae9241d156e313ff95f4862520d053",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/portable-cards.md",
+    "docs/guides/storage.md"
+  ]
+}
