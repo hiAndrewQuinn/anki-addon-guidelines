@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow images through editor paste, shortcuts, and saved settings.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-image-resizer.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of ImageResizer · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-image-resizer.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of ImageResizer</h1>
+        <p class="summary">Follow images through editor paste, shortcuts, and saved settings.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#preserve-editor-paste-formats-you-do-not-own"><span>Preserve editor paste formats you do not own</span></a></li>
+<li><a href="#keep-one-user-action-scoped-to-one-paste"><span>Keep one user action scoped to one paste</span></a></li>
+<li><a href="#verify-the-visible-control-and-its-shortcut-separately"><span>Verify the visible control and its shortcut separately</span></a></li>
+<li><a href="#validate-every-setting-before-publishing-it"><span>Validate every setting before publishing it</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of ImageResizer">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>ImageResizer scales incoming images in Anki's editor during paste, drag and drop, or an explicit shortcut. Its feature applies to incoming images. This source-only study compared two release packages against their respective source revisions and traced the editor path in Anki 23.10.1. Desktop and Qt behavior was assessed from source.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1214357311">AnkiWeb listing</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/README.md#L8-L15">Feature and settings documentation</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py">Anki 23.10.1 editor</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>ImageResizer.ankiaddon</code>, ID <code>1214357311</code>, retrieved 2026-12-17 with Anki 23.10.1 selector <code>p=231001</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>0</code>, <code>minpt=0</code>, <code>maxpt=231000</code>, modification time <code>2023-12-03T01:58:59Z</code></td>
+</tr>
+<tr>
+<td>AnkiWeb SHA-256</td>
+<td><code>8d0757eec92d2690196fcca43c8e3b39ff222e0b97ddddd523bcd1da0bb0e4cd</code></td>
+</tr>
+<tr>
+<td>AnkiWeb source match</td>
+<td>Verified. The sole ZIP member, <code>__init__.py</code>, matches <code>2.1/__init__.py</code> at commit <code>7f0b9fe3ad518d187ca9c2bc3205c6e939785330</code> byte for byte. The ZIP contains no manifest or version file.</td>
+</tr>
+<tr>
+<td>GitHub release</td>
+<td>v1.1, published <code>2022-06-07T14:35:07Z</code>, retrieved 2026-12-17 as <code>image_resizer.ankiaddon</code></td>
+</tr>
+<tr>
+<td>GitHub SHA-256</td>
+<td><code>a523c4f387d2197733f1046423a9a6e8f8db001d040535a8319294a9a3ef3150</code></td>
+</tr>
+<tr>
+<td>GitHub source match</td>
+<td>Verified. All three file members match the corresponding files under <code>2.1/</code> at tag commit <code>949fd1267a1799fc10406ea7546b2a0bd559a684</code>. Directory entries were skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>Anki 23.10.1 builds the request from its integer version and reads the branch and compatibility metadata from the redirected URL. AnkiWeb returned the package for this selector even though the positive maximum records <code>231000</code>. The response establishes what was served. The GitHub tag identifies an older package, and desktop compatibility remains untested. To reproduce the comparison, hash each downloaded ZIP and compare every regular member directly against the corresponding Git blob at its recorded revision.</p>
+<p>The studied package defaults to automatic resizing, allows upscaling, sets both dimension fields to the string <code>400</code>, and scales to height while keeping the aspect ratio. It uses smooth scaling and binds Ctrl+Shift+F, with Alt disabled. The pinned README lists Ctrl+Shift+V, while the shipped defaults and settings UI use Ctrl+Shift+F. The package stores settings in <code>user_files/config.pickle</code> under the add-on directory. The source also has a fallback for older Anki versions that lack the MIME hook. The findings below use the hook available in 23.10.1.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/1214357311?v=2.1&amp;p=231001">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1214357311?t=1701568739&amp;minpt=0&amp;maxpt=231000&amp;bidx=0">Resolved AnkiWeb package</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/releases/tag/v1.1">GitHub v1.1 release</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/addons.py#L1038-L1082">Versioned download and metadata handling</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/pylib/anki/utils.py#L302-L318">Anki version encoding</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L61-L98">Defaults and storage location</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/README.md#L38-L47">README shortcut</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L488-L493">Settings shortcut label</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-editor-paste-formats-you-do-not-own"><h2 id="preserve-editor-paste-formats-you-do-not-own">Preserve editor paste formats you do not own<a class="permalink" href="#preserve-editor-paste-formats-you-do-not-own" aria-label="Link to Preserve editor paste formats you do not own">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A resize filter should leave ordinary text paste and unrelated contributions alone. Mixed clipboard formats need an explicit policy so users know what will reach the field.</p>
+<p>The hook returns its incoming MIME object when automatic mode is disabled or no image is recognized. Anki receives the filtered payload before choosing between HTML, images, URLs, and text. For an incoming bitmap, ImageResizer returns a fresh object containing only the scaled image. That deliberately gives the bitmap priority. If the incoming object also has HTML or text, those representations are dropped, including ones an earlier filter supplied. Anki then handles insertion and collection media through its usual editor path.</p>
+<p>Define which mixed formats the feature owns. For an image-only mode, make the conversion explicit. If rich content should survive, handle the image within that representation or pass through ambiguous payloads. Anki checks HTML first on this path, so retaining HTML alongside a resized bitmap alone will still let HTML win.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>A companion's caption may survive in only one registration order. In a disposable profile, use a synthetic clipboard bitmap and a stub filter that adds captioned HTML alongside it. Compare the field and stored media with each filter alone and with both registration orders. Also pass through text-only and disabled-mode fixtures.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L45-L53">Incoming MIME pass-through</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L279-L293">Bitmap replacement</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L1484-L1518">Anki paste format selection</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L1567-L1573">Anki image import</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-one-user-action-scoped-to-one-paste"><h2 id="keep-one-user-action-scoped-to-one-paste">Keep one user action scoped to one paste<a class="permalink" href="#keep-one-user-action-scoped-to-one-paste" aria-label="Link to Keep one user action scoped to one paste">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> An editor-only shortcut can change what the user later pastes in another app. It can also repeat work during the current paste.</p>
+<p>The manual shortcut transforms the MIME data, replaces the system clipboard, and calls the editor's normal paste command. On Anki's clipboard-based path with automatic resize enabled, that command reads the replacement image and invokes the resize filter again. Anki has a separate path for internal field HTML, so the second transform claim applies to the clipboard branch. Use an editor-scoped intent that lets the host's supported paste hook perform the transform once where that API can support the feature. Keep the system clipboard intact and keep the intent tied to the intended editor and paste.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile, put a synthetic bitmap and text on the clipboard, then use the manual shortcut with automatic mode off and on. Count transform calls on the clipboard path and compare which MIME formats remain available after each paste. An editor-scoped implementation should insert the resized image with one transform and preserve the original clipboard formats.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L219-L248">Manual shortcut and clipboard write</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L45-L53">Automatic filter</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L1032-L1033">Anki paste entry point</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L1445-L1459">Anki internal-field and clipboard paths</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="verify-the-visible-control-and-its-shortcut-separately"><h2 id="verify-the-visible-control-and-its-shortcut-separately">Verify the visible control and its shortcut separately<a class="permalink" href="#verify-the-visible-control-and-its-shortcut-separately" aria-label="Link to Verify the visible control and its shortcut separately">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A working shortcut alone gives users no visible way to discover the action. A changed shortcut can also appear in settings while an open editor still uses the old binding.</p>
+<p>ImageResizer wraps <code>Editor.setupWeb</code> and calls <code>Editor.addButton</code>. In Anki 23.10.1 that call registers the bridge callback and widget shortcut, then returns markup. ImageResizer ignores the return value. The README documents a shortcut, and the reviewed call contributes no visible toolbar button. If a feature promises a visible action, append the returned markup through <code>editor_did_init_buttons</code> and use a namespaced command. The registered shortcut takes its key sequence from settings when the editor initializes. The settings dialog updates its own label, and the add-on has no step that rebinds shortcuts in existing editors.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L111-L119">Setup wrapper and action registration</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L244-L248">Add-on button call</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L363-L374">Shortcut configuration and label</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L193-L211">Anki toolbar rendering</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/fac9e0ee1436ba5ac3366c72dd9394a6e692b1cf/qt/aqt/editor.py#L226-L277">Anki shortcut registration and returned markup</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="validate-every-setting-before-publishing-it"><h2 id="validate-every-setting-before-publishing-it">Validate every setting before publishing it<a class="permalink" href="#validate-every-setting-before-publishing-it" aria-label="Link to Validate every setting before publishing it">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A user can save a blank image dimension in the normal settings window and then lose the ability to paste an image through automatic resize.</p>
+<p>The dialog uses plain text inputs and copies both values into the live settings on Save. The resize function parses both as integers before selecting the active axis, so an empty dimension raises <code>ValueError</code> on the next resize. The startup path also loads the saved dictionary unchanged. Missing-key backfill runs only when opening Settings. A saved dictionary with a missing required key can reach normal editor use before the backfill.</p>
+<p>Normalize settings before registering consumers and validate again before accepting a save. Parse the fields the selected mode needs, enforce a positive and practical range, and keep the last valid settings if validation fails. Test the first resize after restart with an older-shaped settings fixture and test submitting a blank active dimension from the dialog.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L80-L98">Startup and direct settings load</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L142-L161">Dimension parsing before mode selection</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L400-L435">Save and settings-dialog backfill</a></li>
+<li><a href="https://github.com/mankinence/ImageResizer/blob/7f0b9fe3ad518d187ca9c2bc3205c6e939785330/2.1/__init__.py#L505-L515">Dimension input widgets</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

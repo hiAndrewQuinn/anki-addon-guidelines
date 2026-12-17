@@ -14,6 +14,8 @@
 
 An index used only to accelerate a small cache rarely needs a database. A durable download queue with cancellation, retry times, and jobs that resume after restart may justify one. Keep irreplaceable files separate from a cache so clearing space cannot remove user work.
 
+Fill missing settings from defaults and validate persisted values before making them available to hooks or shortcuts. Apply the same validation before saving settings from a custom dialog. Test the first ordinary action after startup with an older settings fixture, before opening the settings dialog. [ImageResizer case study](../case-studies/case-image-resizer.md#validate-every-setting-before-publishing-it)
+
 ## Own the database lifecycle
 
 Choose installation-wide or profile-specific scope up front. Open the database through the worker that owns it and close its connections on teardown or installation when applicable. Write and test transactional, versioned migrations. Provide a rebuild path for derived data and an export and restore path for data valuable to the user.

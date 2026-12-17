@@ -18,6 +18,8 @@ When a Browser search callback supplies result IDs, check the search context for
 
 When a UI override rebuilds a menu, check which host hooks the original method calls. Preserve each relevant hook’s arguments and timing so another add-on can still contribute before the menu opens. If you expose a column registration API, give providers stable namespaced column keys and make collisions visible. Test the menu with a companion registered through the native hook. [Advanced Browser case study](../case-studies/case-advanced-browser.md#preserve-native-browser-menu-hooks)
 
+For editor paste filters, return the incoming MIME object for inputs outside your policy. Decide how to handle mixed image, HTML, URL, and text formats before replacing a payload, and check which representation the host actually consumes. Test a mixed payload with a companion filter in both registration orders. For a shortcut that prepares an editor paste, keep the action scoped to that editor and count transformation calls with automatic processing enabled. [ImageResizer case study](../case-studies/case-image-resizer.md#preserve-editor-paste-formats-you-do-not-own)
+
 [Anki hooks and filters](https://docs.ankiweb.net/addons/hooks-and-filters) · [Anki hook reference](https://docs.ankiweb.net/addons/hooks-reference)
 
 ## Treat edits as proposals
