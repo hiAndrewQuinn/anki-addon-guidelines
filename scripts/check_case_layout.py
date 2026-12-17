@@ -12,6 +12,7 @@ LEGACY_LINKS = {
     "failure-cases.html": "a-sound-plays-on-the-next-card",
 }
 FINDINGS = {
+    "case-symbols-as-you-type.html": 4,
     "case-advanced-browser.html": 3,
     "case-review-heatmap.html": 5,
 }
@@ -50,6 +51,9 @@ def check_layout(page, filename, viewport_width):
             why = finding.locator("+ .case-significance")
             expect(why).to_be_visible()
             expect(why).to_have_text(re.compile(r"^Why it matters\. .+"))
+
+    if filename == "case-symbols-as-you-type.html":
+        expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(1)
 
     if filename == "case-review-heatmap.html":
         hypotheses = page.get_by_role("complementary", name="Hypothesis", exact=True)
