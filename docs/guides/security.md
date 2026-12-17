@@ -25,6 +25,10 @@ For a network feature, disclose the recipient and show which fields or files wil
 
 Store long-lived credentials in an OS credential store where practical. Exclude note bodies, access tokens, and raw service responses from diagnostics. Provide the operation name, add-on and Anki versions, stage, error category, and counts when those are sufficient to investigate a problem.
 
+## Guard a local server
+
+A local HTTP server inside Anki is reachable by any program on the computer and by every web page the user opens, including Anki's own webviews. Bind to loopback by default. Before checking keys or the CORS allowlist, require a single well-formed `Host` header that names `localhost`, a loopback address, or a name the user configured, so a rebinding domain that resolves to 127.0.0.1 is refused. Refuse unknown origins before the handler runs instead of only hiding the response. Treat the origin of Anki's media server as card content: shared-deck templates run JavaScript there. Test the refusals with a synthetic rebinding host and the media server origin, and confirm that no handler ran. [Tsunagi case study](../case-studies/case-tsunagi.md#check-the-host-header-and-ankis-own-page-origin)
+
 ## Review what you publish
 
 Build the archive from a defined set of shipping files. Keep lockfiles and source available for bundled dependencies, document who built native artifacts, and test the exact archive users will receive. Check the archive for local settings, private test data, hidden files, and credentials. Prefer an explicit update channel and keep executable downloads out of startup and review hooks.

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "666370974",
+  "title": "Tsunagi",
+  "guide": "docs/case-studies/case-tsunagi.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/666370974",
+  "source_url": "https://github.com/mcgrizzz/Tsunagi",
+  "source_commit": "7a1e89d982c49276173cf24d0defbb52cc3b071b",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/666370974?v=2.1&p=261100",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/666370974?t=1796508284&minpt=260800&maxpt=260904&bidx=0",
+    "asset": "_Tsunagi_-_Modern_AnkiConnect_alternative.ankiaddon",
+    "version": "0.7.10",
+    "timestamp": "2026-12-05T22:04:44Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "fb6c7ed0413bc62990f6966f6d7fdd4376db6d0f26fd22385981983dc9ae9c8a",
+    "branch_index": 0,
+    "min_point_version": 260800,
+    "max_point_version": 260904,
+    "manifest_mod": null
+  },
+  "additional_release": {
+    "origin_url": "https://github.com/mcgrizzz/Tsunagi/releases/download/v0.7.10/tsunagi-0.7.10.ankiaddon",
+    "asset": "tsunagi-0.7.10.ankiaddon",
+    "version": "v0.7.10",
+    "timestamp": "2026-12-05T22:03:54Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "fb6c7ed0413bc62990f6966f6d7fdd4376db6d0f26fd22385981983dc9ae9c8a",
+    "source_commit": "7a1e89d982c49276173cf24d0defbb52cc3b071b",
+    "manifest_mod": null
+  },
+  "runtime": null,
+  "initial_base": "eba1ef74c6d2a1916d9bec9a83c89b7fed07066d",
+  "submission_base": "eba1ef74c6d2a1916d9bec9a83c89b7fed07066d",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/integrations.md",
+    "docs/guides/security.md",
+    "docs/llms.txt"
+  ]
+}
