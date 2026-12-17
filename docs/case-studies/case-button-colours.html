@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow rating labels through Anki&#x27;s reviewer filter and compare the palettes shipped to older clients.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-button-colours.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Button Colours (Good, Again) · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-button-colours.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Button Colours (Good, Again)</h1>
+        <p class="summary">Follow rating labels through Anki&#x27;s reviewer filter and compare the palettes shipped to older clients.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#keep-the-supplied-labels-and-rating-ids"><span>Keep the supplied labels and rating IDs</span></a></li>
+<li><a href="#preserve-theme-defaults-when-a-palette-is-incomplete"><span>Preserve theme defaults when a palette is incomplete</span></a></li>
+<li><a href="#record-the-branch-as-well-as-the-timestamp"><span>Record the branch as well as the timestamp</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Button Colours (Good, Again)">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Button Colours wraps the text of Anki's rating buttons in colour markup. Its entry point registers one reviewer filter and reads its palette from Anki's add-on configuration. This study compares version-selected AnkiWeb archives and checks reviewer and configuration code in Anki 2.1.54 and 25.09.2. Desktop behaviour was assessed from source.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/2494384865">AnkiWeb listing</a></li>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493/button_colours/__init__.py">Pinned reviewer filter</a></li>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493/button_colours/config.json">Pinned palette defaults</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Anki selector</th>
+<th>Channel metadata</th>
+<th>SHA-256</th>
+<th>Source match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1.49 (<code>p=49</code>)</td>
+<td>Branch <code>1</code>, <code>minpt=35</code>, <code>maxpt=-49</code></td>
+<td><code>d08b8ca308bd64c1d0d2935fdd8183d806f01b7c7314aa322beaaa7367aaff21</code></td>
+<td>Verified after CRLF-to-LF normalization against <code>45d3c7214eb3b077e75a250ba6be89acca75f484</code></td>
+</tr>
+<tr>
+<td>2.1.54 (<code>p=54</code>) and 25.09.2 (<code>p=250902</code>)</td>
+<td>Branch <code>2</code>, <code>minpt=50</code>, <code>maxpt=54</code></td>
+<td><code>7e587cfedefc2bf378c6e5560784d338c97adb6c87d041c92ca79f9916e0204b</code></td>
+<td>Verified after CRLF-to-LF normalization against <code>8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each download had the filename <code>Button_Colours_Good_Again.ankiaddon</code> and the channel modification time <code>2022-09-27T10:18:23Z</code>. The archives were acquired on 2026-12-17. Both contain only <code>__init__.py</code> and <code>config.json</code>, with no manifest or package version. Each member was compared to the corresponding Git blob. The repository has older Git tags and no GitHub release assets.</p>
+<p>Branch 2 ships these colours in rating-ID order.</p>
+<table>
+<thead>
+<tr>
+<th>Answer count</th>
+<th>Light theme</th>
+<th>Dark theme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>red, green</td>
+<td><code>#EB212E</code>, <code>#30B700</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>red, green, blue</td>
+<td><code>#EB212E</code>, <code>#30B700</code>, <code>#00AEEF</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>red, darkorange, green, blue</td>
+<td><code>#EB212E</code>, <code>#FFC600</code>, <code>#30B700</code>, <code>#00AEEF</code></td>
+</tr>
+</tbody>
+</table>
+<p>Branch 1 uses one palette for all themes. Its lists match the light theme above with <code>orange</code> as the second colour for four answers. The reviewer findings below use branch 2.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/2494384865?v=2.1&amp;p=49">AnkiWeb request for 2.1.49</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&amp;minpt=35&amp;maxpt=-49&amp;bidx=1">Resolved branch 1 archive</a></li>
+<li><a href="https://ankiweb.net/shared/download/2494384865?v=2.1&amp;p=54">AnkiWeb request for 2.1.54</a></li>
+<li><a href="https://ankiweb.net/shared/download/2494384865?v=2.1&amp;p=250902">AnkiWeb request for 25.09.2</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&amp;minpt=50&amp;maxpt=54&amp;bidx=2">Resolved branch 2 archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/dc80804af6a2dfd6900fb61f30fbe63b9f767311/qt/aqt/addons.py#L963-L1015">Anki 2.1.49 download path</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/b6a7760cb4041cfeb3a2aab757050a989f6a7493/qt/aqt/addons.py#L1015-L1067">Anki 2.1.54 download path</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Anki 25.09.2 download path</a></li>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/45d3c7214eb3b077e75a250ba6be89acca75f484/button_colours/config.json">Branch 1 palette</a></li>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493/button_colours/config.json">Branch 2 palette</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-the-supplied-labels-and-rating-ids"><h2 id="keep-the-supplied-labels-and-rating-ids">Keep the supplied labels and rating IDs<a class="permalink" href="#keep-the-supplied-labels-and-rating-ids" aria-label="Link to Keep the supplied labels and rating IDs">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Restyling a rating button can preserve the learner's translated label, another add-on's label contribution, and the same rating action.</p>
+<p>Anki starts with translated labels and passes the rating-ID and label pairs through its reviewer filter. Button Colours walks the supplied sequence in order, chooses each colour by the incoming rating ID, and wraps the incoming label. Anki's renderer still uses the original IDs for its button commands, shortcut hints, and due-time labels. Anki 25.09.2 resolves each shortcut hint from the active binding. A preceding companion callback's label text stays inside the added colour markup, although a companion that specifies its own foreground can affect the final colour.</p>
+<p>Test with a translated label and a companion callback that changes one label. Check the visible text and the selected rating after keyboard and mouse activation.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493/button_colours/__init__.py#L15-L35">Preserved order, IDs, and labels</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/b6a7760cb4041cfeb3a2aab757050a989f6a7493/qt/aqt/reviewer.py#L819-L874">Anki 2.1.54 filter and native buttons</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/reviewer.py#L886-L943">Anki 25.09.2 filter and native buttons</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-theme-defaults-when-a-palette-is-incomplete"><h2 id="preserve-theme-defaults-when-a-palette-is-incomplete">Preserve theme defaults when a palette is incomplete<a class="permalink" href="#preserve-theme-defaults-when-a-palette-is-incomplete" aria-label="Link to Preserve theme defaults when a palette is incomplete">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A learner who supplies only one colour can lose the remaining defaults. The add-on can then force dark text onto a dark-theme control.</p>
+<p>Anki merges user settings at the top level. An override of <code>colours-dark</code> replaces that whole object, including its answer-count lists. If the current count's list is absent or empty, the filter returns the incoming tuple unchanged. If the list is nonempty and shorter than the ratings it covers, the filter wraps labels with missing entries in black markup. The source establishes which foreground it requests. Readability depends on the background and any other styling.</p>
+<p>Validate the palette structure and define how individual colour overrides inherit defaults. If a rating has no applicable colour after normalization, pass its label through so the active theme or a companion callback supplies the foreground.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>On a disposable dark-theme profile, save a nonempty one-colour override for the four-answer palette and open a review answer. Inspect the remaining three foregrounds against their actual backgrounds. Test an empty list and an omitted palette key as separate cases, then check whether an earlier companion label remains readable.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankitects/anki/blob/b6a7760cb4041cfeb3a2aab757050a989f6a7493/qt/aqt/addons.py#L679-L689">Anki 2.1.54 top-level config merge</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L706-L716">Anki 25.09.2 top-level config merge</a></li>
+<li><a href="https://github.com/teaqu/anki-button-colours/blob/8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493/button_colours/__init__.py#L8-L33">Theme selection, empty-list pass-through, and black fallback</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="record-the-branch-as-well-as-the-timestamp"><h2 id="record-the-branch-as-well-as-the-timestamp">Record the branch as well as the timestamp<a class="permalink" href="#record-the-branch-as-well-as-the-timestamp" aria-label="Link to Record the branch as well as the timestamp">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Two users can download packages with the same name and update time and receive different theme behaviour. The client version and resolved branch identify which package to inspect.</p>
+<p>AnkiWeb returned the single-palette package to Anki 2.1.49 and the two-palette package to Anki 2.1.54 and 25.09.2. Both branches report the same timestamp. Only a negative maximum triggers the upper-version check in Anki’s compatibility predicate. The positive <code>maxpt=54</code> is consistent with the newer selector receiving branch 2. These results establish delivery and archive contents. They leave desktop operation untested.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&amp;minpt=35&amp;maxpt=-49&amp;bidx=1">Branch 1 release archive</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&amp;minpt=50&amp;maxpt=54&amp;bidx=2">Branch 2 release archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/b6a7760cb4041cfeb3a2aab757050a989f6a7493/qt/aqt/addons.py#L130-L137">Anki 2.1.54 compatibility predicate</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L132-L139">Anki 25.09.2 compatibility predicate</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

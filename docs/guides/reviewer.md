@@ -18,6 +18,8 @@ For a temporary queue action such as Skip, track the cards the action changed an
 
 When restyling the rating buttons, preserve labels supplied by Anki's answer-button filter and derive each shortcut hint from the active binding. Test with a companion hook that changes one label and a rating key that the learner has remapped or disabled. [Advanced Review Bottom Bar case study](../case-studies/case-advanced-review-bottom-bar.md#preserve-answer-button-hooks-and-active-shortcuts)
 
+When styling the supplied rating labels, keep the rating IDs and sequence intact. Test that a companion's label and a translated label survive the styling, and that keyboard and mouse activation still submit the expected rating. [Button Colours case study](../case-studies/case-button-colours.md#keep-the-supplied-labels-and-rating-ids)
+
 If typing is meant to pause automation, bind to the current card render or delegate from a stable reviewer container. Test two consecutive typed-answer cards in one review session. Cancel timers without moving focus out of the input. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#the-typing-listener-belongs-to-the-reviewer-document)
 
 ## Put audio in its proper place

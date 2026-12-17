@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Button Colours (Good, Again)](case-studies/case-button-colours.md) — Rating label composition, incomplete theme palettes, and version-selected archives.
 - [AnkiBrain](case-studies/case-ankibrain.md) — Partial-add recovery, active deck selection, and local engine startup.
 - [AnkiWebView Inspector](case-studies/case-ankiwebview-inspector.md) — Widget layout restoration, keyboard access, and separate context-menu hooks.
 - [Symbols As You Type](case-studies/case-symbols-as-you-type.md) — Profile hook registration, empty settings, and reviewer input handlers.
