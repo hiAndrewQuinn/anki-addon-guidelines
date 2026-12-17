@@ -12,6 +12,7 @@ LEGACY_LINKS = {
     "failure-cases.html": "a-sound-plays-on-the-next-card",
 }
 FINDINGS = {
+    "case-button-colours.html": 3,
     "case-ankibrain.html": 3,
     "case-ankiwebview-inspector.html": 3,
     "case-symbols-as-you-type.html": 4,
@@ -57,7 +58,11 @@ def check_layout(page, filename, viewport_width):
     if filename == "case-ankibrain.html":
         expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(2)
 
-    if filename in {"case-ankiwebview-inspector.html", "case-symbols-as-you-type.html"}:
+    if filename in {
+        "case-ankiwebview-inspector.html",
+        "case-button-colours.html",
+        "case-symbols-as-you-type.html",
+    }:
         expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(1)
 
     if filename == "case-review-heatmap.html":

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "2494384865",
+  "title": "Button Colours (Good, Again)",
+  "guide": "docs/case-studies/case-button-colours.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/2494384865",
+  "source_url": "https://github.com/teaqu/anki-button-colours",
+  "source_commit": "8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/2494384865?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&minpt=50&maxpt=54&bidx=2",
+    "asset": "Button_Colours_Good_Again.ankiaddon",
+    "version": null,
+    "timestamp": "2022-09-27T10:18:23Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "7e587cfedefc2bf378c6e5560784d338c97adb6c87d041c92ca79f9916e0204b",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 2,
+    "min_point_version": 50,
+    "max_point_version": 54,
+    "source_commit": "8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493",
+    "source_match": "verified",
+    "match_normalization": "CRLF to LF",
+    "additional_downloads": [
+      {
+        "origin_url": "https://ankiweb.net/shared/download/2494384865?v=2.1&p=49",
+        "resolved_url": "https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&minpt=35&maxpt=-49&bidx=1",
+        "asset": "Button_Colours_Good_Again.ankiaddon",
+        "version": null,
+        "timestamp": "2022-09-27T10:18:23Z",
+        "retrieved_on": "2026-12-17",
+        "sha256": "d08b8ca308bd64c1d0d2935fdd8183d806f01b7c7314aa322beaaa7367aaff21",
+        "selector": {
+          "anki_version": "2.1.49",
+          "point_version": 49
+        },
+        "branch_index": 1,
+        "min_point_version": 35,
+        "max_point_version": -49,
+        "source_commit": "45d3c7214eb3b077e75a250ba6be89acca75f484",
+        "source_match": "verified",
+        "match_normalization": "CRLF to LF"
+      },
+      {
+        "origin_url": "https://ankiweb.net/shared/download/2494384865?v=2.1&p=54",
+        "resolved_url": "https://ankiweb.net/svc/shared/download-addon/2494384865?t=1664273903&minpt=50&maxpt=54&bidx=2",
+        "asset": "Button_Colours_Good_Again.ankiaddon",
+        "version": null,
+        "timestamp": "2022-09-27T10:18:23Z",
+        "retrieved_on": "2026-12-17",
+        "sha256": "7e587cfedefc2bf378c6e5560784d338c97adb6c87d041c92ca79f9916e0204b",
+        "selector": {
+          "anki_version": "2.1.54",
+          "point_version": 54
+        },
+        "branch_index": 2,
+        "min_point_version": 50,
+        "max_point_version": 54,
+        "source_commit": "8dcd2aa804d7834e4ca7622dcf0dff2d6fa46493",
+        "source_match": "verified",
+        "match_normalization": "CRLF to LF"
+      }
+    ]
+  },
+  "runtime": null,
+  "initial_base": "eb2b33dcd107f1d32c41423810af01702e2d4dc6",
+  "submission_base": "eb2b33dcd107f1d32c41423810af01702e2d4dc6",
+  "guide_changes": [
+    "docs/guides/reviewer.md",
+    "docs/guides/storage.md",
+    "docs/guides/updates.md"
+  ]
+}

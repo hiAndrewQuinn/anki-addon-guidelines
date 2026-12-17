@@ -8,6 +8,8 @@ Prefer AnkiWeb's update mechanism when you publish there. Keep package identity 
 
 For AnkiWeb, request the add-on at the Anki versions around each support boundary. Record the SHA-256 and the compatibility metadata returned by the channel alongside the archive manifest. A single listing and filename can serve different packages. Install and restart with the selected archive to verify feature behavior. [Review Heatmap case study](../case-studies/case-review-heatmap.md#check-the-archive-served-by-each-channel)
 
+Compare version-selected archives by hash even when AnkiWeb reports the same filename and modification time. Record the selector and resolved branch for each download so a user can identify which defaults and features they received. [Button Colours case study](../case-studies/case-button-colours.md#record-the-branch-as-well-as-the-timestamp)
+
 Replay the download request each supported client actually sends, including its user agent and any version selector. Compare the returned archive’s own startup requirements with the channel’s declared range before testing installation. [AnkiConnect case study](../case-studies/case-anki-connect.md#check-the-download-path-older-clients-actually-use)
 
 In a local package manifest, a positive `max_point_version` reports a tested-through version. Anki’s compatibility check enforces a hard ceiling when the value is negative. Check the generated manifest and the channel’s effective metadata when you intend to cap support. [Anki Add-on Template case study](../case-studies/case-abdnh-anki-addon-template.md#verify-the-manifest-ceiling)
