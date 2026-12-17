@@ -31,6 +31,12 @@ For an edit that replaces generated media, stage the new files under fresh names
 
 [Anki undo guidance](https://forums.ankiweb.net/t/add-on-porting-notes-for-anki-2-1-45/11212#undoredo-4) · [Anki collection APIs](https://docs.ankiweb.net/addons/the-anki-module)
 
+## Confirm the scope of bulk edits
+
+When users select notes of different types, define how the field picker chooses its fields. Before replacing content, show how many selected notes have the chosen field and how many will be skipped. Recheck that scope in the collection operation and ask for fresh confirmation if the approved set changes. Test the same mixed selection in both orders and verify the prompt, changed notes, and Undo. [Batch Editing case study](../case-studies/case-batch-editing.md#confirm-the-notes-eligible-for-replacement)
+
+For a bulk edit with attachments, decide what Cancel and Undo do to the media file. If Cancel promises to discard the attachment, stage it until confirmation. Count imports per attachment and use the filename returned by the media API for every note that references it. Test canceling after attachment and undoing a confirmed edit. [Batch Editing attachment example](../case-studies/case-batch-editing.md#give-attachment-import-one-owner)
+
 ## Verify inline edits
 
 Use a supported collection update for the note or card the user edited. Refresh the table and any open editor after the update succeeds. Verify persistence by fetching a fresh object by ID after the operation and reopening the view. Exercise Undo separately for each editable column that has its own update path. [Advanced Browser case study](../case-studies/case-advanced-browser.md#confirm-inline-edits-at-the-collection-boundary)

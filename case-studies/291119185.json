@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "291119185",
+  "title": "Batch Editing",
+  "guide": "docs/case-studies/case-batch-editing.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/291119185",
+  "source_url": "https://github.com/glutanimate/batch-editing",
+  "source_commit": "57b7593941dd75b01eedd6577587ec21cce012c3",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/291119185?v=2.1&p=231001",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/291119185?t=1698280702&minpt=49&maxpt=231000&bidx=1",
+    "asset": "Batch_Editing.ankiaddon",
+    "version": "v0.4.0",
+    "timestamp": "2023-10-26T00:38:22Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "3e42d4f586282aa13885485083dcbf5fce7878326099de0f7178f3fe25684b00",
+    "selector": {
+      "anki_version": "23.10.1",
+      "point_version": 231001
+    },
+    "branch_index": 1,
+    "min_point_version": 49,
+    "max_point_version": 231000,
+    "manifest_mod": "2023-10-26T00:14:12Z",
+    "github": {
+      "origin_url": "https://github.com/glutanimate/batch-editing/releases/download/v0.4.0/batch-editing-v0.4.0-qt5%2Bqt6.ankiaddon",
+      "asset": "batch-editing-v0.4.0-qt5+qt6.ankiaddon",
+      "version": "v0.4.0",
+      "timestamp": "2023-10-26T00:16:49Z",
+      "retrieved_on": "2026-12-17",
+      "sha256": "3d46f4587772cb9d009680791d2ce1db04617d5364f56c7f1d9fb0ae339cb115",
+      "source_match": "partial"
+    },
+    "archive_comparison": {
+      "tracked_matches": 10,
+      "generated_members": [
+        "manifest.json",
+        "gui/resources/__init__.py"
+      ],
+      "members_differing_between_channels": [
+        "manifest.json"
+      ]
+    }
+  },
+  "runtime": null,
+  "initial_base": "8a802c044b34b5681715b21986e630ded4221851",
+  "submission_base": "8a802c044b34b5681715b21986e630ded4221851",
+  "guide_changes": [
+    "docs/guides/recovery.md"
+  ]
+}
