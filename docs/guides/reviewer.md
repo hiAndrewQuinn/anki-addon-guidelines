@@ -14,9 +14,13 @@ Review is a latency-sensitive workflow. Observe through hooks, keep the callback
 
 Test an interface-only feature by comparing scheduling data and review history immediately before and after invoking the feature on the same card. A normal answer or a change to the review queue needs a separate test.
 
+If typing is meant to pause automation, bind to the current card render or delegate from a stable reviewer container. Test two consecutive typed-answer cards in one review session. Cancel timers without moving focus out of the input. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#the-typing-listener-belongs-to-the-reviewer-document)
+
 ## Put audio in its proper place
 
 For user-owned, portable audio, attach a standard Anki sound file to a note. That lets the card use Anki's playback preferences and native Replay Audio. For a transient add-on preview, use an explicit control and avoid interrupting audio already playing. Check the render identity before both accepting a webview command and using a background result. A card ID alone can repeat when the same card is rendered again.
+
+Check whether a playback helper replaces queued clips even when the learner has disabled interruption of the current clip. For a timed reminder, use a visual cue or wait until the player is idle. Test the reminder while the first of two queued card clips is playing. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#a-timer-alert-replaces-queued-card-audio)
 
 The worked add-on offers a separate click-to-play sample with no shortcut and keeps its bundled example offline. It leaves the native Replay Audio command for the card's own sounds. Test an answer flip, a resumed card, a busy audio player, and a pending result after you leave review.
 

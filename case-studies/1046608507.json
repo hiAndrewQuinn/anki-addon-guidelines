@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1046608507",
+  "title": "Speed Focus Mode",
+  "guide": "docs/case-studies/case-speed-focus-mode.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1046608507",
+  "source_url": "https://github.com/glutanimate/speed-focus-mode",
+  "source_commit": "4431b1e2a48de53fa12eccf104357c9d5465ffab",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1046608507?v=2.1&p=55",
+    "additional_origin_url": "https://ankiweb.net/shared/download/1046608507?v=2.1&p=65",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1046608507?t=1671189874&minpt=55&maxpt=55&bidx=1",
+    "asset": "Speed_Focus_Mode_auto-alert_auto-reveal_auto-answer.ankiaddon",
+    "version": "v1.0.0",
+    "timestamp": "2022-12-16T11:24:34Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "cfd3c36064ed677e6ee4a6a394e4d427f367c1592fc3902e9124975cb757e6cd",
+    "branch_index": 1,
+    "min_point_version": 55,
+    "max_point_version": 55,
+    "manifest_mod": 1671189093
+  },
+  "additional_release": {
+    "origin_url": "https://github.com/glutanimate/speed-focus-mode/releases/download/v0.4.0-beta.1/speed-focus-mode-v0.4.0-beta.1-anki21.ankiaddon",
+    "asset": "speed-focus-mode-v0.4.0-beta.1-anki21.ankiaddon",
+    "version": "v0.4.0-beta.1",
+    "timestamp": "2019-06-28T22:36:17Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "12f34ee9c3976f2042dbe142d2b5a24581bf25e2cb0671fcfa94a1eb954834c3",
+    "source_commit": "51f709fef159ba653fabd5926868d3bdcb594e24"
+  },
+  "runtime": null,
+  "initial_base": "278b8894193cf21526245a8f773674e88bfc1518",
+  "submission_base": "278b8894193cf21526245a8f773674e88bfc1518",
+  "guide_changes": [
+    "docs/guides/reviewer.md",
+    "docs/guides/updates.md"
+  ]
+}
