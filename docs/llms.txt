@@ -283,7 +283,7 @@ This example assumes it lives in the add-on's top-level module. For migration, b
 
 ## Keep dependencies inside the package
 
-Prefer the standard library and Anki's supported APIs when they fit. Pin and audit the dependencies you ship. For vendored pure-Python code, use package-relative imports under your own namespace, and check its transitive imports as well. If a library depends on absolute imports, use a properly namespaced build or choose a library that can be isolated.
+Prefer the standard library and Anki's supported APIs when they fit. Pin and audit the dependencies you ship. For vendored pure-Python code, use package-relative imports under your own namespace, and check its transitive imports as well. If a library depends on absolute imports, use a properly namespaced build or choose a library that can be isolated. If you still put a shared folder on `sys.path`, check both directions: report a copy that another add-on imported first, and compare your bundle with the host's own pinned dependencies, which Anki may import lazily after your add-on. [Tsunagi case study](case-studies/case-tsunagi.md#shared-vendored-libraries-reach-every-add-on)
 
 Use `aqt.qt` for Qt imports. If you claim support for both Qt families, check differences in enums and generated forms on the actual builds. A native dependency adds a Python ABI, OS, and architecture support matrix. Test the shipped artifact on each claimed target and handle unsupported environments with an actionable message.
 
@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Tsunagi](case-studies/case-tsunagi.md) — Local server Host and origin checks, shared vendored libraries, patch teardown, and add-on action providers.
 - [AJT Autocopy](case-studies/case-ajt-autocopy.md) — Nonblank clipboard copies, independent monitoring controls, and Browser search history.
 - [ImageResizer](case-studies/case-image-resizer.md) — Editor paste formats, clipboard ownership, and startup settings validation.
 - [Advanced Review Bottom Bar](case-studies/case-advanced-review-bottom-bar.md) — Skip restoration, rating-button hooks, and preset validation.

@@ -36,6 +36,7 @@
           <ul>
             <li><a href="#trace-the-data"><span>Trace the data</span></a></li>
 <li><a href="#keep-the-network-optional-where-it-can-be"><span>Keep the network optional where it can be</span></a></li>
+<li><a href="#guard-a-local-server"><span>Guard a local server</span></a></li>
 <li><a href="#review-what-you-publish"><span>Review what you publish</span></a></li>
           </ul>
         </nav>
@@ -84,6 +85,9 @@
 <section class="chapter" aria-labelledby="keep-the-network-optional-where-it-can-be"><h2 id="keep-the-network-optional-where-it-can-be">Keep the network optional where it can be<a class="permalink" href="#keep-the-network-optional-where-it-can-be" aria-label="Link to Keep the network optional where it can be">#</a></h2>
 <p>For a network feature, disclose the recipient and show which fields or files will be sent before sending them. Require an explicit action to initiate the transfer. Give requests timeouts and bounded retries, and validate replies before they reach the collection. Keep useful local features available offline.</p>
 <p>Store long-lived credentials in an OS credential store where practical. Exclude note bodies, access tokens, and raw service responses from diagnostics. Provide the operation name, add-on and Anki versions, stage, error category, and counts when those are sufficient to investigate a problem.</p>
+</section>
+<section class="chapter" aria-labelledby="guard-a-local-server"><h2 id="guard-a-local-server">Guard a local server<a class="permalink" href="#guard-a-local-server" aria-label="Link to Guard a local server">#</a></h2>
+<p>A local HTTP server inside Anki is reachable by any program on the computer and by every web page the user opens, including Anki's own webviews. Bind to loopback by default. Before checking keys or the CORS allowlist, require a single well-formed <code>Host</code> header that names <code>localhost</code>, a loopback address, or a name the user configured, so a rebinding domain that resolves to 127.0.0.1 is refused. Refuse unknown origins before the handler runs instead of only hiding the response. Treat the origin of Anki's media server as card content: shared-deck templates run JavaScript there. Test the refusals with a synthetic rebinding host and the media server origin, and confirm that no handler ran. <a href="../case-studies/case-tsunagi.html#check-the-host-header-and-ankis-own-page-origin">Tsunagi case study</a></p>
 </section>
 <section class="chapter" aria-labelledby="review-what-you-publish"><h2 id="review-what-you-publish">Review what you publish<a class="permalink" href="#review-what-you-publish" aria-label="Link to Review what you publish">#</a></h2>
 <p>Build the archive from a defined set of shipping files. Keep lockfiles and source available for bundled dependencies, document who built native artifacts, and test the exact archive users will receive. Check the archive for local settings, private test data, hidden files, and credentials. Prefer an explicit update channel and keep executable downloads out of startup and review hooks.</p>

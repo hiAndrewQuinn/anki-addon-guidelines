@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Serve a local HTTP API for the collection from inside Anki, alongside other add-ons, browser pages, and card templates.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-tsunagi.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Tsunagi · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-tsunagi.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Tsunagi</h1>
+        <p class="summary">Serve a local HTTP API for the collection from inside Anki, alongside other add-ons, browser pages, and card templates.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#check-the-host-header-and-ankis-own-page-origin"><span>Check the Host header and Anki&#x27;s own page origin</span></a></li>
+<li><a href="#shared-vendored-libraries-reach-every-add-on"><span>Shared vendored libraries reach every add-on</span></a></li>
+<li><a href="#make-a-patch-of-a-host-function-inert-after-teardown"><span>Make a patch of a host function inert after teardown</span></a></li>
+<li><a href="#let-other-add-ons-offer-actions-without-importing-you"><span>Let other add-ons offer actions without importing you</span></a></li>
+<li><a href="#keep-tested-versions-and-ankiweb-bounds-in-step"><span>Keep tested versions and AnkiWeb bounds in step</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Tsunagi">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Tsunagi runs a FastAPI and Uvicorn server inside Anki Desktop. It implements the AnkiConnect actions as well as its own <code>/v1</code> API with per-app keys and roles, an event stream, and actions that other add-ons can offer. This study checks the published archive against its source and the official packages of its bundled libraries, then traces the request boundary, library loading, and host patches in Anki 26.11. The evidence comes from source and archive inspection.</p>
+</div>
+
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>_Tsunagi_-_Modern_AnkiConnect_alternative.ankiaddon</code>, ID <code>666370974</code>, retrieved 2026-12-17 with selector <code>p=261100</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>0</code>, <code>minpt=260800</code>, <code>maxpt=260904</code>, modification time <code>2026-12-05T22:04:44Z</code></td>
+</tr>
+<tr>
+<td>GitHub package</td>
+<td><code>tsunagi-0.7.10.ankiaddon</code>, tag <code>v0.7.10</code>, published <code>2026-12-05T22:03:54Z</code>, retrieved 2026-12-17</td>
+</tr>
+<tr>
+<td>SHA-256 (both channels)</td>
+<td><code>fb6c7ed0413bc62990f6966f6d7fdd4376db6d0f26fd22385981983dc9ae9c8a</code></td>
+</tr>
+</tbody>
+</table>
+<p>The two channels serve the same bytes, and the hash matches the <code>.sha256</code> file attached to the release. The archive holds 600 files. Of the 121 first-party files, 120 match tag commit <code>7a1e89d982c49276173cf24d0defbb52cc3b071b</code> byte for byte, and <code>manifest.json</code> differs only by a generated <code>human_version</code> field. The 16 files under <code>tsunagi/_kiso/</code> match <code>src/kiso/</code> in the author's Kiso build tool at commit <code>1ca42761fabeaa14d75bb4603568d571d4d520ec</code>. A generated <code>VERSION</code> file makes 17. The other 462 files under <code>lib/shared/</code> match the official PyPI wheels of 17 pure-Python distributions byte for byte. They include FastAPI 0.125.0, Starlette 0.50.0, Pydantic 1.10.22, and Uvicorn 0.30.6. The wheels' <code>METADATA</code>, <code>WHEEL</code>, <code>RECORD</code>, and entry-point files were left out, and nothing else is unaccounted for. The archive contains no compiled extensions or bytecode. The repository commits two <code>.pyc</code> files for empty modules, and the release leaves them out.</p>
+<p>The release workflow calls Kiso's reusable workflow at <code>@main</code>, so the build steps are those of the Kiso revision that was current on the release date. The newest Kiso commit predates the release. The shipped config binds to <code>127.0.0.1</code> and gives keyless local requests the <code>default</code> role, which matches AnkiConnect's access. Keyless remote requests get no access. Anki 26.11 builds the download request from its integer version and reads the branch, bounds, and modification time from the redirected URL.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/666370974">AnkiWeb listing</a></li>
+<li><a href="https://ankiweb.net/shared/download/666370974?v=2.1&amp;p=261100">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/666370974?t=1796508284&amp;minpt=260800&amp;maxpt=260904&amp;bidx=0">Resolved branch 0 archive</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/releases/tag/v0.7.10">GitHub release</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/tree/7a1e89d982c49276173cf24d0defbb52cc3b071b">Tagged source tree</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/.github/workflows/release.yml">Release workflow</a></li>
+<li><a href="https://github.com/mcgrizzz/Kiso/tree/1ca42761fabeaa14d75bb4603568d571d4d520ec/src/kiso">Kiso source revision</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/config.json">Shipped settings</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/addons.py#L1112-L1150">Anki 26.11 download request and response metadata</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="check-the-host-header-and-ankis-own-page-origin"><h2 id="check-the-host-header-and-ankis-own-page-origin">Check the Host header and Anki&#x27;s own page origin<a class="permalink" href="#check-the-host-header-and-ankis-own-page-origin" aria-label="Link to Check the Host header and Anki&#x27;s own page origin">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A web page can try to reach a local API through a domain that resolves to 127.0.0.1, a technique called DNS rebinding. Card templates from a shared deck run JavaScript inside Anki. Rejecting both keeps the collection API available to the tools the user chose.</p>
+<p>Before the CORS allowlist or the permission handshake, the middleware accepts exactly one well-formed <code>Host</code> header. It must name <code>localhost</code>, a loopback address, a name the user listed in <code>allowed_hosts</code>, or the configured bind address. Other values get a 403. When the server is bound to loopback, a raw IP host is accepted only if it is itself loopback. A domain is accepted only by name. Unknown origins are refused outright, so a cross-origin write fails before any handler runs instead of only having its response hidden from the page. The AnkiConnect endpoint and the permission request path accept any origin at this layer and check it in their handlers, as AnkiConnect does.</p>
+<p>At server start, Tsunagi records the origin of Anki's media server, which serves the reviewer, editor, and add-on pages. While the <code>anki_page_scripts</code> gate is off, which is the shipped default, requests from that origin are refused, even when the allowlist contains <code>"*"</code> or relies on the <code>http://localhost</code> rule. Both handlers apply the same rule, so a card template can neither call the AnkiConnect endpoint nor ask for access. An explicit allowlist entry for the exact origin overrides the gate. A local server can copy this order of checks: validate <code>Host</code>, treat Anki's own webview origin as untrusted card content, and then apply the allowlist and keys. Test it with a synthetic rebinding host and a request with the media server origin, and confirm that both are refused before a handler runs.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/http/middleware.py#L282-L325">Host validation</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/http/middleware.py#L328-L397">CORS refusal and preflight</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/app.py#L511">Media server origin</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/settings.py#L71-L74">Origin rules</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/settings.py#L190-L210">Allowlist precedence</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/http/compat/ankiconnect.py#L98-L100">AnkiConnect endpoint check</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="shared-vendored-libraries-reach-every-add-on"><h2 id="shared-vendored-libraries-reach-every-add-on">Shared vendored libraries reach every add-on<a class="permalink" href="#shared-vendored-libraries-reach-every-add-on" aria-label="Link to Shared vendored libraries reach every add-on">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Compatibility risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Tsunagi's bundled libraries become the default copy for every add-on and lazy Anki import loaded after it. Another add-on that expects a different version of one of these packages can get Tsunagi's version without any error at import time.</p>
+<p>The root <code>__init__.py</code> calls Kiso's <code>add_to_path</code>, which inserts <code>lib/shared</code> at position 0 of <code>sys.path</code> for the whole Anki process. Python reuses a module that is already imported, so a copy imported earlier by another add-on stays in use. Tsunagi handles that direction well. It logs each clash with the owning file, checks again once all add-ons have loaded, and refuses to start when FastAPI, Starlette, Pydantic, or Uvicorn come from a different version. The refusal names the add-on responsible.</p>
+<p>The opposite direction is not reported. A later <code>import pydantic</code> in another add-on that does not namespace its own copy gets Pydantic 1.10.22 from Tsunagi's folder. The bundle overlaps with Anki 26.11's own locked dependencies: <code>attrs</code> 24.3.0 against 26.1.0, <code>idna</code> 3.20 against 3.19, and <code>anyio</code> 4.15.1 against 4.14.2. Anki imports <code>jsonschema</code> lazily when it reads an add-on manifest or saves add-on config, and <code>jsonschema</code> depends on <code>attrs</code>. When a library such as FastAPI only works with absolute imports, a namespaced build is preferable. Otherwise, check both directions: report a clash after load, and compare the bundle with the host's own pinned versions for each supported Anki release.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>If nothing imported <code>attrs</code> before Tsunagi loaded, Anki's first <code>jsonschema</code> import may resolve <code>attrs</code> from Tsunagi's folder. In a disposable Anki 26.11 profile with Tsunagi and a synthetic add-on, save the synthetic add-on's config, then log <code>attrs.__file__</code> and <code>attrs.__version__</code>. Repeat with Tsunagi disabled, and with a second synthetic add-on that imports its own Pydantic 2 copy without a namespace.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/__init__.py#L11-L67">Path setup and clash checks</a></li>
+<li><a href="https://github.com/mcgrizzz/Kiso/blob/1ca42761fabeaa14d75bb4603568d571d4d520ec/src/kiso/vendor.py#L20-L25">Kiso path insertion</a></li>
+<li><a href="https://github.com/mcgrizzz/Kiso/blob/1ca42761fabeaa14d75bb4603568d571d4d520ec/src/kiso/vendor.py#L67-L115">Kiso clash detection and refusal</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/addons.py#L430-L432">Anki lazy imports of jsonschema</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/uv.lock">Anki 26.11 dependency lock</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="make-a-patch-of-a-host-function-inert-after-teardown"><h2 id="make-a-patch-of-a-host-function-inert-after-teardown">Make a patch of a host function inert after teardown<a class="permalink" href="#make-a-patch-of-a-host-function-inert-after-teardown" aria-label="Link to Make a patch of a host function inert after teardown">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Teardown risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Tsunagi can be switched off and reloaded while Anki runs. If another add-on wraps the same Anki function afterward, the old replacement stays in that chain and can call into Qt objects that have already been deleted.</p>
+<p>To avoid a redraw after each API write while Anki is minimized or in the background, Tsunagi replaces <code>aqt.main.current_window</code> with a function that returns <code>None</code> for the main window when nobody can see it. It also starts a timer that redraws once the window is visible again. Only <code>aqt.main</code>'s own callers see the replacement, such as <code>on_operation_did_execute</code>. The Browser imports its own reference. Teardown restores the original only if the module still holds Tsunagi's function, which correctly leaves a later wrapper in place.</p>
+<p>In that case, the wrapper still calls Tsunagi's function, while teardown has already scheduled the timer for deletion. Tsunagi's function still reads the live setting and calls <code>owed.start()</code>. Once Qt has deleted the timer, PyQt raises <code>RuntimeError</code> inside Anki's operation handler. When restoration can be refused, add a disabled flag that the replacement checks first and passes through to the original. Then clean up the Qt objects. Test teardown with a companion wrapper installed after the patch, with the main window minimized, and run a collection operation.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile, install a synthetic add-on that wraps <code>aqt.main.current_window</code> when Tsunagi's profile hook runs. Switch Tsunagi off from its settings, minimize the main window, and change a synthetic note through the collection operation queue. The expected failure is a <code>RuntimeError</code> about a deleted C/C++ object. With a disabled flag in place, the operation should finish and the deck list should redraw when the window is restored.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/anki_fixes.py#L28-L86">Patch, timer, and conditional undo</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/feature.py#L40-L60">Install and teardown</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/main.py#L74">Anki main-window import</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/main.py#L852-L866">Anki operation redraw</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/utils.py#L1032-L1036">Anki current window</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="let-other-add-ons-offer-actions-without-importing-you"><h2 id="let-other-add-ons-offer-actions-without-importing-you">Let other add-ons offer actions without importing you<a class="permalink" href="#let-other-add-ons-offer-actions-without-importing-you" aria-label="Link to Let other add-ons offer actions without importing you">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Another add-on can expose its own features through Tsunagi's API without knowing Tsunagi's folder name or load order. Each action stays off until the user enables it and an app is granted it.</p>
+<p>Providers register on a named legacy hook, <code>tsunagi.register</code>. Tsunagi runs that hook from profile open, after Anki's add-on manager has imported every add-on. Anki's <code>runHook</code> removes a callback that raises and stops the dispatch, so Tsunagi runs the hook again until a pass completes, which keeps one failing provider from hiding the others. Reads require <code>read:addons</code>. Any other action requires the user to enable it at its declared impact (<code>read</code>, <code>undoable</code>, or <code>destructive</code>). The app also needs a grant for that item or the whole <code>addon</code> area, which the built-in <code>default</code> role does not include. Relabeling an action's impact disables it until the user enables it again. A destructive action can request a backup first. This pattern suits optional integrations that cross add-on boundaries: use a string hook, retry when a callback fails, and gate each effect separately.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/addon_actions.py#L1-L22">Provider contract</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/addon_actions.py#L210-L229">Collection after load</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/adapters/addon_actions.py#L262-L269">Per-item status</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/tsunagi/shared/permissions.py#L46-L55">Built-in roles</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/pylib/anki/hooks.py#L30-L39">Anki legacy hook dispatch</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/docs/addon_providers.md">Provider documentation</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-tested-versions-and-ankiweb-bounds-in-step"><h2 id="keep-tested-versions-and-ankiweb-bounds-in-step">Keep tested versions and AnkiWeb bounds in step<a class="permalink" href="#keep-tested-versions-and-ankiweb-bounds-in-step" aria-label="Link to Keep tested versions and AnkiWeb bounds in step">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A user on Anki 26.11 receives the same package as a 26.09 user, although the AnkiWeb branch still lists 26.09.4 as the newest tested version. The record of what was actually tested lives elsewhere.</p>
+<p>The resolved AnkiWeb URL reports <code>maxpt=260904</code>. In Anki 26.11, a positive maximum records the newest tested version and does not block installation. Only a negative value sets an upper bound. Tsunagi's repository keeps a closed <code>Anki watch</code> issue for each release it has tested, including 26.11 on 2026-12-09 and 26.12b1. The repository's listing notes still show the 26.08.0 to 26.09.4 branch. When a scheduled check moves the tested range, update the AnkiWeb branch at the same time so users and reviewers can see it in Anki.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankitects/anki/blob/3bd448040c3dd432134fa2e0284dd9a703b0b726/qt/aqt/addons.py#L129-L136">Anki compatibility check</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/docs/ankiweb.md?plain=1#L34-L43">AnkiWeb branch notes</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/issues/69">Anki 26.11 test record</a></li>
+<li><a href="https://github.com/mcgrizzz/Tsunagi/blob/7a1e89d982c49276173cf24d0defbb52cc3b071b/.github/workflows/anki-watch.yml">Scheduled Anki checks</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
