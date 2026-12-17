@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow selected note fields to the system clipboard and clipboard text into Browser search.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-ajt-autocopy.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of AJT Autocopy · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-ajt-autocopy.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of AJT Autocopy</h1>
+        <p class="summary">Follow selected note fields to the system clipboard and clipboard text into Browser search.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#preserve-the-clipboard-when-there-is-nothing-to-copy"><span>Preserve the clipboard when there is nothing to copy</span></a></li>
+<li><a href="#distinguish-clipboard-reading-from-clipboard-writing"><span>Distinguish clipboard reading from clipboard writing</span></a></li>
+<li><a href="#resolve-the-note-that-the-editor-actually-loaded"><span>Resolve the note that the editor actually loaded</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of AJT Autocopy">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>AJT Autocopy copies selected note fields when a review question or answer appears, a Browser row changes, or an editor loads a note. Its optional clipboard monitor goes in the other direction and starts a Browser search from clipboard text. This study compares both release archives and traces the hooks and Browser behavior in Anki 26.09.5. The evidence comes from source and archive inspection.</p>
+</div>
+
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>AJT_Autocopy_.ankiaddon</code>, ID <code>1995103628</code>, retrieved 2026-12-17 with selector <code>p=260905</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>4</code>, <code>minpt=260900</code>, <code>maxpt=260909</code>, modification time <code>2026-10-20T20:18:45Z</code></td>
+</tr>
+<tr>
+<td>AnkiWeb SHA-256</td>
+<td><code>d32f95e15427290a81eb4962e867c663f32937efdcd0baae57d1ca06071de11a</code></td>
+</tr>
+<tr>
+<td>GitHub package</td>
+<td><code>autocopy.ankiaddon</code>, tag <code>v26.10.20.0</code>, published <code>2026-10-20T20:19:17Z</code>, retrieved 2026-12-17</td>
+</tr>
+<tr>
+<td>GitHub SHA-256</td>
+<td><code>57a8949d878235ffb82b5069ad68e4c0efb89b7613c678302d700c4ca1384e7f</code></td>
+</tr>
+</tbody>
+</table>
+<p>Both archives contain seven add-on files that match tag commit <code>74c18d03b9145c90405c254dd8bb6ed7b2182ace</code> and nineteen bundled files that match its pinned <code>ajt_common</code> commit <code>5c3551dccd354b8a4b513f22add4cff92b9f09bc</code>, byte for byte. Directory entries were skipped. The AnkiWeb archive has no manifest. The only extra file in the GitHub archive is the generated manifest, which names the package <code>AJT Autocopy</code> and records <code>mod=1792527553</code>. Anki 26.09.5 builds the request from its integer version and reads the branch, bounds, and modification time from the redirected URL. These channel details describe delivery. Desktop compatibility remains untested.</p>
+<p>The shipped config enables copying with <code>activated=true</code>. It copies <code>SentKanji</code>, <code>VocabKanji</code>, and <code>VocabDef</code> in that order. The question and Browser selection triggers are enabled. The answer and editor-load triggers and clipboard monitor are disabled. The inspected callbacks read note fields and work with the clipboard and search UI. Settings writes go through the add-on config manager.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1995103628">AnkiWeb listing</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/addons.py#L1112-L1166">Anki 26.09.5 download request and response metadata</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/pylib/anki/utils.py#L303-L324">Anki version encoding</a></li>
+<li><a href="https://ankiweb.net/shared/download/1995103628?v=2.1&amp;p=260905">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1995103628?t=1792527525&amp;minpt=260900&amp;maxpt=260909&amp;bidx=4">Resolved branch 4 archive</a></li>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/releases/tag/v26.10.20.0">GitHub release</a></li>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/tree/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy">Package tree and dependency pin</a></li>
+<li><a href="https://github.com/Ajatt-Tools/ajt_common/tree/5c3551dccd354b8a4b513f22add4cff92b9f09bc">Bundled dependency revision</a></li>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/config.json">Shipped settings</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-the-clipboard-when-there-is-nothing-to-copy"><h2 id="preserve-the-clipboard-when-there-is-nothing-to-copy">Preserve the clipboard when there is nothing to copy<a class="permalink" href="#preserve-the-clipboard-when-there-is-nothing-to-copy" aria-label="Link to Preserve the clipboard when there is nothing to copy">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A card with missing, blank, or media-only fields can leave the learner’s previous clipboard contents available for the next paste.</p>
+<p>The copy controller registers separate question, answer, Browser row, and editor-load callbacks. It skips missing fields, strips Anki media references, converts the remaining HTML with Qt, and joins the fields in configured order. It writes plain text to the normal system clipboard only when copying is enabled and at least one non-whitespace character remains. Replacing the clipboard with useful text is the feature’s intended effect. For similar features, keep the blank guard after conversion and test both a blank result and a multiline result so suppression does not alter text the user intended to copy.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/main.py#L23-L40">Conversion and clipboard writes</a></li>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/main.py#L65-L106">Blank guard and hook registration</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/pylib/anki/media.py#L160-L166">Anki media stripping</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/tools/genhooks_gui.py#L93-L151">Anki reviewer hook definitions</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="distinguish-clipboard-reading-from-clipboard-writing"><h2 id="distinguish-clipboard-reading-from-clipboard-writing">Distinguish clipboard reading from clipboard writing<a class="permalink" href="#distinguish-clipboard-reading-from-clipboard-writing" aria-label="Link to Distinguish clipboard reading from clipboard writing">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Pausing automatic copies leaves the optional clipboard monitor running if the user enabled it. Copying text in another app can replace an existing Browser search and add the query to the active profile’s search history.</p>
+<p>The menu toggle changes <code>activated</code>, which is checked on the copy side. The monitor separately checks <code>clipboard_monitor</code>, clipboard mode, and whether Anki’s main window or a registered dialog is active. When its checks pass, it skips strings starting with <code>file://</code>, opens or reuses the Browser, requests window activation, replaces the search text, and invokes the host search handler. Anki 26.09.5 takes the <code>onSearchActivated()</code> path, which adds a normalized query to the profile’s history after successful normalization. Give the two directions distinct controls and explain the effects on the current query, focus, and history where monitoring is enabled.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>When a Browser already has a query, copying synthetic text in another app with monitoring enabled may bring the Browser forward as it changes the query. In a disposable profile, compare focus, query, and history with monitoring off and on. Repeat with outgoing copies paused to exercise the two switches independently.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/menus.py#L39-L54">Copy toggle</a></li>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/clipboard_monitor.py#L11-L44">Clipboard monitoring and Browser dispatch</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/browser/browser.py#L500-L547">Anki search and profile search history</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="resolve-the-note-that-the-editor-actually-loaded"><h2 id="resolve-the-note-that-the-editor-actually-loaded">Resolve the note that the editor actually loaded<a class="permalink" href="#resolve-the-note-that-the-editor-actually-loaded" aria-label="Link to Resolve the note that the editor actually loaded">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> An editor hook can still fire after the host changes how it represents the current note. Reading the old attribute alone would skip copies in the newer editor.</p>
+<p>The handler checks the editor event setting before resolving a note. It uses the legacy editor’s note object when available and fetches by <code>nid</code> from the open collection for NewEditor. In Anki 26.09.5, NewEditor sets its ID before dispatching the load hook and skips dispatch on the empty-note path. With the editor event enabled, the fetch can still happen when outgoing copying is paused because the outgoing gate runs later. If copying is the callback’s only job, check both switches before the lookup. Exercise the legacy object and ID-based paths with an enabled event, and confirm the disabled paths avoid unnecessary collection reads.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/Ajatt-Tools/autocopy/blob/74c18d03b9145c90405c254dd8bb6ed7b2182ace/autocopy/main.py#L43-L85">Legacy and ID-based note resolution</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/c2d0ab093763cc00321732deca7725adb645b832/qt/aqt/editor.py#L391-L438">Anki NewEditor load and dispatch</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

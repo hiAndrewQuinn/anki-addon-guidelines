@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1995103628",
+  "title": "AJT Autocopy",
+  "guide": "docs/case-studies/case-ajt-autocopy.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1995103628",
+  "source_url": "https://github.com/Ajatt-Tools/autocopy",
+  "source_commit": "74c18d03b9145c90405c254dd8bb6ed7b2182ace",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1995103628?v=2.1&p=260905",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1995103628?t=1792527525&minpt=260900&maxpt=260909&bidx=4",
+    "asset": "AJT_Autocopy_.ankiaddon",
+    "version": null,
+    "timestamp": "2026-10-20T20:18:45Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "d32f95e15427290a81eb4962e867c663f32937efdcd0baae57d1ca06071de11a",
+    "branch_index": 4,
+    "min_point_version": 260900,
+    "max_point_version": 260909,
+    "manifest_mod": null
+  },
+  "additional_release": {
+    "origin_url": "https://github.com/Ajatt-Tools/autocopy/releases/download/v26.10.20.0/autocopy.ankiaddon",
+    "asset": "autocopy.ankiaddon",
+    "version": "v26.10.20.0",
+    "timestamp": "2026-10-20T20:19:17Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "57a8949d878235ffb82b5069ad68e4c0efb89b7613c678302d700c4ca1384e7f",
+    "source_commit": "74c18d03b9145c90405c254dd8bb6ed7b2182ace",
+    "manifest_mod": 1792527553
+  },
+  "runtime": null,
+  "initial_base": "476028c5b2bc2b1a16e32f276c3ade0ceec3305b",
+  "submission_base": "476028c5b2bc2b1a16e32f276c3ade0ceec3305b",
+  "guide_changes": [
+    "docs/guides/composability.md"
+  ]
+}
