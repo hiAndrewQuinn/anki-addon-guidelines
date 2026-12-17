@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1214357311",
+  "title": "ImageResizer",
+  "guide": "docs/case-studies/case-image-resizer.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1214357311",
+  "source_url": "https://github.com/mankinence/ImageResizer",
+  "source_commit": "7f0b9fe3ad518d187ca9c2bc3205c6e939785330",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1214357311?v=2.1&p=231001",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1214357311?t=1701568739&minpt=0&maxpt=231000&bidx=0",
+    "asset": "ImageResizer.ankiaddon",
+    "version": null,
+    "timestamp": "2023-12-03T01:58:59Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "8d0757eec92d2690196fcca43c8e3b39ff222e0b97ddddd523bcd1da0bb0e4cd",
+    "selector": {
+      "anki_version": "23.10.1",
+      "point_version": 231001
+    },
+    "branch_index": 0,
+    "min_point_version": 0,
+    "max_point_version": 231000
+  },
+  "runtime": null,
+  "initial_base": "432317b28f30574ed34778af0b7a63455f15a003",
+  "submission_base": "432317b28f30574ed34778af0b7a63455f15a003",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/storage.md"
+  ]
+}
