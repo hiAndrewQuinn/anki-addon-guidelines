@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow bulk note creation, queued Qt callbacks, and packaged Python dependencies.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-anki-mcp-server.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Anki MCP Server · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-anki-mcp-server.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Anki MCP Server</h1>
+        <p class="summary">Follow bulk note creation, queued Qt callbacks, and packaged Python dependencies.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#report-validation-and-commit-outcomes-for-every-input"><span>Report validation and commit outcomes for every input</span></a></li>
+<li><a href="#keep-the-request-drain-from-running-inside-itself"><span>Keep the request drain from running inside itself</span></a></li>
+<li><a href="#check-the-archive-for-native-modules-across-every-dependency"><span>Check the archive for native modules across every dependency</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Anki MCP Server">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Anki MCP Server offers tools for working with an open Anki collection. This study follows the ordinary bulk note operation and the Qt queue that dispatches handlers. It also compares the AnkiWeb and GitHub release artifacts and checks the relevant host APIs in Anki 25.09.2. The add-on and its bundled dependencies were inspected as files.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/124672614">AnkiWeb listing</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/README.md">Pinned project README</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/primitives/essential/tools/add_notes_tool.py">Bulk add tool</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/request_processor.py">Main-thread request processor</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb archive</td>
+<td><code>_Anki_MCP_Server_ankimcpai__Connect_Claude_ChatGPT__AI_to_Anki.ankiaddon</code>, retrieved 2026-12-17 with Anki 25.09.2 selector <code>p=250902</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>0</code>, <code>minpt=250200</code>, <code>maxpt=250902</code>, modification time <code>2026-11-29T18:03:28Z</code></td>
+</tr>
+<tr>
+<td>GitHub archive</td>
+<td><code>anki_mcp_server.ankiaddon</code>, tag <code>v0.42.0</code>, published <code>2026-11-29T16:39:05Z</code>, retrieved 2026-12-17</td>
+</tr>
+<tr>
+<td>SHA-256 of both archives</td>
+<td><code>e687f1ea68e67ad7246ca6f19cced220b510b32baf3d3af4eab65f8431595bb1</code></td>
+</tr>
+<tr>
+<td>Manifest and version</td>
+<td>Package <code>anki_mcp_server</code>, manifest modification time <code>2025-12-05T12:21:45Z</code>, Python entry point version <code>0.42.0</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial against <code>a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85</code>. The two independent downloads are byte-identical. Of 983 file members, 169 match tracked files byte for byte and 814 are vendored dependency files absent from Git. The 162 directory entries were skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>The archive manifest has no human-readable release version. The entry point identifies the code version, and the AnkiWeb response records the package served for the selector. The vendored dependencies were inspected without rebuilding the package. Desktop compatibility remains untested.</p>
+<p>The shipped config enables the local HTTP listener on loopback port 3141. The disabled, opt-in and destructive tool lists are empty. The batch limit is 100 notes, the media download limit is 50 MB with a 20-second timeout, and the settings menu, toolbar indicator and sync tooltip are enabled. File logging is off.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/124672614?v=2.1&amp;p=250902">AnkiWeb selector request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/124672614?t=1795975408&amp;minpt=250200&amp;maxpt=250902&amp;bidx=0">Resolved AnkiWeb archive</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/releases/tag/v0.42.0">GitHub release</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/releases/download/v0.42.0/anki_mcp_server.ankiaddon">GitHub release archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Anki download request and response metadata</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/__init__.py#L16-L22">Version declaration</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/manifest.json">Package manifest</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/config.json">Shipped settings</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/package.sh#L41-L88">Vendoring script</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="report-validation-and-commit-outcomes-for-every-input"><h2 id="report-validation-and-commit-outcomes-for-every-input">Report validation and commit outcomes for every input<a class="permalink" href="#report-validation-and-commit-outcomes-for-every-input" aria-label="Link to Report validation and commit outcomes for every input">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A user who submits a mix of valid notes and mistakes can see exactly which entries were created and which need correction.</p>
+<p>The bulk tool validates each input and preserves its original index. It records validation failures and existing duplicates before sending the accepted subset to one <code>Collection.add_notes()</code> call. Anki dispatches the note-add hook for each accepted note, then the backend inserts the subset in a single transaction. Anki returns note IDs to the original Python note objects. The tool reports those IDs by input index and restores request order in its response.</p>
+<p>The duplicate rule checks the existing collection before commit. It allows duplicates that appear only within the incoming request. Document the duplicate rule alongside the commit boundary, and test a batch with a valid entry, an invalid entry, a note already present, and repeated input within the same request.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/primitives/essential/tools/add_notes_tool.py#L108-L149">Per-item validation and duplicate policy</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/primitives/essential/tools/add_notes_tool.py#L151-L208">Native batch call and indexed response</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/collection.py#L537-L551">Host batch API and assigned note IDs</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/rslib/src/notes/mod.rs#L94-L101">Backend batch transaction</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-the-request-drain-from-running-inside-itself"><h2 id="keep-the-request-drain-from-running-inside-itself">Keep the request drain from running inside itself<a class="permalink" href="#keep-the-request-drain-from-running-inside-itself" aria-label="Link to Keep the request drain from running inside itself">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A UI-thread handler can start work that causes another queued callback to run before the first handler returns. A drain guard keeps a second request from interrupting the first handler's setup.</p>
+<p>The processor schedules a drain on Anki's main thread. In Anki 25.09.2, starting a background task from that thread can immediately flush queued main-thread callbacks. Anki MCP Server marks the drain active while handling requests. A recursive call returns, then the outer loop resumes consuming the queue. A separate stopped flag makes a late callback return after teardown. The guard serializes handler dispatch. Background operations launched by those handlers have their own completion and collection ownership rules.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>With a fake scheduler and inert handlers, invoke a pending drain from inside the first handler and record entry and exit order. Check that the second handler starts after the first returns and that a still-queued callback delivered after stop leaves the queue alone.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/taskman.py#L39-L84">Anki queues main-thread callbacks and flushes before starting background work</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/taskman.py#L140-L148">Anki runs the queued closures</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/request_processor.py#L134-L177">Processor stop and scheduler</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/anki_mcp_server/request_processor.py#L202-L259">Drain guard, loop, and cleanup</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="check-the-archive-for-native-modules-across-every-dependency"><h2 id="check-the-archive-for-native-modules-across-every-dependency">Check the archive for native modules across every dependency<a class="permalink" href="#check-the-archive-for-native-modules-across-every-dependency" aria-label="Link to Check the archive for native modules across every dependency">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A package intended for several platforms can carry an extension that only one platform can load. A check limited to a few familiar dependencies can miss it.</p>
+<p>The build checks that pip itself runs on Python 3.13 and passes separate Python and platform options for wheel selection. It skips named wheel packages during extraction and checks a list of known native-module paths. The two delivered archives still contain <code>vendor/shared/websockets/speedups.cpython-313-darwin.so</code>. The file header identifies an arm64 Mach-O bundle, and the included <code>websockets-17.4.dist-info/WHEEL</code> records a macOS arm64 wheel tag. The bundled frame module catches <code>ImportError</code> on that acceleration path and uses a Python implementation. The artifact establishes the presence and platform of the extension. It provides no evidence of a startup failure.</p>
+<p>Inspect all bundled wheel tags and archive members when shipping a shared package. Verify the supported-platform fallback for any optional acceleration that remains, and test the delivered package with the intended Anki interpreter.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/package.sh#L13-L49">Build-interpreter check and target wheel options</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/package.sh#L53-L106">Wheel extraction and native-file checks</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/blob/a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85/.github/workflows/release.yml#L124-L143">Release workflow reads the same Python pin</a></li>
+<li><a href="https://pip.pypa.io/en/stable/cli/pip_download/#options">pip download compatibility options</a></li>
+<li><a href="https://github.com/ankimcp/anki-mcp-server-addon/releases/download/v0.42.0/anki_mcp_server.ankiaddon">Released archive with wheel metadata and fallback code</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

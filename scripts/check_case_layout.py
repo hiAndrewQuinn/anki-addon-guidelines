@@ -12,6 +12,7 @@ LEGACY_LINKS = {
     "failure-cases.html": "a-sound-plays-on-the-next-card",
 }
 FINDINGS = {
+    "case-anki-mcp-server.html": 3,
     "case-add-table.html": 4,
     "case-button-colours.html": 3,
     "case-ankibrain.html": 3,
@@ -61,6 +62,7 @@ def check_layout(page, filename, viewport_width):
 
     if filename in {
         "case-add-table.html",
+        "case-anki-mcp-server.html",
         "case-ankiwebview-inspector.html",
         "case-button-colours.html",
         "case-symbols-as-you-type.html",
