@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow generated notes from a staged list into Anki and trace the launch of the local AI engine.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-ankibrain.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of AnkiBrain · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-ankibrain.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of AnkiBrain</h1>
+        <p class="summary">Follow generated notes from a staged list into Anki and trace the launch of the local AI engine.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#reconcile-a-partially-committed-add-before-retrying"><span>Reconcile a partially committed add before retrying</span></a></li>
+<li><a href="#keep-the-destination-deck-separate-from-the-active-deck"><span>Keep the destination deck separate from the active deck</span></a></li>
+<li><a href="#verify-and-launch-the-engine-with-the-same-python-environment"><span>Verify and launch the engine with the same Python environment</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of AnkiBrain">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>AnkiBrain stages generated Basic, Cloze, and Image Occlusion notes in a side panel. The panel sends confirmed additions to a Python bridge. An optional managed Python subprocess handles local AI engine work. This study compares two distributed archives, follows the tagged source, and checks collection APIs against Anki 25.09.2. No desktop or engine execution was performed.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1915225457">AnkiWeb listing</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/README.md">Pinned project README</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/ReactBridge.py#L167-L227">Add-to-Anki bridge</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/ChatAIModuleAdapter.py#L97-L127">Local engine adapter</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb download</td>
+<td>ID <code>1915225457</code>, retrieved 2026-12-17 using Anki 25.09.2 selector <code>p=250902</code></td>
+</tr>
+<tr>
+<td>AnkiWeb asset</td>
+<td><code>AnkiBrain_AnkiChatGPT_-_GPT-6_with_auto-cards_document_analysis_free_TTS.ankiaddon</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>0</code>, <code>minpt=50</code>, <code>maxpt=260801</code>, modification time <code>2026-11-17T18:48:44Z</code></td>
+</tr>
+<tr>
+<td>GitHub download</td>
+<td><code>AnkiBrain-1.2.0.ankiaddon</code>, tag <code>v1.2.0-hotfix</code>, published <code>2026-11-17T18:49:42Z</code>, retrieved 2026-12-17</td>
+</tr>
+<tr>
+<td>Manifest</td>
+<td>Package <code>AnkiBrain</code>, human version <code>1.2.0</code>, manifest modification time <code>2026-11-17T18:48:14Z</code></td>
+</tr>
+<tr>
+<td>SHA-256 of both downloads</td>
+<td><code>336957fc2817711ede1e2d08f4dea48b7927e099797b6f94de256de0c16479fa</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial against <code>82acd5babac7c885f2f3ce257c319f33aae684c6</code>. The two independent downloads are byte-identical. Of 313 file members, 286 match tracked source, 13 are generated webview output, one is a generated root manifest, and 13 are local index files absent from the source tree. The 46 directory entries were skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>The packaging script builds the webview and writes the root manifest. The webview was not rebuilt for this study, and comparison of the local index files was limited to archive membership. The package served for the recorded selector establishes artifact identity. Desktop compatibility remains untested.</p>
+<p>The studied settings default to no selected user mode, a visible side panel, an empty staged note list, automatic attachment of extracted document images, and clearing staged notes after successful addition. The webview defaults to the <code>AnkiBrain</code> deck and sends up to 50 staged items per add request. Automatic card audio is off, and voice defaults to <code>af_heart</code>, speed <code>1.0</code>, with language detection enabled. The local engine manifest pins uv <code>0.12.3</code> and Python <code>3.11.15</code>.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/1915225457?v=2.1&amp;p=250902">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1915225457?t=1794941324&amp;minpt=50&amp;maxpt=260801&amp;bidx=0">Resolved AnkiWeb archive</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/releases/tag/v1.2.0-hotfix">GitHub release</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/releases/download/v1.2.0-hotfix/AnkiBrain-1.2.0.ankiaddon">GitHub release archive</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Anki download request and response metadata</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/package-addon.sh#L42-L90">Package assembly and manifest generation</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/settings.py#L52-L124">Settings defaults</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/webview/src/api/PythonBridge/senders/pyAddCards.js#L10-L45">Deck, batch, and clearing defaults</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/local_engine/runtime-manifest.json#L13-L53">Local engine pins</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="reconcile-a-partially-committed-add-before-retrying"><h2 id="reconcile-a-partially-committed-add-before-retrying">Reconcile a partially committed add before retrying<a class="permalink" href="#reconcile-a-partially-committed-add-before-retrying" aria-label="Link to Reconcile a partially committed add before retrying">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A failed add can leave some notes in the collection while the panel still shows the whole list. Trying the same list again can create duplicates.</p>
+<p>The webview saves a snapshot of the staged list, then sends it in chunks. Python inserts the notes one at a time. If a valid Basic item is followed by an occlusion item whose required image is unavailable, the Basic note can commit before the occlusion error stops the loop. The error response carries no list of completed note IDs. The backup stores the staged inputs and deck name. On reload, recovery can restore the full staged list when the list is empty, with no collection lookup. The next add submits the chosen list from its start.</p>
+<p>Keep a stable identity for each proposed note and record which notes Anki accepted. Reconcile against the destination collection before retrying so a stop between a commit and the progress update still leaves a safe next action. Show users which items succeeded and which need attention.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile, stage a synthetic Basic note followed by an occlusion note whose temporary image is missing. Check which notes are present after the error. Restore the image and retry the same list. A reconciled retry should leave one note for each staged item.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/webview/src/api/PythonBridge/senders/pyAddCards.js#L25-L81">Snapshot, chunking, and failure handling</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/ReactBridge.py#L167-L227">Per-item inserts and missing-image failure</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/cards.py#L95-L102">Basic note insert</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/collection.py#L1246-L1249">Anki single-note compatibility wrapper</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/rslib/src/notes/mod.rs#L90-L101">Anki per-note transaction</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/card_backup.py#L19-L30">Backup payload and replacement</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/webview/src/api/PythonBridge/index.js#L380-L401">Staged-list recovery</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-the-destination-deck-separate-from-the-active-deck"><h2 id="keep-the-destination-deck-separate-from-the-active-deck">Keep the destination deck separate from the active deck<a class="permalink" href="#keep-the-destination-deck-separate-from-the-active-deck" aria-label="Link to Keep the destination deck separate from the active deck">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind compatibility-note">Compatibility note</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Sending generated notes to a chosen deck can also change the deck Anki treats as active. Another action that reads the active deck may then operate on the destination selected in the side panel.</p>
+<p>The Basic and Cloze helpers resolve the destination deck and call <code>col.decks.select()</code> before writing. They also save the note type's <code>did</code> and invoke the legacy <code>addNote()</code> wrapper, which reads that field to route the note. For these note types, Anki 25.09.2 provides <code>Collection.add_note(note, deck_id)</code>. Its explicit destination removes the need to select a deck for routing. Anki still records its usual add-note defaults. Image Occlusion uses a separate host API and needs a separate compatibility check.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/cards.py#L61-L84">Basic destination and selection</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/cards.py#L114-L163">Cloze destination and selection</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/decks.py#L417-L429">Anki active deck selection</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/collection.py#L528-L535">Anki explicit destination API</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/rslib/src/notes/mod.rs#L375-L390">Anki last-used note type and deck defaults</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="verify-and-launch-the-engine-with-the-same-python-environment"><h2 id="verify-and-launch-the-engine-with-the-same-python-environment">Verify and launch the engine with the same Python environment<a class="permalink" href="#verify-and-launch-the-engine-with-the-same-python-environment" aria-label="Link to Verify and launch the engine with the same Python environment">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A child interpreter can start with libraries from the host Python environment if it inherits the host's search settings. A setup probe that runs under different conditions can pass while ordinary startup fails.</p>
+<p>AnkiBrain's engine setup and launch share a helper that copies the environment, removes host Python and virtual environment path settings, and disables the user site-packages directory. The verification probe and normal child launch both use the managed virtual environment's interpreter and the same environment builder. The probe checks imports and a temporary database round trip. This controls the child interpreter's import environment. The add-on itself also imports code inside Anki's Python process.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>On a supported desktop build, point the host's Python search path at a directory containing a synthetic marker module. Run the setup probe and start the child normally. Check that the interpreter and package origins match in both runs and that the child cannot import the host-only marker.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/runtime_runner.py#L28-L53">Child environment helper</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/local_engine/state.py#L257-L279">Setup and engine environments</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/local_engine/bootstrap.py#L173-L213">Engine verification probe</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/ChatAIModuleAdapter.py#L99-L117">Normal engine startup</a></li>
+<li><a href="https://github.com/RosettaTechnologies/AnkiBrain/blob/82acd5babac7c885f2f3ce257c319f33aae684c6/__init__.py#L7-L31">In-process import setup</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>
