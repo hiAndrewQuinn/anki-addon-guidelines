@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Restyle review controls while preserving scheduling and companion add-on behavior.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-advanced-review-bottom-bar.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Advanced Review Bottom Bar · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-advanced-review-bottom-bar.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Advanced Review Bottom Bar</h1>
+        <p class="summary">Restyle review controls while preserving scheduling and companion add-on behavior.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#restore-only-cards-the-skip-action-changed"><span>Restore only cards the Skip action changed</span></a></li>
+<li><a href="#preserve-answer-button-hooks-and-active-shortcuts"><span>Preserve answer-button hooks and active shortcuts</span></a></li>
+<li><a href="#validate-presets-before-replacing-working-settings"><span>Validate presets before replacing working settings</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Advanced Review Bottom Bar">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Advanced Review Bottom Bar customizes Anki's reviewer controls, rating buttons, styling, and card information sidebar. It also offers Skip modes that can change the review queue. This source-only study traced those paths against Anki 25.09.2. The add-on was never loaded into Anki.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/1136455830">AnkiWeb listing</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/README.md">Add-on features and settings</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>Advanced_Review_Bottom_Bar.ankiaddon</code>, ID <code>1136455830</code>, retrieved 2026-12-17 with Anki 25.09.2 selector <code>p=250902</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>3</code>, <code>minpt=231000</code>, <code>maxpt=250902</code>, modification time <code>2025-10-03T19:55:16Z</code></td>
+</tr>
+<tr>
+<td>AnkiWeb SHA-256</td>
+<td><code>13b92dc0cecfc6440d47acfa0294c0b7c7118313fc14c0f7629e3a77bb2407b6</code></td>
+</tr>
+<tr>
+<td>GitHub package</td>
+<td>v3.6.1, retrieved separately on 2026-12-17 as <code>ARBb-v3.6.1.ankiaddon</code></td>
+</tr>
+<tr>
+<td>GitHub SHA-256</td>
+<td><code>13b92dc0cecfc6440d47acfa0294c0b7c7118313fc14c0f7629e3a77bb2407b6</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial against <code>7fd5c16090b5b7c0e2f26d040a6552680d29684c</code>. In each archive, 51 files match Git byte for byte. The remaining 49 files are AppleDouble packaging metadata under <code>__MACOSX/</code>, absent from Git. Directory entries were skipped.</td>
+</tr>
+</tbody>
+</table>
+<p>Both channels returned identical bytes. The local manifest contains package ID <code>1136455830</code> and name <code>Advanced Review Bottombar</code>. AnkiWeb provides its branch and version bounds separately in the redirect. Requests with <code>p=231000</code>, <code>p=250903</code>, and <code>p=260905</code> followed the same redirect. A request with <code>p=230910</code> returned HTTP 404. These requests establish the download behavior. Desktop compatibility remains untested.</p>
+<p>The shipped config enables button colors, main-screen styling, tooltips, and the Info and Skip buttons. It leaves Show Skipped and Undo Review hidden. The shortcut strings are <code>f4</code>, <code>c</code>, <code>Alt + c</code>, and <code>x</code> for Info, Skip, Show Skipped, and Undo Review respectively. Skip Method is <code>0</code>. The add-on treats values <code>1</code> and <code>2</code> as Bury and Suspend. The Skip dispatcher can also use Bury with Method <code>0</code> when the scheduler version is greater than <code>2</code>. Speed Focus and Rebuild Empty All integrations are off by default.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1112-L1165">Anki 25.09.2 download and redirect handling</a></li>
+<li><a href="https://ankiweb.net/shared/download/1136455830?v=2.1&amp;p=250902">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/1136455830?t=1759521316&amp;minpt=231000&amp;maxpt=250902&amp;bidx=3">Resolved AnkiWeb package</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/releases/tag/v3.6.1">GitHub v3.6.1 release</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/manifest.json">Packaged manifest</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/config.json">Packaged defaults</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Bottom_Bar.py#L103-L125">Skip dispatcher</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="restore-only-cards-the-skip-action-changed"><h2 id="restore-only-cards-the-skip-action-changed">Restore only cards the Skip action changed<a class="permalink" href="#restore-only-cards-the-skip-action-changed" aria-label="Link to Restore only cards the Skip action changed">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Restoring a skipped card can also change the bury state of cards the learner never skipped.</p>
+<p>When Bury handles Skip, the add-on records that card ID and buries it. Show Skipped or leaving review invokes the restore path. It searches for every buried card in the collection, uses Anki's legacy selected-deck unbury operation, then sends all unrelated buried IDs through the manual bury operation. Anki 25.09.2 uses different queue values for scheduler and manual burial. A scheduler-buried card sent through this path is reclassified as manually buried, including outside the selected deck.</p>
+<p>Restore the intersection of tracked IDs and cards still buried using Anki 25.09.2's exact-ID <code>sched.unbury_cards(ids)</code>. Keep tracking by collection and action until restoration succeeds. Exercise the restore with a skipped card, an unrelated scheduler-buried card, and an unrelated manually buried card in the selected deck and another deck. Verify that only the skipped card changes.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Skip.py#L9-L41">Record and restore skipped cards</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Skip.py#L55-L67">Restore lifecycle hooks</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/scheduler/legacy.py#L29-L39">Legacy unbury and bury APIs</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/scheduler/base.py#L140-L175">Exact-ID unbury and manual bury default</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/rslib/src/scheduler/bury_and_suspend.rs#L71-L110">Selected deck scope and queue transitions</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-answer-button-hooks-and-active-shortcuts"><h2 id="preserve-answer-button-hooks-and-active-shortcuts">Preserve answer-button hooks and active shortcuts<a class="permalink" href="#preserve-answer-button-hooks-and-active-shortcuts" aria-label="Link to Preserve answer-button hooks and active shortcuts">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Compatibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A styling setting can hide labels supplied by another add-on or show a key that no longer rates the card.</p>
+<p>Anki 25.09.2 runs the <code>reviewer_will_init_answer_buttons</code> filter while building the rating buttons. With Button Colors enabled, the add-on replaces the list builder and renderer. The replacement list omits the filter, so a companion's label changes are bypassed. The replacement tooltip also uses the button's ordinal number as the shortcut hint. Anki's reviewer registrations and native hints use the active key preferences, which can differ from those numbers.</p>
+<p>Preserve the host's filtered answer list when applying visual changes and source shortcut hints from the active binding. A regression fixture can change a rating label through the filter and remap or disable a rating key. Check both the rendered hint and the key's actual behavior.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Button_Colors.py#L54-L102">Replacement list and rendering assignments</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Button_Colors.py#L217-L246">Ordinal shortcut tooltip and method replacements</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/reviewer.py#L596-L608">Anki answer key registration</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/reviewer.py#L886-L937">Anki answer filter and shortcut hints</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="validate-presets-before-replacing-working-settings"><h2 id="validate-presets-before-replacing-working-settings">Validate presets before replacing working settings<a class="permalink" href="#validate-presets-before-replacing-working-settings" aria-label="Link to Validate presets before replacing working settings">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Loading an unreadable or wrong-shaped backup can interrupt settings editing. A saved value of the wrong shape can also prevent the add-on from loading at the next restart.</p>
+<p>The file chooser reads and parses JSON before confirmation without handling read or parse errors. When the user confirms a parsed value, the dialog writes it and reports success before refreshing the configuration. Anki 25.09.2 stores that value as the user override and merges it into the defaults on read. A file containing JSON <code>null</code> parses successfully, but the next merge raises <code>TypeError</code>, including when the add-on reads configuration during startup.</p>
+<p>Validate the parsed top-level object and the fields consumers depend on after merging defaults. Keep the prior configuration if any check fails. Exercise one valid old preset and one wrong-shaped file, checking that the latter leaves the old settings available after restart.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/Settings.py#L2385-L2409">Preset chooser and write</a></li>
+<li><a href="https://github.com/noobj2/Anki-Advanced-Review-Bottombar/blob/7fd5c16090b5b7c0e2f26d040a6552680d29684c/__init__.py#L4-L11">Configuration read on load</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L706-L730">Anki configuration merge and write</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

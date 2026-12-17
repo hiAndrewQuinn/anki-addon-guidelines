@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1136455830",
+  "title": "Advanced Review Bottom Bar",
+  "guide": "docs/case-studies/case-advanced-review-bottom-bar.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1136455830",
+  "source_url": "https://github.com/noobj2/Anki-Advanced-Review-Bottombar",
+  "source_commit": "7fd5c16090b5b7c0e2f26d040a6552680d29684c",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1136455830?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1136455830?t=1759521316&minpt=231000&maxpt=250902&bidx=3",
+    "asset": "Advanced_Review_Bottom_Bar.ankiaddon",
+    "version": null,
+    "timestamp": "2025-10-03T19:55:16Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "13b92dc0cecfc6440d47acfa0294c0b7c7118313fc14c0f7629e3a77bb2407b6",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 3,
+    "min_point_version": 231000,
+    "max_point_version": 250902,
+    "git_file_matches": 51,
+    "packaging_metadata_files": 49
+  },
+  "github_release": {
+    "origin_url": "https://github.com/noobj2/Anki-Advanced-Review-Bottombar/releases/download/v3.6.1/ARBb-v3.6.1.ankiaddon",
+    "asset": "ARBb-v3.6.1.ankiaddon",
+    "version": "v3.6.1",
+    "retrieved_on": "2026-12-17",
+    "sha256": "13b92dc0cecfc6440d47acfa0294c0b7c7118313fc14c0f7629e3a77bb2407b6",
+    "source_match": "partial"
+  },
+  "runtime": null,
+  "initial_base": "4ce609ef2d3e9db5a715dd35a26f0c92a4e1a1fe",
+  "submission_base": "4ce609ef2d3e9db5a715dd35a26f0c92a4e1a1fe",
+  "guide_changes": [
+    "docs/guides/reviewer.md"
+  ]
+}

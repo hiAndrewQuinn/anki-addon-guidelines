@@ -68,6 +68,8 @@
 </tbody>
 </table>
 <p>Test an interface-only feature by comparing scheduling data and review history immediately before and after invoking the feature on the same card. A normal answer or a change to the review queue needs a separate test.</p>
+<p>For a temporary queue action such as Skip, track the cards the action changed and restore only those still in the expected queue state. Test with unrelated manually buried and scheduler-buried cards in the same deck and a different deck. Verify that their queues stay the same. <a href="../case-studies/case-advanced-review-bottom-bar.html#restore-only-cards-the-skip-action-changed">Advanced Review Bottom Bar case study</a></p>
+<p>When restyling the rating buttons, preserve labels supplied by Anki's answer-button filter and derive each shortcut hint from the active binding. Test with a companion hook that changes one label and a rating key that the learner has remapped or disabled. <a href="../case-studies/case-advanced-review-bottom-bar.html#preserve-answer-button-hooks-and-active-shortcuts">Advanced Review Bottom Bar case study</a></p>
 <p>If typing is meant to pause automation, bind to the current card render or delegate from a stable reviewer container. Test two consecutive typed-answer cards in one review session. Cancel timers without moving focus out of the input. <a href="../case-studies/case-speed-focus-mode.html#the-typing-listener-belongs-to-the-reviewer-document">Speed Focus Mode case study</a></p>
 </section>
 <section class="chapter" aria-labelledby="put-audio-in-its-proper-place"><h2 id="put-audio-in-its-proper-place">Put audio in its proper place<a class="permalink" href="#put-audio-in-its-proper-place" aria-label="Link to Put audio in its proper place">#</a></h2>

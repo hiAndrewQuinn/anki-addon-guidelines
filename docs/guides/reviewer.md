@@ -14,6 +14,10 @@ Review is a latency-sensitive workflow. Observe through hooks, keep the callback
 
 Test an interface-only feature by comparing scheduling data and review history immediately before and after invoking the feature on the same card. A normal answer or a change to the review queue needs a separate test.
 
+For a temporary queue action such as Skip, track the cards the action changed and restore only those still in the expected queue state. Test with unrelated manually buried and scheduler-buried cards in the same deck and a different deck. Verify that their queues stay the same. [Advanced Review Bottom Bar case study](../case-studies/case-advanced-review-bottom-bar.md#restore-only-cards-the-skip-action-changed)
+
+When restyling the rating buttons, preserve labels supplied by Anki's answer-button filter and derive each shortcut hint from the active binding. Test with a companion hook that changes one label and a rating key that the learner has remapped or disabled. [Advanced Review Bottom Bar case study](../case-studies/case-advanced-review-bottom-bar.md#preserve-answer-button-hooks-and-active-shortcuts)
+
 If typing is meant to pause automation, bind to the current card render or delegate from a stable reviewer container. Test two consecutive typed-answer cards in one review session. Cancel timers without moving focus out of the input. [Speed Focus Mode case study](../case-studies/case-speed-focus-mode.md#the-typing-listener-belongs-to-the-reviewer-document)
 
 ## Put audio in its proper place
