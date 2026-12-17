@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Extended Editor for Field](case-studies/case-extended-editor-for-field.md) — Field save failures, text-case changes, dialog dismissal, and settings migration.
 - [Anki MCP Server](case-studies/case-anki-mcp-server.md) — Indexed batch results, Qt queue dispatch, and packaged native extensions.
 - [Add Table](case-studies/case-add-table.md) — Saved table styles, literal rows, and editor insertion context.
 - [Button Colours (Good, Again)](case-studies/case-button-colours.md) — Rating label composition, incomplete theme palettes, and version-selected archives.

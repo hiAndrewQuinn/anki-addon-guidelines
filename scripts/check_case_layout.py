@@ -12,6 +12,7 @@ LEGACY_LINKS = {
     "failure-cases.html": "a-sound-plays-on-the-next-card",
 }
 FINDINGS = {
+    "case-extended-editor-for-field.html": 4,
     "case-anki-mcp-server.html": 3,
     "case-add-table.html": 4,
     "case-button-colours.html": 3,
@@ -65,6 +66,7 @@ def check_layout(page, filename, viewport_width):
         "case-anki-mcp-server.html",
         "case-ankiwebview-inspector.html",
         "case-button-colours.html",
+        "case-extended-editor-for-field.html",
         "case-symbols-as-you-type.html",
     }:
         expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(1)

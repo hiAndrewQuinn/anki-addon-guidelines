@@ -12,6 +12,8 @@ If an authoring tool generates review assets from editable source files, preserv
 
 When converting selected text into stored HTML, define the delimiter grammar so literal rows survive. Test punctuation-only data alongside real separators, then review the saved card with the add-on disabled. [Add Table case study](../case-studies/case-add-table.md#keep-literal-data-rows-during-conversion)
 
+For commands that change the case of rich text, transform the selected text nodes and preserve element attributes. Include a styled span and a link with a case-sensitive path in your round-trip fixture. Check the visible text and the stored class and link target separately. [Extended Editor for Field case study](../case-studies/case-extended-editor-for-field.md#change-text-case-while-preserving-markup)
+
 ## Make retirement ordinary
 
 Inventory the data your add-on wrote. Preserve ordinary notes, tags, and media on uninstall. Offer export for add-on-owned data and explain which temporary files can be deleted. In a retirement release, describe how to disable or replace the feature, whether configuration remains readable by the preceding version, and how to recover the last supported release.

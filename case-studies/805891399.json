@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "805891399",
+  "title": "Extended Editor for Field",
+  "guide": "docs/case-studies/case-extended-editor-for-field.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/805891399",
+  "source_url": "https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&minpt=66&maxpt=250800&bidx=1",
+  "source_commit": null,
+  "source_match": "unknown",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/805891399?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&minpt=66&maxpt=250800&bidx=1",
+    "asset": "extended_editor_for_field_for_tables_searchreplace_.ankiaddon",
+    "version": null,
+    "timestamp": "2025-07-06T10:41:00Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "8def7c406124f843f61414811b959609779b43d1c0f4d244f89114f8769bfa75",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 1,
+    "min_point_version": 66,
+    "max_point_version": 250800,
+    "additional_downloads": [
+      {
+        "origin_url": "https://ankiweb.net/shared/download/805891399?v=2.1&p=65",
+        "resolved_url": "https://ankiweb.net/svc/shared/download-addon/805891399?t=1751798460&minpt=22&maxpt=-65&bidx=0",
+        "asset": "extended_editor_for_field_for_tables_searchreplace_.ankiaddon",
+        "version": null,
+        "timestamp": "2025-07-06T10:41:00Z",
+        "retrieved_on": "2026-12-17",
+        "sha256": "5c3dd9b80221c05bea880fcc5dfe6626a02c4c3cf1d641fb873237c525c0f76a",
+        "selector": {
+          "anki_version": "2.1.65",
+          "point_version": 65
+        },
+        "branch_index": 0,
+        "min_point_version": 22,
+        "max_point_version": -65
+      }
+    ]
+  },
+  "runtime": null,
+  "initial_base": "f8444d70516afae873b709ea01f32357628193ba",
+  "submission_base": "f8444d70516afae873b709ea01f32357628193ba",
+  "guide_changes": [
+    "docs/guides/accessibility.md",
+    "docs/guides/portable-cards.md",
+    "docs/guides/recovery.md",
+    "docs/guides/updates.md"
+  ]
+}
