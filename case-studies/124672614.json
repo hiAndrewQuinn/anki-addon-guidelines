@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "124672614",
+  "title": "Anki MCP Server",
+  "guide": "docs/case-studies/case-anki-mcp-server.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/124672614",
+  "source_url": "https://github.com/ankimcp/anki-mcp-server-addon",
+  "source_commit": "a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/124672614?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/124672614?t=1795975408&minpt=250200&maxpt=250902&bidx=0",
+    "asset": "_Anki_MCP_Server_ankimcpai__Connect_Claude_ChatGPT__AI_to_Anki.ankiaddon",
+    "version": "0.42.0",
+    "timestamp": "2026-11-29T18:03:28Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "e687f1ea68e67ad7246ca6f19cced220b510b32baf3d3af4eab65f8431595bb1",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 0,
+    "min_point_version": 250200,
+    "max_point_version": 250902,
+    "github": {
+      "origin_url": "https://github.com/ankimcp/anki-mcp-server-addon/releases/download/v0.42.0/anki_mcp_server.ankiaddon",
+      "release_url": "https://github.com/ankimcp/anki-mcp-server-addon/releases/tag/v0.42.0",
+      "asset": "anki_mcp_server.ankiaddon",
+      "version": "v0.42.0",
+      "timestamp": "2026-11-29T16:39:05Z",
+      "retrieved_on": "2026-12-17",
+      "sha256": "e687f1ea68e67ad7246ca6f19cced220b510b32baf3d3af4eab65f8431595bb1",
+      "source_commit": "a25d6bf0a6b7c1e8fd31b3ebd7214730d8af6d85",
+      "source_match": "partial"
+    }
+  },
+  "runtime": null,
+  "initial_base": "dba577263789d3061b6e4232e91e88ec6afd9e85",
+  "submission_base": "dba577263789d3061b6e4232e91e88ec6afd9e85",
+  "guide_changes": [
+    "docs/guides/performance.md",
+    "docs/guides/recovery.md",
+    "docs/guides/updates.md"
+  ]
+}

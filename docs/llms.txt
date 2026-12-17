@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Anki MCP Server](case-studies/case-anki-mcp-server.md) — Indexed batch results, Qt queue dispatch, and packaged native extensions.
 - [Add Table](case-studies/case-add-table.md) — Saved table styles, literal rows, and editor insertion context.
 - [Button Colours (Good, Again)](case-studies/case-button-colours.md) — Rating label composition, incomplete theme palettes, and version-selected archives.
 - [AnkiBrain](case-studies/case-ankibrain.md) — Partial-add recovery, active deck selection, and local engine startup.
