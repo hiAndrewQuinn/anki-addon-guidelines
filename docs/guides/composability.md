@@ -32,6 +32,8 @@ For clipboard automation, let users control sending and monitoring independently
 
 ## Treat edits as proposals
 
+For Basic and Cloze notes, pass the destination deck ID to the supported collection API when targeting a deck. Rehearse adding to a different deck from the one active in the UI and check subsequent actions that read the active deck. [AnkiBrain case study](../case-studies/case-ankibrain.md#keep-the-destination-deck-separate-from-the-active-deck)
+
 Capture the values the feature depends on during preview. At commit time, fetch fresh notes in a serialized collection operation and verify the relevant values again. If a note in the plan disappeared or its relevant tags changed, abort the batch before writing and give the user a way to refresh the preview. If the promise is to include every eligible note at commit time, also recheck the notes that yielded no proposed edit. The demo applies an explicit list of edits, so a newly eligible note stays untouched until the next preview. An unrelated field edit can survive a tag edit if you read the fresh note and change only the tags.
 
 This is optimistic conflict detection at the operation boundary. It works with other add-ons that use Anki's collection operation queue. Code that bypasses the queue or writes directly to the database can violate those assumptions. Avoid making a cross-add-on atomicity promise the collection API cannot enforce.

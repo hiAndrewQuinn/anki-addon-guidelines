@@ -12,6 +12,7 @@ LEGACY_LINKS = {
     "failure-cases.html": "a-sound-plays-on-the-next-card",
 }
 FINDINGS = {
+    "case-ankibrain.html": 3,
     "case-ankiwebview-inspector.html": 3,
     "case-symbols-as-you-type.html": 4,
     "case-advanced-browser.html": 3,
@@ -52,6 +53,9 @@ def check_layout(page, filename, viewport_width):
             why = finding.locator("+ .case-significance")
             expect(why).to_be_visible()
             expect(why).to_have_text(re.compile(r"^Why it matters\. .+"))
+
+    if filename == "case-ankibrain.html":
+        expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(2)
 
     if filename in {"case-ankiwebview-inspector.html", "case-symbols-as-you-type.html"}:
         expect(page.get_by_role("complementary", name="Hypothesis", exact=True)).to_have_count(1)

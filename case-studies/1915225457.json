@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "1915225457",
+  "title": "AnkiBrain",
+  "guide": "docs/case-studies/case-ankibrain.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/1915225457",
+  "source_url": "https://github.com/RosettaTechnologies/AnkiBrain",
+  "source_commit": "82acd5babac7c885f2f3ce257c319f33aae684c6",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/1915225457?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/1915225457?t=1794941324&minpt=50&maxpt=260801&bidx=0",
+    "asset": "AnkiBrain_AnkiChatGPT_-_GPT-6_with_auto-cards_document_analysis_free_TTS.ankiaddon",
+    "version": "1.2.0",
+    "timestamp": "2026-11-17T18:48:44Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "336957fc2817711ede1e2d08f4dea48b7927e099797b6f94de256de0c16479fa",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 0,
+    "min_point_version": 50,
+    "max_point_version": 260801,
+    "github": {
+      "origin_url": "https://github.com/RosettaTechnologies/AnkiBrain/releases/download/v1.2.0-hotfix/AnkiBrain-1.2.0.ankiaddon",
+      "release_url": "https://github.com/RosettaTechnologies/AnkiBrain/releases/tag/v1.2.0-hotfix",
+      "asset": "AnkiBrain-1.2.0.ankiaddon",
+      "version": "v1.2.0-hotfix",
+      "timestamp": "2026-11-17T18:49:42Z",
+      "retrieved_on": "2026-12-17",
+      "sha256": "336957fc2817711ede1e2d08f4dea48b7927e099797b6f94de256de0c16479fa",
+      "source_commit": "82acd5babac7c885f2f3ce257c319f33aae684c6",
+      "source_match": "partial"
+    }
+  },
+  "runtime": null,
+  "initial_base": "187687829ad259d6d1ae0080320c41603f5028c9",
+  "submission_base": "187687829ad259d6d1ae0080320c41603f5028c9",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/recovery.md",
+    "docs/guides/updates.md"
+  ]
+}

@@ -45,6 +45,8 @@ Use a supported collection update for the note or card the user edited. Refresh 
 
 Run an operation while closing the dialog, closing the profile, or initiating a collection reload. Separate a pending computation from an approved write already committed. Show a stale preview as stale and let the user prepare a fresh one. Check what happens when an operation is requested twice.
 
+For an import that inserts new notes in batches, keep stable identities for the intended items and record the notes that committed. Reconcile the destination collection against that progress before replaying unfinished work. Test an error after the first commit and test retry after a stop between the commit and the progress update. [AnkiBrain case study](../case-studies/case-ankibrain.md#reconcile-a-partially-committed-add-before-retrying)
+
 For the worked example, tag normalization is an on-demand, idempotent migration of selected notes. It keeps existing data outside the explicit rename rule, applies one undoable batch, and rejects an outdated plan before writing. Repeat the operation after a successful apply and expect an empty preview. Disable the add-on and confirm that the resulting tags are still ordinary Anki tags.
 
 [Worked example](worked-example.md)
