@@ -10,6 +10,8 @@ Extend hook inputs in place only when that is the hook's contract. Filters shoul
 
 Use a namespaced action object name and check the target menu before registering it again. Keep shortcuts configurable and scoped to the window where they make sense. Scope web assets and bridge commands to the view they belong to. Keep registration idempotent and avoid mutating the hook list during dispatch.
 
+Register process-wide hooks and compatibility wrappers once. Refresh profile-specific state when a profile opens, and have callbacks resolve that state when they run. In one Anki process, switch profiles and verify one callback per event, the active profile’s settings, and continued dispatch to a companion callback. [Symbols As You Type case study](../case-studies/case-symbols-as-you-type.md#register-process-wide-callbacks-once)
+
 For a one-shot hook, use a flag so repeated calls have no effect, then deregister after dispatch. Scope the callback to its intended window. Use `finally` around a synchronous operation, or arrange cleanup outside dispatch and tie it to the owning window for asynchronous work. [AnkiConnect case study](../case-studies/case-anki-connect.md#remove-one-shot-hooks-after-dispatch)
 
 When a dialog subscribes to a profile hook, save the subscription it actually registered and remove it through idempotent cleanup. Exercise title-bar close, accepted Escape dismissal, and profile closure. Compare the hook count before and after repeated opens and closes, and verify that later callbacks still run. [Image Occlusion Enhanced case study](../case-studies/case-image-occlusion-enhanced.md#disconnect-a-dialog-from-the-hook-it-registered)

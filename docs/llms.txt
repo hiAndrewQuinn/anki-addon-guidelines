@@ -393,6 +393,7 @@ Use a profile or view lifetime check on failures as well as successes. If you of
 
 ## Case studies
 
+- [Symbols As You Type](case-studies/case-symbols-as-you-type.md) — Profile hook registration, empty settings, and reviewer input handlers.
 - [Tsunagi](case-studies/case-tsunagi.md) — Local server Host and origin checks, shared vendored libraries, patch teardown, and add-on action providers.
 - [AJT Autocopy](case-studies/case-ajt-autocopy.md) — Nonblank clipboard copies, independent monitoring controls, and Browser search history.
 - [ImageResizer](case-studies/case-image-resizer.md) — Editor paste formats, clipboard ownership, and startup settings validation.

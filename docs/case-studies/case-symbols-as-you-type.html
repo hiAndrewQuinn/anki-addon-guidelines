@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow typed aliases through Anki&#x27;s editor, Browser search, and profile settings.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-symbols-as-you-type.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of Symbols As You Type · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-symbols-as-you-type.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of Symbols As You Type</h1>
+        <p class="summary">Follow typed aliases through Anki&#x27;s editor, Browser search, and profile settings.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#register-process-wide-callbacks-once"><span>Register process-wide callbacks once</span></a></li>
+<li><a href="#preserve-a-deliberately-empty-symbol-list"><span>Preserve a deliberately empty symbol list</span></a></li>
+<li><a href="#make-repeated-reviewer-setup-safe"><span>Make repeated reviewer setup safe</span></a></li>
+<li><a href="#check-the-advertised-minimum-at-startup"><span>Check the advertised minimum at startup</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of Symbols As You Type">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>Symbols As You Type expands configurable aliases into symbols. It uses JavaScript in the editor and a Qt signal handler in Browser search. It also offers a reviewer integration for editable fields supplied by another add-on. This source-only study traces the modern host paths against Anki 25.09.2 and inspects the advertised legacy branch. Anki Desktop and the add-on were not run.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/2040501954">AnkiWeb listing</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/README.md#L1-L22">Project README</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L95-L191">Editor, Browser, and reviewer integration</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>Symbols_As_You_Type.ankiaddon</code>, retrieved 2026-12-17 with Anki 25.09.2 selector <code>p=250902</code></td>
+</tr>
+<tr>
+<td>AnkiWeb metadata</td>
+<td>Branch <code>0</code>, <code>minpt=0</code>, <code>maxpt=250902</code>, modification time <code>2026-01-25T16:25:31Z</code></td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>3dc14a6c4c6589bc825621c82297006206855251efed7dfc8fb1cb183f380bcf</code></td>
+</tr>
+<tr>
+<td>Manifest version</td>
+<td>AnkiWeb <code>1.4.3</code>, pinned source <code>1.4.2</code></td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Partial against <code>0822f4c688c7be73a2425884aa02499f278453ff</code>. Nine of thirteen ZIP members match byte for byte. <code>Ui_SymbolWindow_5.py</code> and <code>Ui_SymbolWindow_6.py</code> match after newline normalization. The root <code>__init__.py</code> matches the entry point emitted by the build script. The manifest differs only in its version value.</td>
+</tr>
+<tr>
+<td>GitHub release</td>
+<td>No tags or GitHub releases were available at retrieval.</td>
+</tr>
+</tbody>
+</table>
+<p>Anki encodes 25.09.2 as <code>250902</code> and reads the distribution metadata from the redirected download URL. These values establish the artifact served for that selector. Desktop support requires separate verification.</p>
+<p>On first use the add-on seeds 133 aliases in the active collection's <code>ins_symbols</code> table. It sorts matches by descending key length. Four bare arrow aliases (<code>-&gt;</code>, <code>&lt;-</code>, <code>=&gt;</code>, and <code>&lt;=</code>) and single-colon aliases such as <code>:alpha:</code> trigger immediately. Ordinary aliases trigger at whitespace or Enter, with whitespace required before the alias unless it starts the text. Double-colon aliases are classified as HTML in the editor and use literal replacement in Browser search. The Tools dialog edits the list and offers CSV import and export.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/2040501954?v=2.1&amp;p=250902">AnkiWeb selector request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/2040501954?t=1769358331&amp;minpt=0&amp;maxpt=250902&amp;bidx=0">Resolved AnkiWeb package</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Versioned request and metadata extraction</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/utils.py#L328-L346">Integer version encoding</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/manifest.json">Source manifest</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/bin/build_for_release.sh#L29-L37">Generated entry point</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/default_symbols.py#L8-L204">Default aliases</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_manager.py#L25-L85">Storage and matching modes</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/replacer.js#L146-L196">Editor matching and insertion</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/browser_replacer.py#L76-L110">Browser matching and insertion</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_window.py#L409-L496">CSV import and export</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="register-process-wide-callbacks-once"><h2 id="register-process-wide-callbacks-once">Register process-wide callbacks once<a class="permalink" href="#register-process-wide-callbacks-once" aria-label="Link to Register process-wide callbacks once">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Opening another profile in the same Anki process adds copies of the same editor and reviewer callbacks. Later events can repeat work and connect the same Browser search handlers more than once.</p>
+<p>The profile-open handler builds a new symbol manager and Browser replacer and then installs hooks and method wrappers. Anki 25.09.2 fires the profile-open hook after loading a profile, and its generated hooks append callbacks without deduplication. The wrapper helper calls the previous method, so wrapping the Browser constructor again leaves the earlier wrapper active. Both wrappers look up the current replacer and connect its handlers to the newly opened search field.</p>
+<p>Register process-wide hooks once and resolve the current profile state when they run. Scope widget connections to the Browser instance that owns the search field. Check that opening two profiles in one process still invokes each callback once per event, uses the second profile's aliases, and preserves a companion callback.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L166-L217">Profile setup and hook registration</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/browser_replacer.py#L14-L21">Browser signal connections</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/main.py#L567-L569">Anki profile-open dispatch</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/tools/hookslib.py#L86-L132">Anki hook append and dispatch</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/hooks.py#L77-L93">Anki wrapper chaining</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="preserve-a-deliberately-empty-symbol-list"><h2 id="preserve-a-deliberately-empty-symbol-list">Preserve a deliberately empty symbol list<a class="permalink" href="#preserve-a-deliberately-empty-symbol-list" aria-label="Link to Preserve a deliberately empty symbol list">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Clearing all aliases can break Browser search callbacks during the current session. Reopening the profile then restores aliases the user removed.</p>
+<p>The dialog permits removing the last row, and accepting it passes an empty list to the manager. Validation accepts it, the save deletes the old rows, and current consumers receive an update. The editor receives a JSON empty array. Browser search receives <code>None</code> and tries to iterate it when the user edits a nonempty query. On profile reopen, zero rows in the existing table produce the same error code as absent storage, so startup seeds the defaults again.</p>
+<p>Distinguish first use from a saved empty list, and give every consumer an empty sequence when no aliases are active. Test clearing the list, typing in the editor and Browser, then reopening the profile and checking that the list stays empty.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_window.py#L260-L293">Dialog save and row removal</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_window.py#L384-L394">Remove an alias</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_manager.py#L38-L96">Default seeding and consumer representations</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_manager.py#L113-L174">Validation and save</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/symbol_manager.py#L226-L260">Database load and replacement</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L79-L91">Update broadcast</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/browser_replacer.py#L43-L82">Browser iteration</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="make-repeated-reviewer-setup-safe"><h2 id="make-repeated-reviewer-setup-safe">Make repeated reviewer setup safe<a class="permalink" href="#make-repeated-reviewer-setup-safe" aria-label="Link to Make repeated reviewer setup safe">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind risk">Risk</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A companion add-on can make a field editable during review. If it keeps that field when showing the answer, one keypress may trigger duplicate symbol handlers.</p>
+<p>The add-on requests setup after both question and answer hooks. Its JavaScript attaches keydown and keyup handlers to each node with a <code>contenteditable</code> attribute on every call. The editor path guards against attaching twice to the same field. Apply the same ownership principle to reviewer nodes, and scope the handlers to actual editable fields supplied by the integration.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile, use a companion stub that keeps a synthetic editable node across a question-to-answer transition. Count callbacks on one keypress and verify that the reviewer still handles its normal keys outside the editable node.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L137-L156">Reviewer hook registration</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L183-L191">Both reviewer events</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/replacer.js#L59-L106">Editor guards and reviewer bindings</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/reviewer.py#L400-L406">Anki question hook</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/reviewer.py#L479-L485">Anki answer hook</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="check-the-advertised-minimum-at-startup"><h2 id="check-the-advertised-minimum-at-startup">Check the advertised minimum at startup<a class="permalink" href="#check-the-advertised-minimum-at-startup" aria-label="Link to Check the advertised minimum at startup">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Compatibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> An older Anki user can receive an archive that contains legacy code and still hit an import error before any symbols are available.</p>
+<p>The README advertises Anki 2.0 and 2.1. On a host lacking <code>anki.utils.pointVersion</code>, the version dispatcher calls an undefined function with an undefined argument even though the module defines a legacy parser. The entry point calls that dispatcher during import, before registering the feature. Anki 2.1.15's version utilities lack <code>pointVersion</code>. Exercise the oldest advertised host with the released package and verify startup and one replacement.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/README.md#L13-L17">Advertised host versions</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/get_version.py#L36-L58">Legacy parser and dispatcher</a></li>
+<li><a href="https://github.com/jefdongus/insert-symbols-anki-addon/blob/0822f4c688c7be73a2425884aa02499f278453ff/src/insert_symbols.py#L16-L42">Import-time version selection</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/442df9d6689bc0395e80c4c28282c2f7814e2a51/anki/utils.py">Anki 2.1.15 version utilities</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

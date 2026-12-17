@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "2040501954",
+  "title": "Symbols As You Type",
+  "guide": "docs/case-studies/case-symbols-as-you-type.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/2040501954",
+  "source_url": "https://github.com/jefdongus/insert-symbols-anki-addon",
+  "source_commit": "0822f4c688c7be73a2425884aa02499f278453ff",
+  "source_match": "partial",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/2040501954?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/2040501954?t=1769358331&minpt=0&maxpt=250902&bidx=0",
+    "asset": "Symbols_As_You_Type.ankiaddon",
+    "version": "1.4.3",
+    "timestamp": "2026-01-25T16:25:31Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "3dc14a6c4c6589bc825621c82297006206855251efed7dfc8fb1cb183f380bcf",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 0,
+    "min_point_version": 0,
+    "max_point_version": 250902
+  },
+  "runtime": null,
+  "initial_base": "619fc250e8b2ba6087ff0a95b9f6806106d4a11c",
+  "submission_base": "619fc250e8b2ba6087ff0a95b9f6806106d4a11c",
+  "guide_changes": [
+    "docs/guides/composability.md",
+    "docs/guides/storage.md"
+  ]
+}
