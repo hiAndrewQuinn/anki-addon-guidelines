@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Follow an Inspect action from Anki&#x27;s context menu to a dock or an embedded panel.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://hiandrewquinn.github.io/anki-addon-guidelines/case-studies/case-ankiwebview-inspector.html">
+  <link rel="stylesheet" href="../style.css">
+  <title>Case study of AnkiWebView Inspector · Anki Add-on Guidelines</title>
+</head>
+<body id="top" class="case-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="wordmark" href="../"><span class="mark" aria-hidden="true"></span><span>Anki Add-on Guidelines</span></a>
+      <nav aria-label="Site">
+        <a href="../#case-studies">Case studies</a>
+        <a href="case-ankiwebview-inspector.md">Plain Markdown</a>
+        <a href="https://github.com/hiAndrewQuinn/anki-addon-guidelines">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero guide-hero">
+      <div class="frame">
+        <h1>Case study of AnkiWebView Inspector</h1>
+        <p class="summary">Follow an Inspect action from Anki&#x27;s context menu to a dock or an embedded panel.</p>
+      </div>
+    </div>
+    <div class="frame guide-layout">
+      <aside class="sidebar">
+        <nav class="contents" id="contents" aria-labelledby="contents-heading">
+          <h2 id="contents-heading">On this page</h2>
+          <ul>
+            <li><a href="#source-and-release-evidence"><span>Source and release evidence</span></a></li>
+<li><a href="#restore-a-borrowed-widgets-layout-settings"><span>Restore a borrowed widget&#x27;s layout settings</span></a></li>
+<li><a href="#keep-panel-controls-reachable-by-keyboard"><span>Keep panel controls reachable by keyboard</span></a></li>
+<li><a href="#contribute-through-each-host-menu-hook"><span>Contribute through each host menu hook</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <article class="guide case-study" aria-label="Case study of AnkiWebView Inspector">
+        <div class="introduction">
+<div class="case-content">
+<div class="case-reading">
+<p>AnkiWebView Inspector embeds Qt DevTools for add-on and card developers. It adds an Inspect command to Anki's editor and selected webviews, then creates a main-window dock or a splitter in the host window. This study compares the distributed package with historical source and traces the relevant Anki 25.09.2 code paths. The add-on was inspected as source. Desktop operation remains untested.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/info/31746032">AnkiWeb listing</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/README.md">Pinned project README</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/__init__.py#L1-L3">Package entry point</a></li>
+</ul></aside>
+</div>
+        </div>
+        <section class="chapter" aria-labelledby="source-and-release-evidence"><h2 id="source-and-release-evidence">Source and release evidence<a class="permalink" href="#source-and-release-evidence" aria-label="Link to Source and release evidence">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AnkiWeb package</td>
+<td><code>AnkiWebView_Inspector.ankiaddon</code>, ID <code>31746032</code>, retrieved 2026-12-17 with Anki 25.09.2 selector <code>p=250902</code></td>
+</tr>
+<tr>
+<td>Channel metadata</td>
+<td>Branch <code>0</code>, <code>minpt=0</code>, <code>maxpt=0</code>, modification time <code>2023-06-27T19:26:40Z</code></td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>0bf673bf76df32fb14e4d634b7d3171b47a17e9cd12cf437ca27865446a85b90</code></td>
+</tr>
+<tr>
+<td>Manifest version</td>
+<td>Absent</td>
+</tr>
+<tr>
+<td>Source match</td>
+<td>Verified against <code>eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02</code>. All 13 file members match byte for byte. The <code>icon/</code> directory entry was skipped.</td>
+</tr>
+<tr>
+<td>GitHub releases</td>
+<td>No Git tags or GitHub releases were available at retrieval.</td>
+</tr>
+</tbody>
+</table>
+<p>Anki encodes its desktop version in the download request and reads the branch and point-version fields from the response URL. The returned archive establishes what the channel served for this selector. The source at the later default-branch head differs in <code>inspector.py</code>. The findings use the package-matching revision.</p>
+<p>The manifest names the add-on and package ID. The archive has no <code>config.json</code> or preferences dialog. Zoom starts at 100%, ranges from 50% to 150%, and changes in 10-point steps through the spin buttons. The main-window dock starts on the right, and an embedded splitter starts vertically. The position control switches between right and bottom placement.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://ankiweb.net/shared/download/31746032?v=2.1&amp;p=250902">AnkiWeb request</a></li>
+<li><a href="https://ankiweb.net/svc/shared/download-addon/31746032?t=1687894000&amp;minpt=0&amp;maxpt=0&amp;bidx=0">Resolved AnkiWeb package</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/addons.py#L1106-L1157">Anki download request and response parsing</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/pylib/anki/utils.py#L328-L346">Anki integer version encoding</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/manifest.json">Package manifest</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/tools/build_ankiaddon.sh">Package builder</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/commit/c7aa00be1206df315e0ca529a5938047a8d0bacd">Later source change</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/inspector.py#L49-L95">Zoom and placement controls</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/inspector.py#L128-L140">Dock and splitter placement</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/widgets.py#L39-L56">Splitter orientation</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="restore-a-borrowed-widgets-layout-settings"><h2 id="restore-a-borrowed-widgets-layout-settings">Restore a borrowed widget&#x27;s layout settings<a class="permalink" href="#restore-a-borrowed-widgets-layout-settings" aria-label="Link to Restore a borrowed widget&#x27;s layout settings">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> Closing a temporary tool panel should give the editor its original share of the window. An editor returned with different layout settings can resize differently when other controls share the space.</p>
+<p>Anki 25.09.2 places the editor webview in a vertical box layout with stretch factor <code>1</code>. Opening the inspector assigns the webview an expanding size policy and moves it into a splitter. On close the inspector reinserts it at position <code>0</code> using Qt's default stretch factor <code>0</code>. It also leaves the new size policy in place. The code restores the widget's place in the editor while changing how the surrounding layout allocates space.</p>
+<p>Capture the original layout item, including its index, stretch, and alignment, along with the widget's size policy before moving it. Restore those properties on teardown. Check the original and restored values with a companion control in the same layout.</p>
+<aside class="case-hypothesis" aria-label="Hypothesis"><p class="case-hypothesis-label" aria-hidden="true">Hypothesis</p>
+<p>In a disposable profile, open a synthetic note in the editor and add a fixture control with positive stretch beside the host webview. Compare the layout metadata and webview height before opening the inspector and after closing it at the same window sizes. A complete restoration should preserve both the metadata and the editor's share of the available space.</p></aside>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/editor.py#L160-L170">Anki editor layout and stretch factor</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/context_menu.py#L27-L42">Inspector open path and size policy</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/context_menu.py#L70-L78">Editor target and insertion position</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/inspector.py#L152-L183">Reparenting and close path</a></li>
+<li><a href="https://doc.qt.io/qt-6/qboxlayout.html#insertWidget">Qt insertWidget arguments</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="keep-panel-controls-reachable-by-keyboard"><h2 id="keep-panel-controls-reachable-by-keyboard">Keep panel controls reachable by keyboard<a class="permalink" href="#keep-panel-controls-reachable-by-keyboard" aria-label="Link to Keep panel controls reachable by keyboard">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind defect">Accessibility defect</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A user navigating by Tab cannot reach the inspector's zoom, move, or close controls through normal focus traversal.</p>
+<p>The inspector creates native Qt controls in both panel variants. It sets <code>NoFocus</code> on the zoom spin box and on the two icon buttons. Qt's focus policy excludes these controls from normal keyboard traversal. Preserve focus with the host when opening a tool panel and let users Tab into and out of its controls. Give icon-only buttons accessible names and check keyboard activation and focus return in both panel placements.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/inspector.py#L55-L95">Zoom, move, and close controls</a></li>
+<li><a href="https://doc.qt.io/qt-6/qwidget.html#focusPolicy-prop">Qt focus-policy contract</a></li>
+<li><a href="https://doc.qt.io/qt-6/qwidget.html#accessibleName-prop">Qt accessible names</a></li>
+</ul></aside>
+</div>
+</section>
+<section class="chapter" aria-labelledby="contribute-through-each-host-menu-hook"><h2 id="contribute-through-each-host-menu-hook">Contribute through each host menu hook<a class="permalink" href="#contribute-through-each-host-menu-hook" aria-label="Link to Contribute through each host menu hook">#</a></h2>
+<div class="case-content">
+<div class="case-reading">
+<p class="case-finding"><strong class="case-finding-kind good-example">Good example</strong> <span class="case-finding-evidence">Observed in source</span></p>
+<p class="case-significance"><strong>Why it matters.</strong> A tool can appear in both the editor and a supported non-editor webview while preserving host commands and items that other add-ons have added.</p>
+<p>The add-on registers separate callbacks for <code>editor_will_show_context_menu</code> and <code>webview_will_show_context_menu</code>. Each appends an Inspect action to the supplied menu when applicable. Anki 25.09.2 builds and dispatches these menus in separate methods. The generic callback checks a table of exact window classes, with target widgets and insertion positions tied to specific layouts. For a cross-view command, use the hook dispatched by each supported view and exercise that view's placement separately.</p>
+</div>
+<aside class="case-sources" aria-label="Sources"><p class="case-sources-label" aria-hidden="true">Sources</p><ul>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/context_menu.py#L45-L83">Inspector callbacks and registration</a></li>
+<li><a href="https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector/blob/eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02/src/window_info.py#L13-L41">Supported window classes and targets</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/webview.py#L472-L477">Anki generic webview context menu</a></li>
+<li><a href="https://github.com/ankitects/anki/blob/3890e12c9e48c028c3f12aa58cb64bd9f8895e30/qt/aqt/editor.py#L1702-L1717">Anki editor context menu</a></li>
+</ul></aside>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="frame bar">
+      <a href="../#case-studies">All case studies</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

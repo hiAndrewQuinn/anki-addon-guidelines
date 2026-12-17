@@ -6,6 +6,8 @@
 
 Start from Anki's Browser or reviewer with the mouse out of reach. Open the command through its menu or focusable button, tab through the controls, and check where focus returns after a dialog closes. Use native Qt controls or semantic HTML controls, visible focus, and accessible names. Keep the standard rating and replay keys available and verify a focused add-on control can be activated by its standard keys.
 
+When an embedded panel leaves focus with the host on open, keep its controls in the Tab order. Check that you can enter, operate, and close the panel with the keyboard and that focus returns to the host control. [AnkiWebView Inspector case study](../case-studies/case-ankiwebview-inspector.md#keep-panel-controls-reachable-by-keyboard)
+
 Use a screen reader to check whether controls and errors make sense out of visual context. A button can use a short visible action label. A result can use a status announcement rather than moving focus away. Give an icon-only action a usable accessible name and avoid communicating state through color alone.
 
 ## Try hostile layouts

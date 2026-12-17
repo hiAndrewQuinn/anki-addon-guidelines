@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ankiweb_id": "31746032",
+  "title": "AnkiWebView Inspector",
+  "guide": "docs/case-studies/case-ankiwebview-inspector.md",
+  "studied_on": "2026-12-17",
+  "listing_url": "https://ankiweb.net/shared/info/31746032",
+  "source_url": "https://github.com/hikaru-y/anki21-addon-ankiwebview-inspector",
+  "source_commit": "eccc59cbfc23fc1b8fc3dfaa6b200030dd03fa02",
+  "source_match": "verified",
+  "release": {
+    "origin_url": "https://ankiweb.net/shared/download/31746032?v=2.1&p=250902",
+    "resolved_url": "https://ankiweb.net/svc/shared/download-addon/31746032?t=1687894000&minpt=0&maxpt=0&bidx=0",
+    "asset": "AnkiWebView_Inspector.ankiaddon",
+    "version": null,
+    "timestamp": "2023-06-27T19:26:40Z",
+    "retrieved_on": "2026-12-17",
+    "sha256": "0bf673bf76df32fb14e4d634b7d3171b47a17e9cd12cf437ca27865446a85b90",
+    "selector": {
+      "anki_version": "25.09.2",
+      "point_version": 250902
+    },
+    "branch_index": 0,
+    "min_point_version": 0,
+    "max_point_version": 0
+  },
+  "runtime": null,
+  "initial_base": "f93efac8eeca9d102c052965dfe1bc20d561a517",
+  "submission_base": "f93efac8eeca9d102c052965dfe1bc20d561a517",
+  "guide_changes": [
+    "docs/guides/accessibility.md",
+    "docs/guides/composability.md"
+  ]
+}
