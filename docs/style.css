@@ -47,17 +47,15 @@ a:hover { text-decoration-thickness: .14em; }
 
 .masthead { border-block-end: 1px solid var(--line); }
 .bar {
-  min-height: 4.1rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .5rem 1.5rem;
+  gap: .5rem 1rem;
   padding-block: .7rem;
   font-size: .88rem;
 }
 
 .bar nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.35rem; }
+.bar .wordmark { margin-inline-end: auto; }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -450,3 +448,6 @@ footer { border-block-start: 1px solid var(--line); color: var(--muted); }
 }
 
 .case-significance strong { color: var(--accent); }
+
+/* The phone menu is /quinn/look.css. */
+@media (max-width: 44rem) { .bar { column-gap: .5rem; padding-block: .55rem; } .wordmark { gap: .55rem; line-height: 1.25; } }
