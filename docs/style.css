@@ -1,31 +1,17 @@
+/* The colours, fonts and themes come from quinn/look.css. */
 :root {
-  color-scheme: light dark;
-  --paper: #fcfaf4;
-  --hero: #f3efe2;
-  --ink: #1d2925;
-  --muted: #4b5c53;
-  --accent: #205a49;
-  --line: #d7d6c9;
-  --code: #f2efe7;
-  --avoid: #8d3e2d;
-  --prefer: #205a49;
-  --sans: system-ui, sans-serif;
-  --serif: Georgia, "Liberation Serif", serif;
-  --mono: ui-monospace, "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #151e1c;
-    --hero: #1c2924;
-    --ink: #f4efe2;
-    --muted: #b7c8bd;
-    --accent: #a4dfcd;
-    --line: #42584f;
-    --code: #202d28;
-    --avoid: #f1ac9c;
-    --prefer: #a4dfcd;
-  }
+  --paper: var(--bg);
+  --hero: var(--raised);
+  --ink: var(--text);
+  --muted: var(--dim);
+  --accent: var(--link);
+  --line: var(--rule-soft);
+  --surface: var(--code-bg);
+  --avoid: var(--heading);
+  --prefer: var(--code);
+  --sans: var(--font-body);
+  --serif: var(--font-heading);
+  --mono: var(--font-mono);
 }
 
 * { box-sizing: border-box; }
@@ -71,7 +57,7 @@ a:hover { text-decoration-thickness: .14em; }
   font-size: .88rem;
 }
 
-.bar nav { display: flex; flex-wrap: wrap; gap: .55rem 1.35rem; }
+.bar nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem 1.35rem; }
 .wordmark {
   display: inline-flex;
   align-items: center;
@@ -105,14 +91,15 @@ a:hover { text-decoration-thickness: .14em; }
   padding-block: clamp(3rem, 6vw, 5rem);
 }
 
-h1, h2 { font-family: var(--serif); }
+h1, h2 { font-family: var(--serif); color: var(--heading-2); }
 h1 {
   max-width: 13ch;
   margin: 0 0 1.2rem;
   font-size: clamp(3.35rem, 7.5vw, 7rem);
   line-height: .96;
-  letter-spacing: -.062em;
-  font-weight: 600;
+  letter-spacing: -.03em;
+  font-weight: 700;
+  color: var(--heading);
 }
 
 h1 span { display: block; }
@@ -171,7 +158,7 @@ h1 span { display: block; }
   width: 100%;
   min-height: 11rem;
   padding: .65rem;
-  background: var(--code);
+  background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: .3rem;
@@ -258,7 +245,7 @@ h1 span { display: block; }
   margin: 0 0 1rem;
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   line-height: 1.12;
-  letter-spacing: -.035em;
+  letter-spacing: -.015em;
 }
 
 .permalink {
@@ -274,7 +261,7 @@ code { font: .9em var(--mono); }
 :not(pre) > code {
   border-radius: .2rem;
   padding: .1em .23em;
-  background: var(--code);
+  background: var(--surface);
   overflow-wrap: anywhere;
 }
 
@@ -286,7 +273,7 @@ code { font: .9em var(--mono); }
 pre {
   margin: 0 0 1.15rem;
   padding: .75rem 1rem;
-  background: var(--code);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-inline-start: 3px solid var(--line);
   border-radius: .35rem;
@@ -354,15 +341,8 @@ footer { border-block-start: 1px solid var(--line); color: var(--muted); }
 }
 
 .case-page {
-  --hypothesis-surface: #f7efdc;
-  --hypothesis-accent: #764926;
-}
-
-@media (prefers-color-scheme: dark) {
-  .case-page {
-    --hypothesis-surface: #2b261d;
-    --hypothesis-accent: #ecc491;
-  }
+  --hypothesis-surface: var(--raised);
+  --hypothesis-accent: var(--link);
 }
 
 .case-page .guide-hero { padding-block: clamp(2.35rem, 5vw, 3.75rem); }
